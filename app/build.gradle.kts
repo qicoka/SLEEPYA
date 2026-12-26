@@ -16,8 +16,8 @@ android {
         applicationId = "org.xmsleep.app"
         minSdk = 26
         targetSdk = 34
-		versionCode = 57
-		versionName = "2.4.2"
+		versionCode = 58
+		versionName = "2.4.3"
         
         // 只保留 arm64-v8a 架构以减小 APK 体积（现代设备都支持）
         ndk {
