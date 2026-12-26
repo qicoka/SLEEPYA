@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.x-blue.svg)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://www.android.com/)
-[![Version](https://img.shields.io/badge/version-2.4.3-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
+[![Version](https://img.shields.io/badge/version-2.4.4-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
 
 [下载](#下载) • [功能特性](#功能特性) • [郭德纲相声源配置](#郭德纲相声源配置) • [构建](#构建) • [许可证](#许可证)
 
@@ -122,7 +122,7 @@ git push
 
 最新 APK 在 [GitHub Releases](https://github.com/qicoka/SLEEPYA/releases) 发布。
 
-版本约定：每次发布 APK 版本号递增 `0.01`（例如 `2.4.2` → `2.4.3`），同时 `versionCode` 加 1。
+版本约定：每次发布 APK 版本号递增 `0.01`（例如 `2.4.3` → `2.4.4`），同时 `versionCode` 加 1。
 
 ## 构建
 
