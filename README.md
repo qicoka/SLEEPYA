@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.x-blue.svg)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://www.android.com/)
-[![Version](https://img.shields.io/badge/version-2.4.1-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
+[![Version](https://img.shields.io/badge/version-2.4.2-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
 
 [下载](#下载) • [功能特性](#功能特性) • [郭德纲相声源配置](#郭德纲相声源配置) • [构建](#构建) • [许可证](#许可证)
 
@@ -54,7 +54,7 @@ mp3/
 
 ```json
 {
-  "version": "2.1",
+  "version": "3.0",
   "count": 3,
   "episodes": [
     { "index": 1, "title": "第一段标题", "artist": "郭德纲 于谦", "file": "001.mp3" },
@@ -64,7 +64,7 @@ mp3/
 }
 ```
 
-建议：MP3 使用 48~64 kbps 单声道以控制体积，原标题写入 ID3 `TIT2` 标签，裁剪掉开头/结尾的掌声、广告与静音；GitHub 单文件上限 100 MiB，仓库总大小建议控制在 1 GB 以内。
+建议：MP3 使用 48~64 kbps 单声道以控制体积，原标题写入 ID3 `TIT2` 标签；裁剪掉开头/结尾的掌声、广告与静音，并复检删除含唱曲或持续伴奏段落的集数。曲目内容变化后同步升级 `catalog.json` 的 `version`（App 会据此使旧本地缓存失效）。GitHub 单文件上限 100 MiB，仓库总大小建议控制在 1 GB 以内。
 
 ### 3. 上传音乐到私有仓库
 
@@ -122,7 +122,7 @@ git push
 
 最新 APK 在 [GitHub Releases](https://github.com/qicoka/SLEEPYA/releases) 发布。
 
-版本约定：每次发布 APK 版本号递增 `0.01`（例如 `2.4.0` → `2.4.1`），同时 `versionCode` 加 1。
+版本约定：每次发布 APK 版本号递增 `0.01`（例如 `2.4.1` → `2.4.2`），同时 `versionCode` 加 1。
 
 ## 构建
 
@@ -144,7 +144,7 @@ cd SLEEPYA
 - 点击首页声音卡片开始/停止播放，播放时点击卡片右下角音量图标可单独调节音量
 - 右下角倒计时按钮可设置定时停止；底部可切换 3 组预设，每组最多保存 10 个声音
 - 长按声音卡片可添加到预设、收藏、置顶或调整单声音量
-- 设置页可调整主题颜色、背景、语言、天气、通知与郭德纲相声源
+- 设置页可调整主题颜色、背景、语言、通知与郭德纲相声源
 
 ## 声音来源与版权
 
@@ -154,7 +154,7 @@ cd SLEEPYA
 
 ## 隐私说明
 
-应用不会收集个人身份信息。用户自行填写的 GitHub 访问令牌与天气服务 Key 仅加密保存在本机，不随 APK 分发，也不会上传。提交到 GitHub 或发布 APK 前请检查代码中不含令牌、Cookie、私钥等隐私信息。
+应用不会收集个人身份信息。用户自行填写的 GitHub 访问令牌仅加密保存在本机，不随 APK 分发，也不会上传。提交到 GitHub 或发布 APK 前请检查代码中不含令牌、Cookie、私钥等隐私信息。
 
 ## 许可证
 
