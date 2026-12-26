@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.x-blue.svg)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://www.android.com/)
-[![Version](https://img.shields.io/badge/version-2.4.0-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
+[![Version](https://img.shields.io/badge/version-2.4.1-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
 
 [下载](#下载) • [功能特性](#功能特性) • [郭德纲相声源配置](#郭德纲相声源配置) • [构建](#构建) • [许可证](#许可证)
 
@@ -25,7 +25,7 @@ SLEEPYA 使用 Jetpack Compose 与 Material Design 3 构建，提供自然白噪
 - **冥想与呼吸**：冥想音频离线下载、呼吸引导练习
 - **B 站电台**：搜索并播放 Bilibili 直播电台，可收藏常用房间
 - **界面与主题**：浅色/深色、动态取色、自定义主题与背景，声音卡片带 WebP 动画
-- **实用工具**：倒计时、3 组预设、收藏、最近播放、天气智能推荐、番茄钟、每日一言桌面小组件
+- **实用工具**：倒计时（自动倒计时支持 20/30/45/60 分钟与 2 小时）、3 组预设、收藏、最近播放、番茄钟
 - **自动更新**：通过 GitHub Releases 检查新版本
 
 ## 郭德纲相声源配置
@@ -122,7 +122,7 @@ git push
 
 最新 APK 在 [GitHub Releases](https://github.com/qicoka/SLEEPYA/releases) 发布。
 
-版本约定：每次发布 APK 版本号递增 `0.01`（例如 `2.3.9` → `2.4.0`），同时 `versionCode` 加 1。
+版本约定：每次发布 APK 版本号递增 `0.01`（例如 `2.4.0` → `2.4.1`），同时 `versionCode` 加 1。
 
 ## 构建
 
