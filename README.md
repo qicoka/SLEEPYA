@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.x-blue.svg)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://www.android.com/)
-[![Version](https://img.shields.io/badge/version-2.4.2-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
+[![Version](https://img.shields.io/badge/version-2.4.3-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
 
 [下载](#下载) • [功能特性](#功能特性) • [郭德纲相声源配置](#郭德纲相声源配置) • [构建](#构建) • [许可证](#许可证)
 
@@ -116,13 +116,13 @@ git push
 
 - **测试返回 401 / 404**：令牌无效、PAT 未授予该仓库 `Contents: Read-only`，或仓库里还没推送 `mp3/catalog.json`。
 - **连接超时**：检查手机网络是否能访问 `raw.githubusercontent.com`；私有仓库不能用浏览器直接播放，也不能匿名访问 raw 文件。
-- **播放前等待较久**：首次播放需从网络拉取音频首段；播放过一次并缓存完成后，再次播放同一集即时开始。
+- **播放前等待较久**：首次播放需从网络拉取音频首段，此时按钮上会显示加载圈圈，真正出声后切换为播放动效；播放过一次并缓存完成后，再次播放同一集即时开始。
 
 ## 下载
 
 最新 APK 在 [GitHub Releases](https://github.com/qicoka/SLEEPYA/releases) 发布。
 
-版本约定：每次发布 APK 版本号递增 `0.01`（例如 `2.4.1` → `2.4.2`），同时 `versionCode` 加 1。
+版本约定：每次发布 APK 版本号递增 `0.01`（例如 `2.4.2` → `2.4.3`），同时 `versionCode` 加 1。
 
 ## 构建
 
