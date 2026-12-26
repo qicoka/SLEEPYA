@@ -1,380 +1,161 @@
-<h1 align="center"> 📱 XMSLEEP
- </h1>
+# SLEEPYA
 
 <div align="center">
 
-一个专注于白噪音播放的 Android 应用，帮助你放松、专注和入眠。
+一个专注于白噪音与相声播放的 Android 应用，帮助你放松、专注和入眠。
 
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.1.0-blue.svg)](https://kotlinlang.org/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.x-blue.svg)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://www.android.com/)
-[![Web](https://img.shields.io/badge/Web-在线播放-black.svg)](https://tosencen.github.io/XMSLEEP/player.html)
+[![Version](https://img.shields.io/badge/version-2.3.7-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
 
-[下载应用](#下载) • [功能特性](#功能特性) • [使用说明](#使用说明) • [网页版](#-网页版)
-
-**Language**: 中文 | [繁體中文](docs/README_ZH_TW.md) | [English](docs/README_EN.md) | [한국어](docs/README_KO.md) | [Русский](docs/README_RU.md) | [日本語](docs/README_JA.md)
-
-<a href="https://hellogithub.com/repository/Tosencen/XMSLEEP" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=3cbf370c9f534ea3bf3695b7f9b8bd19&claim_uid=Gxvd2eIyHm54S9p" alt="Featured｜HelloGitHub" style="width: 250px; height: 54px;" width="250" height="54" /></a>
-</div>
-
-## 📱 屏幕截图
-
-<div align="center">
-
-<table>
-  <tr>
-    <td align="center">
-      <a href="docs/screenshots/1.jpg"><img src="docs/screenshots/1.jpg" alt="截图1" width="200"/></a>
-    </td>
-    <td align="center">
-      <a href="docs/screenshots/2.jpg"><img src="docs/screenshots/2.jpg" alt="截图2" width="200"/></a>
-    </td>
-    <td align="center">
-      <a href="docs/screenshots/3.jpg"><img src="docs/screenshots/3.jpg" alt="截图3" width="200"/></a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="docs/screenshots/4.jpg"><img src="docs/screenshots/4.jpg" alt="截图4" width="200"/></a>
-    </td>
-    <td align="center">
-      <a href="docs/screenshots/5.jpg"><img src="docs/screenshots/5.jpg" alt="截图5" width="200"/></a>
-    </td>
-    <td align="center">
-      <a href="docs/screenshots/6.jpg"><img src="docs/screenshots/6.jpg" alt="截图6" width="200"/></a>
-    </td>
-  </tr>
-</table>
+[下载](#下载) • [功能特性](#功能特性) • [郭德纲相声源配置](#郭德纲相声源配置) • [构建](#构建) • [许可证](#许可证)
 
 </div>
 
----
+## 简介
 
-## 🌐 网页版
+SLEEPYA 使用 Jetpack Compose 与 Material Design 3 构建，提供自然白噪音、本地音频、冥想助眠、B 站电台与郭德纲相声等功能。应用不内置任何个人音频仓库地址或令牌，郭德纲相声需要按下方流程自行配置自己的音频源。
 
-无需安装，浏览器中直接体验全部功能：**113 种自然声音自由混音 · 无缝循环 · 6 种语言 · 倒计时定时**，声音清单与手机 App 同步。
+## 功能特性
 
-👉 **在线播放**：[tosencen.github.io/XMSLEEP/player.html](https://tosencen.github.io/XMSLEEP/player.html)
+- **内置白噪音**：雨声、篝火、雷声、鸟鸣、风车、打字机等多种声音，支持自由混音、独立音量与无缝循环
+- **郭德纲相声**：首页顶部卡片一键播放/停止、随机下一曲，播放过的集数自动缓存到本地，优先离线播放
+- **本地音频**：播放手机中的音频文件，支持顺序/随机/单曲循环与进度保存
+- **冥想与呼吸**：冥想音频离线下载、呼吸引导练习
+- **B 站电台**：搜索并播放 Bilibili 直播电台，可收藏常用房间
+- **界面与主题**：浅色/深色、动态取色、自定义主题与背景，声音卡片带 WebP 动画
+- **实用工具**：倒计时、3 组预设、收藏、最近播放、天气智能推荐、番茄钟、每日一言桌面小组件
+- **自动更新**：通过 GitHub Releases 检查新版本
 
-> App 内 设置 → 其他 → 网页版 也可一键直达并复制链接分享。
+## 郭德纲相声源配置
 
----
+APK 默认不预填任何私人仓库地址或令牌。请按下面步骤准备你自己的 MP3 目录并在 App 内绑定。
 
-## 📱 关于
+### 1. 创建 GitHub 私有仓库
 
-XMSLEEP 是一个专注于白噪音播放的 Android 应用，提供多种自然声音帮助您放松、专注和入眠。应用采用 Material Design 3 设计规范，界面简洁美观，操作流畅。
+1. 登录 GitHub，点击右上角 `+` → `New repository`。
+2. 仓库名自定义（例如 `my-gdg-audio`），**务必勾选 Private**，不要添加 README、LICENSE 或 `.gitignore`（避免后续冲突）。
+3. 点击 `Create repository`。
 
-## ✨ 功能特性
+### 2. 准备 MP3 与目录清单
 
-### 🎵 音频功能
-- **多种白噪音**：提供雨声、篝火、雷声、猫咪呼噜、鸟鸣、夜虫等多种自然声音
-- **网络音频**：支持从 GitHub 动态加载更多音频资源
-- **本地音频**：支持播放手机中的音频文件，顺序/随机/单曲循环模式
-- **无缝循环**：音频支持无缝循环播放，提供沉浸式体验
-- **音量控制**：支持单独调节每个声音的音量，或一键调整所有声音
-- **音量持久化**：音量设置会在应用重启后自动保留
-- **蓝牙耳机支持**：蓝牙耳机断开时自动暂停播放
-- **B站电台**：支持搜索和播放 Bilibili 直播电台，可收藏常用房间
-- **冥想助眠**：内置冥想音频，支持下载缓存、无网络离线播放
-- **音频互斥**：本地音频与白噪音播放互斥，自动切换
+在仓库根目录建立 `mp3/` 文件夹，放入编号 MP3 文件，并附带一个 `catalog.json`：
 
-### 🎨 界面与体验
-- **精美动画**：内置声音配有 webp 动画，增强视觉体验
-- **Material Design 3**：采用最新的 Material Design 3 设计规范
-- **主题切换**：支持浅色/深色模式切换，适配系统主题
-- **自定义主题**：多种颜色主题可选，支持动态颜色
-- **自定义背景**：支持上传图片/视频作为应用背景，透明度/模糊度可调
+```text
+mp3/
+├── catalog.json
+├── 001.mp3
+├── 002.mp3
+└── ...
+```
 
-### ⚙️ 实用功能
-- **倒计时功能**：设置自动停止播放的时间，帮助您控制使用时长
-- **预设播放区域**：支持 3 个预设，每个预设可保存最多 10 个常用声音，快速切换场景
-- **收藏功能**：收藏喜欢的白噪音声音
-- **最近播放**：应用重启时显示最近播放弹窗，快速恢复上次播放
-- **全局浮动按钮**：显示正在播放的声音，支持快速暂停和展开查看
-- **智能交互**：悬浮按钮与预设弹窗互斥，滚动页面时自动收起
-- **自动更新**：支持通过 GitHub Releases 自动检查更新，下载状态持久化
-- **简化版模式**：极简界面，3列瀑布流直接展示所有白噪音，无需分类浏览
-- **天气智能推荐**：根据当前天气自动推荐合适的声音，支持 Lottie 动画显示
+`catalog.json` 示例（编号文件名需与 `file` 字段一致）：
 
-### 🌐 网页版
-- **在线播放器**：浏览器即开即用，113 种自然声音自由混音、无缝循环、音量独立控制
-- **多语言界面**：支持中文/英文/日文/韩文/俄文/繁体中文 6 种语言
-- **倒计时定时**：支持自定义倒计时，定时停止，时间实时显示
-- **正在播放面板**：实时查看/停止/调节音量，播放数量一目了然
-- **加载优化**：首屏预取 + LRU 缓存，重播秒开
+```json
+{
+  "version": "2.1",
+  "count": 3,
+  "episodes": [
+    { "index": 1, "title": "第一段标题", "artist": "郭德纲 于谦", "file": "001.mp3" },
+    { "index": 2, "title": "第二段标题", "artist": "郭德纲 于谦", "file": "002.mp3" },
+    { "index": 3, "title": "第三段标题", "artist": "郭德纲 于谦", "file": "003.mp3" }
+  ]
+}
+```
 
-## 🛠️ 技术栈
+建议：MP3 使用 48~64 kbps 单声道以控制体积，原标题写入 ID3 `TIT2` 标签，裁剪掉开头/结尾的掌声、广告与静音；GitHub 单文件上限 100 MiB，仓库总大小建议控制在 1 GB 以内。
 
-- **Kotlin** - 主要开发语言
-- **Jetpack Compose** - 现代化 UI 框架
-- **Material Design 3** - UI 设计系统
-- **ExoPlayer/Media3** - 音频播放引擎，支持无缝循环
-- **OkHttp** - 网络请求和文件下载
-- **Gson** - JSON 解析
-- **Kotlinx Serialization** - JSON 序列化
-- **Coil** - 图片加载
-- **WebP** - 动画支持（声音卡片动画）
-- **MaterialKolor** - 动态主题色生成
-- **Accompanist** - Pull-to-refresh 支持
-- **Hilt** - 依赖注入框架
-- **Lottie** - 高质量动画渲染（天气图标动画）
-- **Web Audio API** - 网页版无缝循环播放（采样级无缝）
+### 3. 上传音乐到私有仓库
 
-## 📦 当前版本
+网页上传：进入仓库 → `Add file` → `Upload files` → 拖入 `mp3/` 目录（`catalog.json` 与全部 MP3）→ `Commit changes`。
 
-- **版本号**: 2.3.6
-- **Version Code**: 51
-- **最低支持**: Android 8.0 (API 26)
-- **目标版本**: Android 15 (API 35)
+命令行上传（需本地已配置 GitHub 凭据）：
 
-### 🆕 最新更新 (v2.3.6)
+```bash
+git clone https://github.com/<你的用户名>/<仓库名>.git
+cd <仓库名>
+mkdir -p mp3
+# 将整理好的 catalog.json 与 001.mp3、002.mp3 ... 复制到 mp3/
+git add mp3
+git commit -m "Add episodes"
+git push
+```
 
-#### 🎨 新功能
-- **胶囊式底部导航**：底部导航改为胶囊底样式，切换时胶囊平滑滑动，保留 Haze 毛玻璃、长按彩蛋与 tab 动态显隐
+### 4. 生成访问令牌（Fine-grained PAT）
 
-#### 🐛 修复
-- **导航贴边与迟滞**：修正窄屏下末位 tab 胶囊贴边、切换走走停停；修正导航整行偏右与左右留白不对称
-- **本地音频播放**：改用 ExoPlayer 单实例，修复解码器申请风暴与播放位置越界，增加自动重试
+私有仓库的 `raw.githubusercontent.com` 文件不允许匿名访问，因此需要一个只读令牌：
 
-#### ✨ 改进
-- **切换流畅度**：AnimatedContent 双页共存改为 Crossfade + graphicsLayer 独立滑入，切换主线程阻塞由 1400-1700ms 降至 366ms
-- **设置页秒开**：设置页常驻缓存 + 分类级懒加载，二次进入 128ms→23ms，滚动位置跨切页保留
+1. GitHub → 右上角头像 → `Settings` → `Developer settings` → `Personal access tokens` → `Fine-grained tokens` → `Generate new token`。
+2. 填写 Token name，设置有效期；`Repository access` 选择 `Only select repositories`，只勾选第 1 步创建的音频仓库。
+3. `Permissions` → `Repository permissions` → `Contents` 选择 **Read-only**（只读，不要授予写入或其他权限）。
+4. 点击 `Generate token`，**立即复制并妥善保存**，令牌只显示一次。
+5. 不要把令牌写进仓库文件、README、源码、截图或公开对话中。
 
-### 🆕 最新更新 (v2.3.5)
+### 5. 在 App 中绑定
 
-#### 🎨 新功能
-- **冥想音频离线下载**：选择音频列表右下角一键下载，角标三态（未下载/下载中/已下载），下载成功/失败均有 Toast 提示，已下载音频离线可播
-- **整页上下滑动**：冥想播放页改为整页滚动（替代固定区域滚动），标题栏随滚动收起，列表尾部留白避免遮挡
-
-#### 🐛 修复
-- **离线播放崩溃**：本地缓存音频按文件源播放，修复 `file://` 直连网络源导致的崩溃
-- **B 站音频 403**：补全 UA/Referer/Origin 请求头，修复音频解析与下载被拒
-- **更新检查更稳**：检查走 gh-proxy 镜像回退，下载校验字节完整性并复用已有文件
-
-#### ✨ 改进
-- **角标柔和区分**：已下载淡绿底、未下载灰底，状态一目了然
-- **死代码清理**：批量移除未使用导入、零引用函数与冗余字符串键
-
-### 🆕 最新更新 (v2.3.4)
-
-#### 🎨 新功能
-- **毛玻璃弹窗**：新增 FrostedGlassSheet 组件，全局对话框与底部抽屉统一改造（含 MD3 拖拽把手）
-- **呼吸前台服务**：相位状态机迁入前台服务并配多语言人声提示，列表无限翻页，服务结束自动清理
-- **主题配色网格**：XMVISIO 风格三色圆网格 + 圆心勾选动画；内置背景自动搭配专属主题色
-- **二级页顶栏**：随滚动隐藏、回滚即现，避免标题与内容重叠
-- **倒计时圆盘**：自定义时间改为 M3 圆盘时间选择器
-
-#### ✨ 改进
-- **和风天气 Key**：保存前强制验证 host/key，失败留在弹窗显示错误
-- **更新下载源替换与低速切源**；ProGuard 精确 keep 规则、备份排除敏感 SP、多语言文案补全（繁中语言码修复）
-
-#### 🐛 修复
-- 弹窗入场/退场动画僵硬、底部弹窗左右双框
-- 背景设置回调接线、位置权限刷新、震动开关语义（P0）
-- 切回无背景/自定义背景时不再强制打开动态颜色
-- 一言历史弹窗隐藏未接入的刷新按钮；呼吸通知小图标改无描边实心样式
-
-### 🆕 最新更新 (v2.3.3)
-
-#### 🎨 新功能
-- **每日一言随机每日图**：弹窗背景改为必应每日壁纸（每次随机取图，仅内存缓存、不占磁盘）；文字底部对齐并加深渐变保证可读；分享/保存海报同样使用每日图
-- **敏感词过滤**：每日一言自动屏蔽「自杀」「抑郁」等自我伤害/重度消极词汇；API 命中则重试，本地名句自动跳过
-
-#### ✨ 改进
-- **每日一言弹窗**：固定为屏幕 2/3 高度，内容过长可滚动；刷新角标移至右上并改为圆角样式
-
-### 🆕 最新更新 (v2.3.2)
-
-#### 🎨 新功能
-- **和风天气源（BYOK）**：天气支持用户自建和风天气 Key（设置内填写 Host + Key），未配置时自动回退 Open-Meteo；城市级定位 + 多语言
-
-#### ✨ 改进
-- **天气卡片**：城市与日期合并一行（如「上海市 8月25日 星期二」）并置于治愈标语之上；移除数据源角标
-- **坐标偏移**：WGS84 → GCJ02 转换，提升国内定位精度
-
-### 🆕 最新更新 (v2.3.1)
-
-#### 🎨 新功能
-- **网页版在线播放器**：新增 GitHub Pages 网页版，113 种自然声音自由混音、无缝循环、6 种语言界面，声音与 App 同步，无需安装即开即用
-- **App 网页版入口**：设置页「其他」模块新增「网页版」入口，一键跳转在线播放器，支持复制链接分享
-- **黑白模式主题**：新增黑白主题，极简视觉风格
-- **番茄钟后台计时**：离开页面后计时继续走，标尺显示当前阶段时长
-- **番茄设置弹窗卡片化**：卡片化弹窗 + 结束铃声试听 + 休息时长可调
-- **通知栏冥想控制**：通知栏/锁屏可直接控制冥想音频播放
-- **数量字符串复数化**：英文/俄语等多语言数量显示本地化（plurals）
-
-#### ✨ 改进
-- **权限收紧**：精简权限声明，降低隐私暴露面
-- **Firebase 统计与崩溃上报**：匿名使用统计与崩溃收集，不收集个人身份信息
-- **依赖升级**：okhttp 5.3.2、gson 2.11.0、androidx.media 1.8.0、core-splashscreen 1.2.0
-- **资源与签名整理**
-
-#### 🐛 修复
-- 自定义倒计时显示问题
-- 呼吸服务注册、通知本地化
-
-### 历史版本
-
-#### v2.3.0
-
-#### 🎨 新功能
-- **番茄时钟结束铃声**：内置 4 种免版权铃声（钟声/叮咚/木琴/风铃），专注结束自动响铃
-- **番茄时钟结束震动**：专注结束自动震动提醒，支持设置开关
-- **番茄设置弹窗**：番茄页右上角齿轮入口，可设置结束铃声、完成描边动画、震动提醒，弹窗完整展开
-- **铃声/震动响 3 次**：结束铃声与震动各重复 3 次后自动停止，提醒更明显
-- **专注结束手动开始休息**：专注结束后不再自动进入休息，显示「开始休息」按钮由用户手动触发
-- **冥想循环次数**：冥想详情页倒计时改为「循环次数」，支持循环 1/2/3 次后自动停止，与无限循环互斥
-- **天气模式番茄入口**：天气模式右上角新增番茄时钟快捷入口
-
-#### ✨ 改进
-- **番茄设置弹窗多语言**：支持中文/英文/日文/韩文/俄文/繁体中文
-- **震动实现优化**：改用系统 Vibrator 直接震动并补充 VIBRATE 权限，可靠性提升
-- **版本号升级**：2.2.9 → 2.3.0
-
-### 历史版本
-
-#### v2.2.9
-
-#### 🎨 新功能
-- **简化版白噪音模式**：全新简化版界面，3列瀑布流直接展示所有白噪音，无需分类，一键进入沉浸式播放
-- **简化版天气组件**：右上角实时显示天气（Lottie 动画 + 温度 + 描述），支持离线缓存
-- **简化版倒计时**：右下角定时器按钮，支持播放时定时停止
-- **简化版音量控制**：长按声音卡片可调整单个音量
-- **简化版持久化**：退出简化版后再次打开 App 自动恢复简化版界面
-- **简化版多语言**：简化版界面支持中文/英文/日文/韩文/俄文/繁体中文
-- **天气 Lottie 动画**：设置页面天气图标替换为 Meteocons Lottie 动画（11种天气，白天/夜间自动切换）
-- **天气缓存优化**：天气数据缓存延长至3小时，首次加载静默刷新，失败时保留旧缓存
-
-#### ✨ 改进
-- **设置页面重构**：标题行整合「简化版」入口按钮和天气设置按钮
-- **简化版返回按钮**：使用 low_priority 图标，字号 18sp，更易点击
-- **版本号升级**：2.2.8 → 2.2.9
-
-### 历史版本
-
-#### v2.2.8
-- **背景系统重构**：全新全屏弹窗设计，支持内置背景、自定义图片/视频背景
-- **背景预览**：新增手机预览 mock，实时展示背景效果
-- **内置背景精简**：保留 bg_1 和 bg_6 两个精选背景
-- **本地音频播放模式**：支持顺序播放、随机播放、单曲循环
-- **音频互斥**：本地音频播放自动暂停白噪音，白噪音播放自动停止本地音频
-- **进度保存/恢复**：本地音频播放位置自动保存，下次打开恢复上次进度
-- **天气推荐预设按钮**：天气智能推荐页面右上角新增预设快捷入口
-
-### 历史版本
-
-#### v2.2.3
-- **一言一句桌面小组件**：新增桌面小组件，显示时间、每日名言和刷新按钮
-
-#### v2.2.1
-- **呼吸练习功能**：新增呼吸引导功能，帮助用户进行放松练习
-- **屏幕常亮功能**：优化屏幕常亮设置，支持保持屏幕常亮
-- **天气音频映射**：优化天气与音频的映射关系，不同天气对应不同音效
-
-## 🚀 下载
-
-最新版本可在 [GitHub Releases](https://github.com/Tosencen/XMSLEEP/releases) 下载。
-
-## 📋 构建要求
-
-- **Android Studio**: Ladybug | 2024.2.1 或更高版本
-- **JDK**: 17 或更高版本
-- **Android SDK**: API 33 或更高版本
-- **Gradle**: 8.0 或更高版本
-
-## 🔨 构建步骤
-
-1. **克隆仓库**
-   ```bash
-   git clone https://github.com/Tosencen/XMSLEEP.git
-   cd XMSLEEP
+1. 打开 SLEEPYA → `设置` → `其他` → `郭德纲相声`。
+2. **MP3 文件基础地址**填写：
+   ```text
+   https://raw.githubusercontent.com/<你的用户名>/<仓库名>/main/mp3/
    ```
+   注意末尾保留 `/`；如果默认分支不是 `main`，把 `main` 换成你的分支名。
+3. **GitHub 访问令牌**填写第 4 步生成的 PAT。
+4. 点击 `测试连接`，出现「连接成功，目录共 N 集」后点 `保存设置`。
+5. 令牌仅以加密形式保存在手机本机（`EncryptedSharedPreferences`），不会上传到任何服务器，也不会打包进 APK。
 
-2. **配置 Gradle**
-   - 复制 `gradle.properties.example` 为 `gradle.properties`
-   - （可选）配置 GitHub Token 以提升 API 限制
+### 6. 首页使用与本地缓存
 
-3. **打开项目**
-   - 使用 Android Studio 打开项目
-   - 同步 Gradle 依赖
+首页顶部「郭德纲相声」卡片点击开始/停止播放（播放时头像动效与均衡器提示），右侧「下一曲」按钮随机切换一集；相声与白噪音互斥，不会混音。
 
-4. **运行项目**
-   - 连接设备或启动模拟器
-   - 点击运行按钮
+播放过的集数会自动下载到 App 私有目录，以后再播放同一集时先读本地，本地没有才请求云端；切换音频源地址后会自动清理旧地址缓存。`设置 → 郭德纲相声 → 恢复默认` 可清空已填地址和令牌。
 
-## 📖 使用说明
+也可以不用 GitHub：把 `mp3/` 放到任意可直接访问的 HTTPS 目录（自建 NAS、CDN 等），基础地址填该目录 URL，令牌留空即可。正式包禁止明文 HTTP，仅 debug 构建允许本机 HTTP 调试。
 
-### 基本操作
-1. **播放声音**：点击声音卡片开始播放，再次点击停止
-2. **调整音量**：播放时点击卡片右下角的音量图标，可以单独调节每个声音的音量
-3. **设置倒计时**：点击右下角的倒计时按钮，设置自动停止时间
+### 常见问题
 
-### 界面操作
-4. **切换主题**：点击左上角的主题切换按钮，在浅色和深色模式之间切换
-5. **自定义设置**：在设置页面可以调整主题颜色、隐藏动画等
-6. **预设管理**：点击声音卡片标题，选择"添加到预设"可将声音添加到当前预设
-7. **预设切换**：在底部预设区域可以切换 3 个不同的预设，每个预设最多保存 10 个声音
-8. **收藏功能**：点击声音卡片标题，选择"收藏"可将声音添加到收藏列表
-9. **B站电台**：在电台页面点击搜索按钮，可按分类搜索 Bilibili 直播间，点击图钉图标收藏常用房间
+- **测试返回 401 / 404**：令牌无效、PAT 未授予该仓库 `Contents: Read-only`，或仓库里还没推送 `mp3/catalog.json`。
+- **连接超时**：检查手机网络是否能访问 `raw.githubusercontent.com`；私有仓库不能用浏览器直接播放，也不能匿名访问 raw 文件。
+- **播放前等待较久**：首次播放需从网络拉取音频首段；播放过一次并缓存完成后，再次播放同一集即时开始。
 
-### 高级功能
-10. **全局浮动按钮**：当有声音播放时，会出现浮动按钮，点击可展开查看正在播放的声音
-11. **批量添加到预设**：在浮动按钮展开状态下，可以将正在播放的声音批量添加到当前预设
-12. **智能收起**：滚动页面或切换标签时，浮动按钮会自动收起，避免遮挡内容
+## 下载
 
-## ⚠️ 声音来源说明
+最新 APK 在 [GitHub Releases](https://github.com/qicoka/SLEEPYA/releases) 发布。
 
-本应用中的声音来源如下：
+版本约定：每次发布 APK 版本号递增 `0.01`（例如 `2.3.6` → `2.3.7`），同时 `versionCode` 加 1。
 
-- **内置声音**：来自开源音频资源库
-- **网络声音**：来自 [moodist](https://github.com/remvze/moodist) 项目，遵循 MIT 开源许可协议
-- **第三方资源**：部分声音来自第三方提供商，遵循相应的许可协议
-  - 遵循 **Pixabay Content License** 的声音：[Pixabay Content License](https://pixabay.com/service/license-summary/)
-  - 遵循 **CC0** 的声音：[Creative Commons Zero License](https://creativecommons.org/publicdomain/zero/1.0/)
+## 构建
 
-## 🔒 隐私说明
+- **Android Studio**：Ladybug | 2024.2.1 或更高版本
+- **JDK**：17
+- **Gradle**：9.9.4
+- **Android SDK**：`compileSdk 37.1`、`minSdk 26`（Android 8.0）、`targetSdk 34`（Android 14）
 
-本应用重视您的隐私保护。为改进产品体验，应用会收集**匿名**使用统计（如活跃用户数、崩溃报告），**不会**收集任何个人身份信息。
+```bash
+git clone https://github.com/qicoka/SLEEPYA.git
+cd SLEEPYA
+./gradlew assembleDebug
+```
 
-## 📄 许可证
+产物位于 `app/build/outputs/apk/debug/app-debug.apk`。签名正式包需在 `gradle.properties.local` 或 `-P` 参数中提供 keystore 信息，不要把签名凭据提交到仓库。
 
-本项目采用 [MIT License](LICENSE) 许可证。
+## 使用说明
 
-## 🤝 贡献
+- 点击首页声音卡片开始/停止播放，播放时点击卡片右下角音量图标可单独调节音量
+- 右下角倒计时按钮可设置定时停止；底部可切换 3 组预设，每组最多保存 10 个声音
+- 长按声音卡片可添加到预设、收藏、置顶或调整单声音量
+- 设置页可调整主题颜色、背景、语言、天气、通知与郭德纲相声源
 
-欢迎提交 Issue 和 Pull Request！
+## 声音来源与版权
 
-### 贡献指南
-1. Fork 本仓库
-2. 创建特性分支 (`git checkout -b feature/AmazingFeature`)
-3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
-4. 推送到分支 (`git push origin feature/AmazingFeature`)
-5. 开启 Pull Request
+- 内置白噪音与网络声音来自开源音频资源库，遵循各自原始许可（含 Pixabay Content License、CC0 等）
+- 郭德纲相声音频不由本仓库提供，由用户自行准备并存放于个人私有仓库；相关录音版权归德云社及原权利人所有，仅限个人合法范围内使用，不得公开分享或商业传播
+- MIT 许可证仅覆盖本项目的源代码，不覆盖上述第三方音频内容
 
-## 👤 作者
+## 隐私说明
 
-**Tosencen**
+应用不会收集个人身份信息。用户自行填写的 GitHub 访问令牌与天气服务 Key 仅加密保存在本机，不随 APK 分发，也不会上传。提交到 GitHub 或发布 APK 前请检查代码中不含令牌、Cookie、私钥等隐私信息。
 
-- GitHub: [@Tosencen](https://github.com/Tosencen)
+## 许可证
 
-## 🙏 致谢
-
-- [moodist](https://github.com/remvze/moodist) - 网络音频资源来源
-- [Material Design 3](https://m3.material.io/) - UI 设计规范
-- [MaterialKolor](https://github.com/material-foundation/material-color-utilities) - 动态颜色方案
-
----
-
-<div align="center">
-
-**⭐ 如果这个项目对你有帮助，请给个 Star！**
-
----
-
-### 随喜
-
-<img src="docs/wechat_donate_qr.jpg" width="200" />
-
-© 2026 XMSLEEP. All rights reserved.
-
-</div>
+本项目采用 [MIT License](LICENSE) 许可证，详见 [LICENSE](LICENSE)。
