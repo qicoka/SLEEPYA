@@ -22,6 +22,8 @@ object GdgStorage {
     const val PARTS_SUB_DIR = ".parts"
     private const val LIBRARY_VERSION = "3.5" // 音频库目录版本；升级后清除旧版本地 MP3
     private const val VERSION_MARKER = ".version"
+    private const val CHUNKS_FORMAT = "32k" // 分块大小；改变后旧 .done 索引不兼容，需清空
+    private const val FORMAT_MARKER = ".format"
 
     /** /sdcard/Music/SLEEPYA */
     fun downloadsDir(): File =
@@ -36,15 +38,21 @@ object GdgStorage {
             val root = downloadsDir()
             if (!root.isDirectory) return
             val marker = File(root, VERSION_MARKER)
-            if (marker.isFile && marker.readText().trim() == LIBRARY_VERSION) return
-            root.listFiles()?.forEach { f ->
-                if (f.isFile && (f.name.endsWith(".mp3", ignoreCase = true) ||
-                            f.name.endsWith(".part") || f.name.endsWith(".done"))) {
-                    runCatching { f.delete() }
+            if (!marker.isFile || marker.readText().trim() != LIBRARY_VERSION) {
+                root.listFiles()?.forEach { f ->
+                    if (f.isFile && (f.name.endsWith(".mp3", ignoreCase = true) ||
+                                f.name.endsWith(".part") || f.name.endsWith(".done"))) {
+                        runCatching { f.delete() }
+                    }
                 }
+                partsDir().listFiles()?.forEach { runCatching { it.delete() } }
+                marker.writeText(LIBRARY_VERSION)
             }
-            partsDir().listFiles()?.forEach { runCatching { it.delete() } }
-            marker.writeText(LIBRARY_VERSION)
+            val fmt = File(partsDir(), FORMAT_MARKER)
+            if (!fmt.isFile || fmt.readText().trim() != CHUNKS_FORMAT) {
+                partsDir().listFiles()?.forEach { runCatching { it.delete() } }
+                fmt.writeText(CHUNKS_FORMAT)
+            }
         }
     }
 
