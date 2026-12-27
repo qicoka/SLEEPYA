@@ -20,7 +20,7 @@ object GdgStorage {
 
     const val SUB_DIR = "SLEEPYA"
     const val PARTS_SUB_DIR = ".parts"
-    private const val LIBRARY_VERSION = "3.4" // 音频库目录版本；升级后清除旧版本地 MP3
+    private const val LIBRARY_VERSION = "3.5" // 音频库目录版本；升级后清除旧版本地 MP3
     private const val VERSION_MARKER = ".version"
 
     /** /sdcard/Music/SLEEPYA */
