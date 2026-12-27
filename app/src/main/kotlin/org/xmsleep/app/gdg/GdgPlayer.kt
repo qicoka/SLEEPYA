@@ -9,14 +9,7 @@ import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
-import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultDataSource
-import androidx.media3.datasource.DefaultHttpDataSource
-import androidx.media3.datasource.HttpDataSource
-import androidx.media3.datasource.cache.CacheDataSource
-import androidx.media3.datasource.cache.LeastRecentlyUsedCacheEvictor
-import androidx.media3.datasource.cache.SimpleCache
-import androidx.media3.database.StandaloneDatabaseProvider
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import kotlinx.coroutines.CoroutineScope
@@ -33,24 +26,19 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.xmsleep.app.audio.AudioManager
 import org.xmsleep.app.utils.Logger
-import java.io.BufferedOutputStream
 import java.io.File
-import java.io.FileOutputStream
-import java.util.concurrent.ConcurrentHashMap
 
 /**
  * 郭德纲相声单曲连续播放器（与白噪音互斥，避免混音）。
- * 边加载边播放：ExoPlayer 通过 Media3 CacheDataSource 流式读取云端 MP3，
- * 收到的音频数据实时写入手机公共目录 Music/SLEEPYA/cache 下；
- * 一集缓存完整后自动导出为 Music/SLEEPYA/NNN.mp3，下次播放直接读本地完整文件。
- * 私有仓库请求由 DefaultHttpDataSource 携带 Authorization: Bearer <PAT>。
+ * 边加载边播放：ExoPlayer 通过 ChunkedGdgDataSource 多线程 Range 分块下载云端 MP3，
+ * 直接写入手机公共目录 Music/SLEEPYA 下的 .parts 临时文件，整集完成后成为 NNN.mp3；
+ * 下次播放直接读本地完整 MP3。私有仓库请求携带 Authorization: Bearer <PAT>。
  */
 class GdgPlayer private constructor(private val appContext: Context) {
 
     companion object {
         private const val TAG = "GdgPlayer"
         private const val MIN_VALID_BYTES = 100_000L
-        private const val MAX_CACHE_BYTES = 1_000_000_000L // 本地缓存上限 1 GB，LRU 淘汰
         private const val PROGRESS_PREFS = "gdg_playback_progress"
         private const val SAVE_INTERVAL_TICKS = 10 // 每 5 秒落盘一次播放位置
 
@@ -69,10 +57,6 @@ class GdgPlayer private constructor(private val appContext: Context) {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val cacheScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    // 播放流直接写入 Media3 SimpleCache，不再单独后台重复下载整集
-    private var mediaCache: SimpleCache? = null
-    /** 记录每个云端 URL 的完整字节数，用于判断一集是否已缓存完整并导出 MP3 */
-    private val contentLengths = ConcurrentHashMap<String, Long>()
 
     private var player: ExoPlayer? = null
     private var ticker: Job? = null
@@ -124,65 +108,10 @@ class GdgPlayer private constructor(private val appContext: Context) {
         refreshCacheStats()
     }
 
-    /** 流式分片缓存位于 /sdcard/Music/SLEEPYA/cache/<hash>，按数据源与版本区分 */
-    private fun cacheDir(): File = GdgStorage.cacheDir(appContext).apply { mkdirs() }
-
-    /** 完整 MP3 导出目录 /sdcard/Music/SLEEPYA */
+    /** 完整 MP3 与分块下载目录 /sdcard/Music/SLEEPYA */
     private fun downloadsDir(): File = GdgStorage.downloadsDir()
 
     private fun exportedFile(fileName: String): File = File(downloadsDir(), File(fileName).name)
-
-    /** 包装 HttpDataSource，记录从 0 开始请求时的完整内容长度 */
-    private class LengthRecorderHttpDataSource(
-        private val upstream: HttpDataSource,
-        private val onLength: (String, Long) -> Unit
-    ) : HttpDataSource by upstream {
-        override fun open(dataSpec: DataSpec): Long {
-            val length = upstream.open(dataSpec)
-            if (length > 0L) {
-                val total = runCatching {
-                    upstream.getResponseHeaders().entries
-                        .firstOrNull { it.key.equals("Content-Range", ignoreCase = true) }
-                        ?.value?.firstOrNull()
-                        ?.substringAfterLast('/')?.toLongOrNull()
-                }.getOrNull() ?: if (dataSpec.position == 0L) length else dataSpec.position + length
-                if (total > 0L) onLength(dataSpec.uri.toString(), total)
-            }
-            return length
-        }
-    }
-
-    private class LengthRecorderFactory(
-        private val upstream: HttpDataSource.Factory,
-        private val onLength: (String, Long) -> Unit
-    ) : HttpDataSource.Factory {
-        override fun createDataSource(): HttpDataSource =
-            LengthRecorderHttpDataSource(upstream.createDataSource(), onLength)
-
-        override fun setDefaultRequestProperties(
-            defaultRequestProperties: MutableMap<String, String>
-        ): HttpDataSource.Factory = apply {
-            upstream.setDefaultRequestProperties(defaultRequestProperties)
-        }
-    }
-
-    /** Media3 本地缓存实例：与播放流共用，边播边写入，不额外重复下载 */
-    @Synchronized
-    private fun cache(): SimpleCache {
-        val current = mediaCache
-        if (current != null) return current
-        val created = SimpleCache(
-            cacheDir(),
-            LeastRecentlyUsedCacheEvictor(MAX_CACHE_BYTES),
-            StandaloneDatabaseProvider(appContext)
-        )
-        mediaCache = created
-        return created
-    }
-
-    /** 与 CacheDataSource 的 cacheKeyFactory（默认 URL）保持一致 */
-    private fun cacheKey(fileName: String): String =
-        GdgSourceConfig.episodeUrl(appContext, File(fileName).name)
 
     /** Music/SLEEPYA 下是否已有该集的完整 MP3 */
     private fun hasCompleteLocal(fileName: String): Boolean {
@@ -190,19 +119,12 @@ class GdgPlayer private constructor(private val appContext: Context) {
         return local.isFile && local.length() > MIN_VALID_BYTES
     }
 
-    /** 该集是否已有本地完整 MP3 或缓存片段 */
-    private fun hasCachedData(fileName: String): Boolean {
-        if (hasCompleteLocal(fileName)) return true
-        return runCatching {
-            cache().getCachedSpans(cacheKey(fileName)).any { it.isCached && it.length > MIN_VALID_BYTES }
-        }.getOrDefault(false)
-    }
-
     private fun progressPrefs(): SharedPreferences =
         appContext.getSharedPreferences(PROGRESS_PREFS, Context.MODE_PRIVATE)
 
-    /** 播放进度按数据源隔离，切换地址后不会串用旧进度 */
-    private fun progressScope(): String = cacheDir().name
+    /** 播放进度按数据源隔离，切换地址后不会串用旧进度（保留原有作用域哈希） */
+    private fun progressScope(): String =
+        (GdgSourceConfig.getBaseUrl(appContext) + "|3.1").hashCode().toUInt().toString(16)
 
     private fun savedPosition(fileName: String): Long {
         val name = File(fileName).name
@@ -242,19 +164,9 @@ class GdgPlayer private constructor(private val appContext: Context) {
 
     fun refreshCacheStats() {
         cacheScope.launch {
-            val c = runCatching { cache() }.getOrNull() ?: return@launch
             var count = 0
             var bytes = 0L
             runCatching {
-                for (key in c.keys) {
-                    var len = 0L
-                    for (span in c.getCachedSpans(key)) if (span.isCached) len += span.length
-                    if (len > MIN_VALID_BYTES) {
-                        count++
-                        bytes += len
-                    }
-                }
-                // 统计已导出到 Music/SLEEPYA 的完整 MP3
                 downloadsDir().listFiles()?.forEach { f ->
                     if (f.isFile && f.name.endsWith(".mp3", ignoreCase = true) && f.length() > MIN_VALID_BYTES) {
                         count++
@@ -269,23 +181,20 @@ class GdgPlayer private constructor(private val appContext: Context) {
 
     fun clearCache() {
         cacheScope.launch {
-            val c = runCatching { cache() }.getOrNull() ?: return@launch
-            runCatching { c.keys.toList().forEach { c.removeResource(it) } }
             runCatching {
                 downloadsDir().listFiles()?.forEach { f ->
                     if (f.isFile && (f.name.endsWith(".mp3", ignoreCase = true) || f.name.endsWith(".part"))) {
                         f.delete()
                     }
                 }
+                GdgStorage.partsDir().deleteRecursively()
             }
             _cachedCount.value = 0
             _cachedBytes.value = 0L
         }
     }
 
-    /**
-     * 本地完整 MP3 优先；没有则走云端 URL 由 CacheDataSource 边播边缓存到 Music/SLEEPYA/cache。
-     */
+    /** 本地完整 MP3 优先；没有则走云端 URL 由分块下载器边下边播 */
     private fun mediaItemFor(ep: GdgEpisode): MediaItem {
         val name = File(ep.file).name
         val local = exportedFile(name)
@@ -296,55 +205,10 @@ class GdgPlayer private constructor(private val appContext: Context) {
                 .setMediaId(name)
                 .build()
         }
-        if (hasCachedData(name)) Logger.d(TAG, "命中本地缓存片段: $name")
         return MediaItem.Builder()
             .setUri(GdgSourceConfig.episodeUrl(appContext, ep.file))
             .setMediaId(name)
             .build()
-    }
-
-    /**
-     * 当某一集的缓存分片已连续覆盖整首音频时，拼接导出成可直接播放的 NNN.mp3
-     * 到 /sdcard/Music/SLEEPYA/。仅在非播放中调用，避免与正在读取的分片冲突。
-     */
-    private fun maybeExportComplete(fileName: String) {
-        cacheScope.launch {
-            val name = File(fileName).name
-            val target = exportedFile(name)
-            if (target.exists()) return@launch
-            val url = cacheKey(name)
-            val total = contentLengths[url] ?: return@launch
-            val spans = runCatching {
-                cache().getCachedSpans(url).filter { it.isCached && it.length > 0 }.sortedBy { it.position }
-            }.getOrNull() ?: return@launch
-            if (spans.isEmpty()) return@launch
-            var offset = 0L
-            for (span in spans) {
-                if (span.position != offset) return@launch // 不连续，尚未下载完整
-                offset += span.length
-            }
-            if (total <= MIN_VALID_BYTES || offset < total - 8_192L) return@launch
-
-            val part = File(downloadsDir(), "$name.part")
-            runCatching {
-                BufferedOutputStream(FileOutputStream(part, false)).use { out ->
-                    for (span in spans) {
-                        val spanFile = span.file ?: return@launch
-                        spanFile.inputStream().use { input -> input.copyTo(out) }
-                    }
-                }
-                if (part.length() != offset) {
-                    part.delete()
-                    return@launch
-                }
-                if (target.exists()) part.delete() else part.renameTo(target)
-                Logger.d(TAG, "已导出完整 MP3: ${target.absolutePath} (${target.length()} 字节)")
-                refreshCacheStats()
-            }.onFailure {
-                Logger.e(TAG, "导出 MP3 失败: ${it.message}")
-                runCatching { part.delete() }
-            }
-        }
     }
 
     /** 停止或切集前记录当前集数的播放位置 */
@@ -367,22 +231,9 @@ class GdgPlayer private constructor(private val appContext: Context) {
         stopTicker()
 
         val headers = GdgSourceConfig.authHeadersFor(appContext, GdgSourceConfig.getBaseUrl(appContext))
-        val httpDataSourceFactory = DefaultHttpDataSource.Factory()
-            .setConnectTimeoutMs(30_000)
-            .setReadTimeoutMs(60_000)
-            .setAllowCrossProtocolRedirects(true)
-            .apply {
-                if (headers.isNotEmpty()) setDefaultRequestProperties(headers)
-            }
-        // CacheDataSource：本地缓存优先读磁盘，未缓存部分边播边写入 Music/SLEEPYA/cache；鉴权头继续生效
-        val recordingFactory = LengthRecorderFactory(httpDataSourceFactory) { url, len ->
-            contentLengths[url] = len
-        }
-        val cacheDataSourceFactory = CacheDataSource.Factory()
-            .setCache(cache())
-            .setUpstreamDataSourceFactory(recordingFactory)
-            .setFlags(CacheDataSource.FLAG_IGNORE_CACHE_ON_ERROR)
-        val dataSourceFactory = DefaultDataSource.Factory(appContext, cacheDataSourceFactory)
+        // 6 线程 Range 分块下载，边下边播，整集完成后直接成为 Music/SLEEPYA/NNN.mp3
+        val chunkedFactory = ChunkedGdgDataSource.factory(headers)
+        val dataSourceFactory = DefaultDataSource.Factory(appContext, chunkedFactory)
 
         val created = ExoPlayer.Builder(appContext)
             .setLoadControl(org.xmsleep.app.audio.PlaybackBuffers.lowLatency())
@@ -409,17 +260,13 @@ class GdgPlayer private constructor(private val appContext: Context) {
                             _paused.value = !this@apply.playWhenReady && this@apply.mediaItemCount > 0
                             saveCurrentProgress()
                             stopTicker()
-                            activeMediaId?.let { maybeExportComplete(it) }
                             refreshCacheStats()
                         }
                     }
 
                     override fun onPlaybackStateChanged(playbackState: Int) {
                         if (playbackState == Player.STATE_ENDED) {
-                            activeMediaId?.let { name ->
-                                clearProgress(name)
-                                maybeExportComplete(name)
-                            }
+                            activeMediaId?.let { clearProgress(it) }
                             _isLoading.value = false
                         } else if (playbackState == Player.STATE_BUFFERING && _active.value) {
                             _isLoading.value = true
@@ -631,7 +478,6 @@ class GdgPlayer private constructor(private val appContext: Context) {
         saveCurrentProgress()
         player?.stop()
         player?.clearMediaItems()
-        activeMediaId?.let { maybeExportComplete(it) }
         activeMediaId = null
         _isPlaying.value = false
         _active.value = false
@@ -643,26 +489,13 @@ class GdgPlayer private constructor(private val appContext: Context) {
         stopTicker()
     }
 
-    @Synchronized
-    private fun releaseCache() {
-        runCatching { mediaCache?.release() }
-        mediaCache = null
-    }
-
-    /** 切换数据源后清理旧地址对应的缓存目录，并清理迁移前的 App 私有缓存 */
+    /** 清理旧版流式分片缓存与 App 私有缓存，保留 .parts 下的分块下载进度 */
     private fun cleanupStaleCaches() {
         cacheScope.launch {
-            releaseCache()
-            val current = cacheDir()
-            val root = File(GdgStorage.downloadsDir(), "cache")
-            root.listFiles()
-                ?.filter { it.isDirectory && it.absolutePath != current.absolutePath }
-                ?.forEach { dir -> runCatching { dir.deleteRecursively() } }
-            // 清理未完成的临时导出文件
+            runCatching { File(GdgStorage.downloadsDir(), "cache").deleteRecursively() }
             GdgStorage.downloadsDir().listFiles()
                 ?.filter { it.isFile && it.name.endsWith(".part") }
                 ?.forEach { runCatching { it.delete() } }
-            // 一次性删除旧版本 App 私有目录中的相声缓存，确保音频只保存在 Music/SLEEPYA
             runCatching { File(appContext.filesDir, "gdg_cache").deleteRecursively() }
         }
     }
@@ -670,14 +503,12 @@ class GdgPlayer private constructor(private val appContext: Context) {
     /** 设置页修改地址/令牌后调用，下次播放自动使用新鉴权 */
     fun onConfigChanged() {
         configSignature = ""
-        releaseCache()
         cleanupStaleCaches()
         refreshCacheStats()
     }
 
     fun dispose() {
         stop()
-        releaseCache()
         cacheScope.cancel()
         player?.release()
         player = null
