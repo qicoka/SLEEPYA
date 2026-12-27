@@ -20,6 +20,8 @@ object GdgStorage {
 
     const val SUB_DIR = "SLEEPYA"
     const val PARTS_SUB_DIR = ".parts"
+    private const val LIBRARY_VERSION = "3.4" // 音频库目录版本；升级后清除旧版本地 MP3
+    private const val VERSION_MARKER = ".version"
 
     /** /sdcard/Music/SLEEPYA */
     fun downloadsDir(): File =
@@ -27,6 +29,24 @@ object GdgStorage {
 
     /** /sdcard/Music/SLEEPYA/.parts */
     fun partsDir(): File = File(downloadsDir(), PARTS_SUB_DIR)
+
+    /** 音频库版本升级后丢弃旧版本地 MP3 与未完成分块，避免残留已抹除的唱曲段落 */
+    fun ensureLibraryVersion() {
+        runCatching {
+            val root = downloadsDir()
+            if (!root.isDirectory) return
+            val marker = File(root, VERSION_MARKER)
+            if (marker.isFile && marker.readText().trim() == LIBRARY_VERSION) return
+            root.listFiles()?.forEach { f ->
+                if (f.isFile && (f.name.endsWith(".mp3", ignoreCase = true) ||
+                            f.name.endsWith(".part") || f.name.endsWith(".done"))) {
+                    runCatching { f.delete() }
+                }
+            }
+            partsDir().listFiles()?.forEach { runCatching { it.delete() } }
+            marker.writeText(LIBRARY_VERSION)
+        }
+    }
 
     /** 当前设备是否具备写入公共 Music 目录的权限 */
     fun canWrite(context: Context): Boolean {
