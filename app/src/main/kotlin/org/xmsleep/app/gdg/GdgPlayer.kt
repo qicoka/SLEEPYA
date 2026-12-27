@@ -63,6 +63,10 @@ class GdgPlayer private constructor(private val appContext: Context) {
     private var configSignature = ""
     /** 当前正在播放的集数文件名，用于切集/退出时准确保存或清除断点 */
     private var activeMediaId: String? = null
+    /** 「下一曲」4 拍循环：0=本地完整集，1~3=云端新集 */
+    private var nextCycleStep = 0
+    /** 最近选过的云端集，避免 3 拍内重复 */
+    private val recentCloud = ArrayDeque<Int>()
 
     private val _episodes = MutableStateFlow<List<GdgEpisode>>(emptyList())
     val episodes: StateFlow<List<GdgEpisode>> = _episodes.asStateFlow()
@@ -367,10 +371,10 @@ class GdgPlayer private constructor(private val appContext: Context) {
             val local = candidates.filter { hasCompleteLocal(list[it].file) }
             if (local.isNotEmpty()) {
                 val chosen = local.random()
-                Logger.d(TAG, "下一曲命中本地完整 MP3: ${list[chosen].file}")
+                Logger.d(TAG, "命中本地完整 MP3: ${list[chosen].file}")
                 return chosen
             }
-            Logger.d(TAG, "本地无完整 MP3，下一曲从云端随机")
+            Logger.d(TAG, "本地无完整 MP3，从云端随机")
         }
         return candidates.random()
     }
@@ -390,7 +394,11 @@ class GdgPlayer private constructor(private val appContext: Context) {
         if (target >= 0) play(context, list, target)
     }
 
-    /** 首页「下一曲」：本地有完整 MP3 时随机播本地完整集，否则从云端随机播一集 */
+    /**
+     * 首页「下一曲」按 1 本地 + 3 云端循环：
+     * 第 1 拍在本地完整 MP3 中随机（无本地完整集则退化云端）；
+     * 第 2~4 拍优先从尚未下载完整的云端集随机，边下边播并保存到本地。
+     */
     @UnstableApi
     fun nextRandom(context: Context = appContext) {
         if (_episodes.value.isEmpty()) {
@@ -398,8 +406,32 @@ class GdgPlayer private constructor(private val appContext: Context) {
             return
         }
         val list = _episodes.value
-        val target = randomIndex(preferLocal = true, excludeIndex = _currentIndex.value)
-        if (target >= 0) play(context, list, target)
+        val exclude = _currentIndex.value
+        val candidates = list.indices.filter { it != exclude }
+        if (candidates.isEmpty()) return
+        val step = nextCycleStep % 4
+        nextCycleStep = (step + 1) % 4
+        val local = candidates.filter { hasCompleteLocal(list[it].file) }
+        val target = if (step == 0) {
+            if (local.isNotEmpty()) {
+                val chosen = local.random()
+                Logger.d(TAG, "下一曲 1/4 本地完整 MP3: ${list[chosen].file}")
+                chosen
+            } else {
+                Logger.d(TAG, "下一曲 1/4 无本地完整 MP3，改从云端随机")
+                candidates.random()
+            }
+        } else {
+            val cloud = candidates.filter { !hasCompleteLocal(list[it].file) }
+            val pool = cloud.ifEmpty { candidates }
+            val fresh = pool.filter { it !in recentCloud }
+            val chosen = fresh.ifEmpty { pool }.random()
+            recentCloud.addLast(chosen)
+            if (recentCloud.size > 3) recentCloud.removeFirst()
+            Logger.d(TAG, "下一曲 ${step + 1}/4 云端新集: ${list[chosen].file}")
+            chosen
+        }
+        play(context, list, target)
     }
 
     /** 开始从指定集播放；会暂停白噪音，避免与相声叠加 */
