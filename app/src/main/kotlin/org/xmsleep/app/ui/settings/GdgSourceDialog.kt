@@ -1,6 +1,7 @@
 package org.xmsleep.app.ui.settings
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
@@ -13,6 +14,7 @@ import kotlinx.coroutines.launch
 import org.xmsleep.app.gdg.GdgCatalog
 import org.xmsleep.app.gdg.GdgPlayer
 import org.xmsleep.app.gdg.GdgSourceConfig
+import org.xmsleep.app.gdg.GdgStorage
 import org.xmsleep.app.ui.components.FrostedGlassSheet
 import org.xmsleep.app.ui.components.FrostedPopup
 
@@ -32,6 +34,7 @@ fun GdgSourceDialog(
     var testing by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf<String?>(null) }
     var showHelp by remember { mutableStateOf(false) }
+    var storageReady by remember { mutableStateOf(GdgStorage.canWrite(context)) }
 
     fun applyConfig() {
         GdgSourceConfig.save(context, baseUrl, token)
@@ -67,6 +70,33 @@ fun GdgSourceDialog(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Text(
+                        if (storageReady) "下载目录：手机 Music/SLEEPYA（可写入）"
+                        else "下载目录：手机 Music/SLEEPYA（需开启所有文件访问权限）",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = if (storageReady) MaterialTheme.colorScheme.primary
+                        else MaterialTheme.colorScheme.error,
+                        modifier = Modifier.weight(1f)
+                    )
+                    if (!storageReady) {
+                        TextButton(
+                            onClick = {
+                                GdgStorage.managePermissionIntent(context)?.let { intent ->
+                                    runCatching { context.startActivity(intent) }
+                                }
+                                storageReady = GdgStorage.canWrite(context)
+                            }
+                        ) {
+                            Text("开启权限")
+                        }
+                    }
+                }
 
                 OutlinedTextField(
                     value = baseUrl,
@@ -162,7 +192,7 @@ fun GdgSourceDialog(
                         "3. 基础地址填 https://raw.githubusercontent.com/<用户名>/<仓库名>/main/mp3/ ，PAT 填到上方「访问令牌」；仅加密保存在本机，不会上传。\n" +
                         "4. 也可使用任意可直接访问的 HTTP 目录（如自建 NAS/图床/CDN），此时令牌留空即可。\n" +
                         "5. 若测试返回 401/404，说明令牌无效、权限不足，或仓库里还没有上传 mp3 文件。\n" +
-                        "6. 播放过的集数会自动缓存到本机私有目录，再次播放时优先读本地，本地没有才使用云端。",
+                        "6. 播放时边播边缓存到手机公共目录 Music/SLEEPYA/cache，整集缓存完成后自动导出为 Music/SLEEPYA/NNN.mp3；再次播放优先读本地完整 MP3。Android 11 及以上需开启「所有文件访问权限」。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

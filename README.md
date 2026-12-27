@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.x-blue.svg)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://www.android.com/)
-[![Version](https://img.shields.io/badge/version-2.4.7-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
+[![Version](https://img.shields.io/badge/version-2.4.8-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
 
 [下载](#下载) • [功能特性](#功能特性) • [郭德纲相声源配置](#郭德纲相声源配置) • [构建](#构建) • [许可证](#许可证)
 
@@ -108,7 +108,7 @@ git push
 
 首页顶部「郭德纲相声」卡片点击开始/停止播放（播放时头像动效与均衡器提示），右侧「下一曲」按钮随机切换一集；相声与白噪音互斥，不会混音。
 
-相声采用边加载边播放：收到首段音频即开始播放，同时把播放流实时写入 App 私有缓存（Media3 CacheDataSource，本地缓存上限 1 GB），不会等整集下载完再播。以后再播放同一集时优先读本地已缓存片段，只有缺失部分才请求云端；切换音频源地址后会自动清理旧地址缓存。倒计时一旦开始就独立运行，不受暂停、停止或切换声音影响，只在倒计时结束或用户手动取消时停止；点击「郭德纲相声」时若已有倒计时则继续沿用，没有才自动开始 20 分钟。每集播放位置都会定期保存，停止、倒计时到点或重新启动 App 后再点「郭德纲相声」会从上次未播完的位置继续，整集播完则自动清除断点。`设置 → 郭德纲相声 → 恢复默认` 可清空已填地址和令牌。
+相声采用边加载边播放：收到首段音频即开始播放，同时把播放流实时写入手机公共目录 `Music/SLEEPYA/cache`（Media3 CacheDataSource，缓存上限 1 GB），不会等整集下载完再播；一集缓存完整后会自动导出成可直接播放的 `Music/SLEEPYA/NNN.mp3`，以后再播放同一集优先读本地完整 MP3，只有缺失部分才请求云端。Android 11 及以上首次播放前需在「设置 → 郭德纲相声」中开启「所有文件访问权限」，Android 9 及以下需允许存储写入权限；切换音频源地址后会自动清理旧地址缓存。倒计时一旦开始就独立运行，不受暂停、停止或切换声音影响，只在倒计时结束或用户手动取消时停止；点击「郭德纲相声」时若已有倒计时则继续沿用，没有才自动开始 20 分钟。每集播放位置都会定期保存，停止、倒计时到点或重新启动 App 后再点「郭德纲相声」会从上次未播完的位置继续，整集播完则自动清除断点。`设置 → 郭德纲相声 → 恢复默认` 可清空已填地址和令牌。
 
 也可以不用 GitHub：把 `mp3/` 放到任意可直接访问的 HTTPS 目录（自建 NAS、CDN 等），基础地址填该目录 URL，令牌留空即可。正式包禁止明文 HTTP，仅 debug 构建允许本机 HTTP 调试。
 
