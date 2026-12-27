@@ -1,5 +1,5 @@
 {
-  "version": "3.4",
+  "version": "3.5",
   "source": "https://github.com/hellohuaxuan/xiangsheng",
   "count": 80,
   "note": "已复检并抹去唱曲段落或删除含唱曲文件；48k 单声道，原标题写入 ID3 title 标签",
@@ -11,7 +11,7 @@
       "file": "001.mp3",
       "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/31%E5%8F%B7%E6%8A%80%E5%B8%88.m4a",
       "originalFile": "001.mp3",
-      "durationSec": 2112.5
+      "durationSec": 2109.0
     },
     {
       "index": 2,
@@ -29,7 +29,7 @@
       "file": "003.mp3",
       "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E4%B8%A4%E5%85%83%E5%8F%A4%E7%8E%A9%E5%BA%97.m4a",
       "originalFile": "004.mp3",
-      "durationSec": 1569.3
+      "durationSec": 1567.6
     },
     {
       "index": 4,
@@ -560,7 +560,7 @@
       "file": "062.mp3",
       "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E7%88%B1%E6%83%85%E4%B8%87%E5%B2%81.m4a",
       "originalFile": "093.mp3",
-      "durationSec": 2933.1
+      "durationSec": 2930.3
     },
     {
       "index": 63,
@@ -650,7 +650,7 @@
       "file": "072.mp3",
       "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E6%88%91%E6%9C%89%E5%BC%BA%E8%BF%AB%E7%97%87.m4a",
       "originalFile": "110.mp3",
-      "durationSec": 1249.3
+      "durationSec": 1246.8
     },
     {
       "index": 73,
@@ -659,7 +659,7 @@
       "file": "073.mp3",
       "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E6%88%91%E8%A6%81%E5%8E%BB%E7%BE%8E%E5%9B%BD.m4a",
       "originalFile": "111.mp3",
-      "durationSec": 2053.3
+      "durationSec": 2051.5
     },
     {
       "index": 74,
