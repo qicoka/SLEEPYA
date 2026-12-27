@@ -47,6 +47,10 @@ class ChunkedGdgDataSource private constructor(
         /** 跨 DataSource 实例去重，避免 ExoPlayer 重开时重复请求同一个块 */
         private val inFlight = ConcurrentHashMap<String, MutableSet<Int>>()
 
+        /** 当前正在播放的分块下载器；切集时取消上一集尚未开始的排队块，避免多路抢带宽 */
+        @Volatile
+        private var active: ChunkedGdgDataSource? = null
+
         fun factory(headers: Map<String, String>): DataSource.Factory = Factory(headers)
     }
 
@@ -160,6 +164,10 @@ class ChunkedGdgDataSource private constructor(
                 RandomAccessFile(part, "rw")
             }
         }
+        val previous = active
+        active = this
+        if (previous != null && previous !== this) previous.cancelQueued()
+
         doneChunks.clear()
         futures.clear()
         flightSet = inFlight.getOrPut(name) { ConcurrentHashMap.newKeySet() }
@@ -190,6 +198,13 @@ class ChunkedGdgDataSource private constructor(
 
         Logger.d(TAG, "分块下载 $name: ${totalLength} 字节 / ${chunkCount} 块 / ${THREADS} 线程，已完成 ${doneChunks.size} 块")
         return endPosition - position
+    }
+
+    /** 取消尚未开始的排队块；正在下载的块自然收尾并写入 .done，切回时可续传 */
+    private fun cancelQueued() {
+        futures.values.forEach { runCatching { it.cancel(false) } }
+        futures.clear()
+        flightSet.clear()
     }
 
     private fun fallbackToHttp(spec: DataSpec, reason: String): Long {
