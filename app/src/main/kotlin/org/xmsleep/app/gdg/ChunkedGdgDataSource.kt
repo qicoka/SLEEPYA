@@ -24,11 +24,10 @@ import java.util.concurrent.atomic.AtomicBoolean
 /**
  * 多线程分块下载 + 边下边播的 Media3 DataSource。
  *
- * GitHub raw 支持 Range 请求，单连接速度慢时把整集按 CHUNK_SIZE 切块，
- * 用最多 THREADS 个连接并发下载，直接写入 Music/SLEEPYA 下的稀疏 .part 文件；
- * ExoPlayer 按顺序读取，所需块未就绪时等待并优先调度该块，
- * 全部块完成后把 .part 重命名为 NNN.mp3，之后播放直接命中本地完整文件。
- * 中途停止会保留已完成块索引，下次继续下载剩余块。
+ * 直接用首个 32 KiB Range GET 同时拿到文件总长与播放起点附近的音频，
+ * 不额外等待 HEAD 与整块 256 KiB 下载，显著缩短起播等待；
+ * 其余块用最多 THREADS 个连接并发下载到 Music/SLEEPYA/.parts 下的稀疏 .part 文件，
+ * 全部完成后重命名为 Music/SLEEPYA/NNN.mp3，下次直接读本地完整文件。
  */
 @UnstableApi
 class ChunkedGdgDataSource private constructor(
@@ -38,11 +37,14 @@ class ChunkedGdgDataSource private constructor(
 
     companion object {
         private const val TAG = "ChunkedGdgDataSource"
-        private const val CHUNK_SIZE = 256L * 1024L // 256 KiB/块
-        private const val THREADS = 6
+        private const val CHUNK_SIZE = 32L * 1024L // 32 KiB/块，单块小 = 起播快
+        private const val THREADS = 8
         private const val MAX_RETRY = 2
         private const val MIN_VALID_BYTES = 100_000L
         private const val MAX_PART_BYTES = 1_000_000_000L
+
+        /** 跨实例统一文件锁，避免多个 DataSource 同时写同一 .part/.done 产生空洞或脏索引 */
+        private val ioLock = Any()
 
         /** 跨 DataSource 实例去重，避免 ExoPlayer 重开时重复请求同一个块 */
         private val inFlight = ConcurrentHashMap<String, MutableSet<Int>>()
@@ -56,8 +58,8 @@ class ChunkedGdgDataSource private constructor(
 
     class Factory(private val headers: Map<String, String>) : DataSource.Factory {
         private val client = OkHttpClient.Builder()
-            .connectTimeout(25, TimeUnit.SECONDS)
-            .readTimeout(60, TimeUnit.SECONDS)
+            .connectTimeout(15, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
             .retryOnConnectionFailure(true)
             .build()
 
@@ -70,7 +72,6 @@ class ChunkedGdgDataSource private constructor(
     }
 
     private var executor: ExecutorService = newExecutor()
-    private val rafLock = Any()
     private var raf: RandomAccessFile? = null
     private var fallback: DataSource? = null
     private var dataSpec: DataSpec? = null
@@ -97,17 +98,20 @@ class ChunkedGdgDataSource private constructor(
         val dir = partsDir()
         val files = dir.listFiles() ?: return
         if (files.sumOf { it.length() } <= MAX_PART_BYTES) return
-        files.filter { it.name.endsWith(".part") || it.name.endsWith(".done") }
-            .sortedBy { it.lastModified() }
-            .forEach { runCatching { it.delete() } }
+        synchronized(ioLock) {
+            files.filter { it.name.endsWith(".part") || it.name.endsWith(".done") }
+                .sortedBy { it.lastModified() }
+                .forEach { runCatching { it.delete() } }
+        }
     }
 
     override fun addTransferListener(transferListener: TransferListener) = Unit
 
     override fun open(spec: DataSpec): Long {
+        val openedAt = System.currentTimeMillis()
         closed.set(false)
         if (executor.isShutdown) executor = newExecutor()
-        synchronized(rafLock) {
+        synchronized(ioLock) {
             runCatching { raf?.close() }
             raf = null
         }
@@ -134,36 +138,11 @@ class ChunkedGdgDataSource private constructor(
         }
 
         cleanupParts()
-
-        // 用 HEAD 获取文件大小并确认支持 Range；不支持则退化为普通单流播放
-        val totalLength = try {
-            client.newCall(requestBuilder(url).head().build()).execute().use { resp ->
-                if (!resp.isSuccessful) return fallbackToHttp(spec, "HEAD HTTP ${resp.code}")
-                val len = resp.header("Content-Length")?.toLongOrNull()
-                    ?: return fallbackToHttp(spec, "HEAD 缺少 Content-Length")
-                if (resp.header("Accept-Ranges").equals("none", ignoreCase = true)) {
-                    return fallbackToHttp(spec, "服务器不支持 Range")
-                }
-                len
-            }
-        } catch (e: IOException) {
-            return fallbackToHttp(spec, "HEAD 失败: ${e.message}")
-        }
-        if (totalLength <= MIN_VALID_BYTES) return fallbackToHttp(spec, "文件过小: $totalLength")
-
         val part = File(partsDir(), "$name.part")
         val doneFile = File(partsDir(), "$name.done")
-        fileLength = totalLength
-        chunkCount = ((totalLength + CHUNK_SIZE - 1) / CHUNK_SIZE).toInt()
-        synchronized(rafLock) {
-            raf?.close()
-            raf = if (!part.isFile || part.length() != totalLength) {
-                runCatching { doneFile.delete() }
-                RandomAccessFile(part, "rw").apply { setLength(totalLength) }
-            } else {
-                RandomAccessFile(part, "rw")
-            }
-        }
+        val firstIdx = (spec.position / CHUNK_SIZE).toInt()
+        val firstStart = firstIdx * CHUNK_SIZE
+
         val previous = active
         active = this
         if (previous != null && previous !== this) previous.cancelQueued()
@@ -172,22 +151,90 @@ class ChunkedGdgDataSource private constructor(
         futures.clear()
         flightSet = inFlight.getOrPut(name) { ConcurrentHashMap.newKeySet() }
         finalized.set(false)
-        if (doneFile.isFile) {
-            runCatching {
-                doneFile.readLines().forEach { line ->
-                    line.trim().toIntOrNull()?.takeIf { it in 0 until chunkCount }?.let { doneChunks.add(it) }
-                }
-            }
+
+        // 先看本地是否已有起点块：有则完全跳过元数据请求，直接续播并补下剩余块
+        val cached = synchronized(ioLock) {
+            if (part.isFile && doneFile.isFile && part.length() > MIN_VALID_BYTES) {
+                val indices = doneFile.readLines().mapNotNull { it.trim().toIntOrNull() }.toSet()
+                if (indices.contains(firstIdx)) part.length() to indices else null
+            } else null
         }
 
+        val totalLength: Long
+        if (cached != null) {
+            totalLength = cached.first
+            chunkCount = ((totalLength + CHUNK_SIZE - 1) / CHUNK_SIZE).toInt()
+            doneChunks.addAll(cached.second.filter { it in 0 until chunkCount })
+            synchronized(ioLock) {
+                raf = RandomAccessFile(part, "rw")
+            }
+            Logger.d(TAG, "命中本地分块进度 $name: ${totalLength} 字节，已完成 ${doneChunks.size} 块")
+        } else {
+            // 首个 Range 请求既拿总长又直接下载播放起点附近的 32 KiB，立刻可供 ExoPlayer 出声
+            val firstResp = try {
+                client.newCall(requestBuilder(url, "bytes=$firstStart-${firstStart + CHUNK_SIZE - 1}").get().build())
+                    .execute()
+            } catch (e: IOException) {
+                return fallbackToHttp(spec, "首块请求失败: ${e.message}")
+            }
+            if (firstResp.code != 206) {
+                firstResp.close()
+                return fallbackToHttp(spec, "Range 不可用: HTTP ${firstResp.code}")
+            }
+            try {
+                firstResp.use { resp ->
+                    val len = resp.header("Content-Range")?.substringAfterLast('/')?.toLongOrNull()
+                        ?: return fallbackToHttp(spec, "Content-Range 缺少总长")
+                    if (len <= MIN_VALID_BYTES) return fallbackToHttp(spec, "文件过小: $len")
+                    totalLength = len
+                    val end = minOf(len - 1L, firstStart + CHUNK_SIZE - 1L)
+                    val expected = (end - firstStart + 1L).toInt()
+                    synchronized(ioLock) {
+                        if (!part.isFile || part.length() != len) {
+                            runCatching { doneFile.delete() }
+                            raf?.close()
+                            raf = RandomAccessFile(part, "rw").apply { setLength(len) }
+                            doneChunks.clear()
+                            inFlight[name]?.clear()
+                        } else {
+                            raf?.close()
+                            raf = RandomAccessFile(part, "rw")
+                            doneFile.readLines().forEach { line ->
+                                line.trim().toIntOrNull()?.let { doneChunks.add(it) }
+                            }
+                        }
+                        val buf = ByteArray(expected)
+                        val input = resp.body?.byteStream() ?: throw IOException("空响应体")
+                        var written = 0
+                        while (written < expected) {
+                            val n = input.read(buf, written, expected - written)
+                            if (n < 0) break
+                            written += n
+                        }
+                        if (written != expected) throw IOException("首块不完整: $written/$expected")
+                        val current = raf ?: throw IOException("缓存文件未打开")
+                        current.seek(firstStart)
+                        current.write(buf, 0, expected)
+                        doneChunks.add(firstIdx)
+                        runCatching { doneFile.appendText("$firstIdx\n") }
+                    }
+                }
+            } catch (e: IOException) {
+                return fallbackToHttp(spec, "首块下载失败: ${e.message}")
+            }
+            Logger.d(TAG, "首个播放块就绪 $name: ${System.currentTimeMillis() - openedAt}ms / ${totalLength} 字节")
+        }
+
+        fileLength = totalLength
+        chunkCount = ((totalLength + CHUNK_SIZE - 1) / CHUNK_SIZE).toInt()
         endPosition = if (spec.length == C.LENGTH_UNSET.toLong()) totalLength
         else minOf(totalLength, spec.position + spec.length)
 
-        // 优先调度播放起点附近的块，保证尽快出声；其余块并发下载
+        // 优先调度播放起点之后的块，保证持续出声；其余块并发下载
         val order = (0 until chunkCount).sortedBy { idx ->
             val chunkStart = idx * CHUNK_SIZE
             when {
-                spec.position in chunkStart until chunkStart + CHUNK_SIZE -> -1L
+                idx == firstIdx -> -2L
                 chunkStart >= spec.position -> chunkStart - spec.position
                 else -> Long.MAX_VALUE - (spec.position - chunkStart)
             }
@@ -195,7 +242,6 @@ class ChunkedGdgDataSource private constructor(
         for (idx in order) {
             scheduleChunk(idx, url, part, doneFile)
         }
-
         Logger.d(TAG, "分块下载 $name: ${totalLength} 字节 / ${chunkCount} 块 / ${THREADS} 线程，已完成 ${doneChunks.size} 块")
         return endPosition - position
     }
@@ -232,28 +278,25 @@ class ChunkedGdgDataSource private constructor(
                         .execute().use { resp ->
                             if (resp.code != 206) throw IOException("Range 不可用: HTTP ${resp.code}")
                             val body = resp.body ?: throw IOException("空响应体")
+                            val expected = (end - start + 1L).toInt()
                             body.byteStream().use { input ->
-                                val buf = ByteArray(16 * 1024)
-                                var written = 0L
-                                val expected = end - start + 1
+                                val buf = ByteArray(expected)
+                                var written = 0
                                 while (written < expected) {
-                                    val n = input.read(buf, 0, minOf(buf.size.toLong(), expected - written).toInt())
+                                    val n = input.read(buf, written, expected - written)
                                     if (n < 0) break
-                                    synchronized(rafLock) {
-                                        raf?.let { current ->
-                                            current.seek(start + written)
-                                            current.write(buf, 0, n)
-                                        }
-                                    }
                                     written += n
                                 }
                                 if (written != expected) throw IOException("块 $idx 不完整: $written/$expected")
+                                synchronized(ioLock) {
+                                    val current = raf ?: throw IOException("缓存文件未打开")
+                                    current.seek(start)
+                                    current.write(buf, 0, expected)
+                                    doneChunks.add(idx)
+                                    runCatching { doneFile.appendText("$idx\n") }
+                                }
                             }
                         }
-                    doneChunks.add(idx)
-                    synchronized(doneFile) {
-                        runCatching { doneFile.appendText("$idx\n") }
-                    }
                     futures.remove(idx)
                     flightSet.remove(idx)
                     if (doneChunks.size == chunkCount) finalizeIfComplete(part, doneFile)
@@ -276,13 +319,13 @@ class ChunkedGdgDataSource private constructor(
 
     private fun finalizeIfComplete(part: File, doneFile: File) {
         if (!finalized.compareAndSet(false, true)) return
-        synchronized(rafLock) {
+        synchronized(ioLock) {
             runCatching {
                 runCatching { raf?.close() }
                 val finalFile = File(GdgStorage.downloadsDir(), part.name.removeSuffix(".part"))
                 val renamed = part.renameTo(finalFile)
                 raf = if (renamed && !closed.get()) RandomAccessFile(finalFile, "r") else null
-                synchronized(doneFile) { runCatching { doneFile.delete() } }
+                runCatching { doneFile.delete() }
                 Logger.d(TAG, "分块下载完成，已生成完整 MP3: ${if (renamed) finalFile else part}")
             }.onFailure { Logger.e(TAG, "合并分块失败: ${it.message}") }
         }
@@ -293,7 +336,7 @@ class ChunkedGdgDataSource private constructor(
         if (position >= endPosition) return C.RESULT_END_OF_INPUT
         val toRead = minOf(length.toLong(), endPosition - position).toInt()
         val idx = (position / CHUNK_SIZE).toInt()
-        val deadline = System.currentTimeMillis() + 90_000L
+        val deadline = System.currentTimeMillis() + 60_000L
         while (!doneChunks.contains(idx) && !closed.get()) {
             if (System.currentTimeMillis() > deadline) throw IOException("分块 $idx 下载超时")
             dataSpec?.let { spec ->
@@ -302,10 +345,10 @@ class ChunkedGdgDataSource private constructor(
                 val doneFile = File(partsDir(), "$name.done")
                 scheduleChunk(idx, spec.uri.toString(), part, doneFile)
             }
-            Thread.sleep(60L)
+            Thread.sleep(40L)
         }
         if (closed.get()) return C.RESULT_END_OF_INPUT
-        return synchronized(rafLock) {
+        return synchronized(ioLock) {
             val current = raf ?: throw IOException("缓存文件未打开")
             current.seek(position)
             val n = current.read(buffer, offset, toRead)
@@ -322,7 +365,7 @@ class ChunkedGdgDataSource private constructor(
         fallback = null
         // 已提交的块继续下完并写入 .done，保证后台继续把整集保存到本地
         executor.shutdown()
-        synchronized(rafLock) {
+        synchronized(ioLock) {
             runCatching { raf?.close() }
             raf = null
         }
