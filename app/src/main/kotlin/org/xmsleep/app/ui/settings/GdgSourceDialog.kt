@@ -192,7 +192,7 @@ fun GdgSourceDialog(
                         "3. 基础地址填 https://raw.githubusercontent.com/<用户名>/<仓库名>/main/mp3/ ，PAT 填到上方「访问令牌」；仅加密保存在本机，不会上传。\n" +
                         "4. 也可使用任意可直接访问的 HTTP 目录（如自建 NAS/图床/CDN），此时令牌留空即可。\n" +
                         "5. 若测试返回 401/404，说明令牌无效、权限不足，或仓库里还没有上传 mp3 文件。\n" +
-                        "6. 播放时使用多线程 Range 分块下载到手机公共目录 Music/SLEEPYA/.parts，边下边播，整集完成后成为 Music/SLEEPYA/NNN.mp3；点「下一曲」优先在完整本地 MP3 中随机，本地没有完整集时从云端随机播放。Android 11 及以上需开启「所有文件访问权限」。",
+                        "6. 播放时使用多线程 Range 分块下载到手机公共目录 Music/SLEEPYA/.parts，边下边播，整集完成后成为 Music/SLEEPYA/NNN.mp3；点「下一曲」按「1 次本地完整集 + 3 次云端新集」循环，本地没有完整集时也走云端。Android 11 及以上需开启「所有文件访问权限」。",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
