@@ -289,10 +289,7 @@ class MusicService : Service() {
                     meditation.pause()
                 }
 
-                // 暂停倒计时
-                if (timerManager.isTimerActive.value) {
-                    timerManager.pauseTimer()
-                }
+                // 倒计时独立运行，不受声音暂停影响
             } finally {
                 isPausing = false
             }
@@ -376,11 +373,7 @@ class MusicService : Service() {
                     }
                 }
 
-                // ⑥ 恢复倒计时
-                if (timerManager.isTimerActive.value && timerManager.isTimerPaused.value) {
-                    timerManager.resumeTimer()
-                }
-
+                // 倒计时独立运行，无需随声音恢复
                 isPlaying = restoredAnything
             } finally {
                 // 恢复完成后，清除恢复标志
@@ -402,8 +395,7 @@ class MusicService : Service() {
         // 停止本地音频文件（LocalAudioPlayer 单独管理，通知栏停止必须一并停止）
         org.xmsleep.app.audio.LocalAudioPlayer.getInstance().stopAllAudios()
         
-        // 取消倒计时
-        timerManager.cancelTimer()
+        // 倒计时独立运行，不随声音停止而取消（仅在到期或手动取消时结束）
         
         // 清理保存的播放列表，防止服务意外重启时恢复过期音频
         lastPlayingLocalSounds.clear()

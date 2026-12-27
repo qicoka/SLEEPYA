@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">XMSLEEP</string>
+    <string name="app_name">SLEEPYA</string>
     <string name="language">Language</string>
     <string name="language_description">Select display language</string>
     <string name="select_language">Select Language</string>
@@ -10,7 +10,7 @@
     <string name="settings">Settings</string>
     <string name="theme_and_colors">Theme &amp; Colors</string>
     <string name="software_update">Software Update</string>
-    <string name="about_xmsleep">About XMSLEEP</string>
+    <string name="about_xmsleep">About SLEEPYA</string>
     <string name="ok">OK</string>
     <string name="cancel">Cancel</string>
     <string name="appearance">Features</string>
@@ -21,7 +21,7 @@
     <string name="feature_settings_description">Customize feature settings</string>
     <string name="feature_dialog_title">Features</string>
     <string name="version">Version: %1$s (Build %2$d)</string>
-    <string name="app_description">XMSLEEP is a professional white noise and natural sound playback app dedicated to providing you with high-quality audio experiences. The app features multiple carefully selected natural sounds, including rain, thunder, campfire, birdsong, etc., to help you relax, improve focus, and enhance sleep quality.\n\nThe app adopts Material Design 3 specifications with a clean and beautiful interface and smooth and intuitive operation. It supports rich features such as multi-language switching, theme customization, independent volume adjustment, pinned sound area, favorites, etc., allowing you to enjoy a personalized sound experience.</string>
+    <string name="app_description">SLEEPYA is a professional white noise and natural sound playback app dedicated to providing you with high-quality audio experiences. The app features multiple carefully selected natural sounds, including rain, thunder, campfire, birdsong, etc., to help you relax, improve focus, and enhance sleep quality.\n\nThe app adopts Material Design 3 specifications with a clean and beautiful interface and smooth and intuitive operation. It supports rich features such as multi-language switching, theme customization, independent volume adjustment, pinned sound area, favorites, etc., allowing you to enjoy a personalized sound experience.</string>
     <string name="sound_source_title">Sound Source Information</string>
     <string name="sound_source">All audio content provided by this app comes from publicly available audio resource libraries, including but not limited to:
 
@@ -30,7 +30,7 @@
 • Network sounds: Sound resources loaded through the network come from the moodist project (https://github.com/remvze/moodist), an open-source ambient sound project. All resources follow the MIT open-source license.
 
 • Copyright Notice: This app only provides audio playback functions and does not own the copyright of any audio content. All audio content is for personal learning and entertainment only and should not be used for commercial purposes. If you find any audio content that infringes your copyright, please contact us and we will handle it promptly.</string>
-    <string name="copyright">© XMSLEEP. All rights reserved.\n\nThe audio content provided by this app is for personal learning and entertainment only.\nPlease respect the copyright of related audio resources and do not use them for commercial purposes.</string>
+    <string name="copyright">© SLEEPYA. All rights reserved.\n\nThe audio content provided by this app is for personal learning and entertainment only.\nPlease respect the copyright of related audio resources and do not use them for commercial purposes.</string>
     <string name="background_settings">Background Settings</string>
     <string name="select_background">Select Background</string>
     <string name="no_background">No Background</string>
@@ -127,31 +127,6 @@
     <string name="installing">Installing</string>
     <string name="starting_installer">Starting installer…</string>
     <string name="install_failed">Install Failed</string>
-    <string name="web_version">Web Version</string>
-    <string name="web_version_description">Play all natural sounds directly in your browser</string>
-    <string name="copied">Copied</string>
-    <string name="open_failed">Failed to open, please check your browser</string>
-    <string name="join_group">Community</string>
-    <string name="join_group_description">Follow me for latest updates</string>
-    <string name="buy_me_a_coffee">Support Xiao Man</string>
-    <string name="buy_me_a_coffee_description">Your support keeps me updating</string>
-    <string name="donate_amount_1">Buy Xiao Man breakfast</string>
-    <string name="donate_amount_2">Buy Xiao Man a subway ride</string>
-    <string name="donate_amount_3">Buy Xiao Man lunch</string>
-    <string name="donate_hint">The QR code is auto-saved to your gallery. Tap \"Scan\" to open WeChat, then pick the image from your gallery to complete the donation.</string>
-    <string name="go_wechat_scan">Scan with WeChat</string>
-    <string name="wechat_not_installed">WeChat is not installed</string>
-    <string name="wechat_launch_failed">Couldn\'t open WeChat. Please open its scanner manually</string>
-    <string name="wechat_pay_qr">My QR Code</string>
-    <string name="qr_saved">QR code saved to gallery</string>
-    <string name="qr_save_failed">Save failed, please try again</string>
-    <string name="community_dialog_title">Community</string>
-    <string name="open_github">GitHub</string>
-    <string name="open_github_description">View project source code</string>
-    <string name="join_telegram">Join Telegram Group</string>
-    <string name="join_telegram_description">Share your thoughts</string>
-    <string name="join_qq">Join QQ Group</string>
-    <string name="join_qq_description">Join our QQ group for feedback</string>
     <string name="load_failed">Load failed: %1$s</string>
     <string name="all_categories">All</string>
     <string name="wish_good_sleep">~ May you have sweet dreams ~</string>
@@ -161,6 +136,7 @@
     <string name="auto_countdown_description">Auto start timer when playing preset</string>
     <string name="select_countdown_time">Select Countdown Time</string>
     <string name="no_countdown">No Countdown</string>
+    <string name="countdown_20_minutes">20 Minutes</string>
     <string name="countdown_30_minutes">30 Minutes</string>
     <string name="countdown_45_minutes">45 Minutes</string>
     <string name="countdown_60_minutes">60 Minutes</string>
@@ -268,20 +244,8 @@
     <string name="manage_folders_other_section">Other folders (shown by default)</string>
     <string name="manage_folders_no_system_audio">No audio in system folders yet</string>
     <!-- Daily Quote Feature -->
-    <string name="daily_quote">Daily Quote</string>
-    <string name="daily_quote_description">View quote history</string>
-    <string name="quote_history">Quote History</string>
-    <string name="no_quote_history">No History</string>
-    <string name="no_quote_history_hint">Viewed quotes will appear here</string>
     <string name="clear_history">Clear History</string>
-    <string name="clear_history_confirm">Are you sure you want to clear all history? This action cannot be undone.</string>
     <string name="clear">Clear</string>
-    <string name="share">Share</string>
-    <string name="save_image">Save Image</string>
-    <string name="sharing">Sharing…</string>
-    <string name="saving">Saving…</string>
-    <string name="loading_quote">Loading quote…</string>
-    <string name="refresh_quote">Refresh</string>
     
     <!-- Recent Play -->
     <string name="recent_play">Recent Play</string>
@@ -290,222 +254,12 @@
     <string name="refresh_failed">Refresh Failed</string>
     
     <!-- Healing Quotes - Morning -->
-    <string-array name="healing_quotes_morning">
-        <item>Good morning, may your day be full of energy</item>
-        <item>A new day, a new beginning</item>
-        <item>Wake up! Remember to wash your face and brush your teeth, especially eat breakfast</item>
-        <item>Another new 24 hours</item>
-        <item>Morning dew, crystal clear</item>
-        <item>Stay energized today</item>
-        <item>The early bird catches the worm</item>
-        <item>A calm day starts now</item>
-        <item>May every morning be full of hope</item>
-        <item>When you hit a bump, don\'t worry — there\'s always a way out</item>
-        <item>Good morning, be your best self</item>
-        <item>A new day, full of possibilities</item>
-        <item>Morning breeze brings good mood</item>
-        <item>Stay calm and happy today</item>
-        <item>Good morning~~~~, my friend</item>
-        <item>Those who work steadily, time will not let them down</item>
-        <item>It\'s normal to hit bumps sometimes — take a breath, you\'ll find a way</item>
-        <item>Keep your pace, it\'s okay to go slow, just keep moving forward</item>
-        <item>A new day, new expectations</item>
-        <item>Rise early, shine bright</item>
-        <item>Morning dew, crystal clear</item>
-        <item>Good morning, live a happy life today</item>
-        <item>Mountains and rivers are only temporary — as long as you don\'t stop, the road will open</item>
-        <item>Let go of anxiety, focus on the small things you can control</item>
-        <item>Storms are just interludes — lasting rewards go to those who wait</item>
-        <item>Face challenges with positive attitude</item>
-        <item>Good morning, may everything go well</item>
-        <item>Good morning, classmate!</item>
-        <item>Keep a good mood today</item>
-        <item>Don\'t envy others\' progress — everyone has their own timeline</item>
-        <item>Daydreaming is okay</item>
-        <item>Take it easy, nobody\'s chasing you</item>
-        <item>It\'s okay to be ordinary</item>
-        <item>If you can\'t do it, just let it be</item>
-        <item>Drink some water first, your brain will clear up</item>
-        <item>Maybe do something small just for yourself right now</item>
-        <item>You\'re stronger than you think</item>
-        <item>Just take the next step in front of you</item>
-    </string-array>
     
     <!-- Healing Quotes - Afternoon -->
-    <string-array name="healing_quotes_afternoon">
-        <item>This is a world of flowers</item>
-        <item>Be a quiet person</item>
-        <item>Slow down, feel life\'s beauty</item>
-        <item>It\'s noon, time for a nap?</item>
-        <item>Give yourself a moment to relax</item>
-        <item>Tea time, enjoy the leisure</item>
-        <item>Drink more hot water, get moving</item>
-        <item>What are you thinking about right now?</item>
-        <item>Slow living is true living</item>
-        <item>Did you eat well today?</item>
-        <item>Give yourself a hug</item>
-        <item>Good afternoon, remember to rest</item>
-        <item>Say no to 996</item>
-        <item>What a wonderful spring, better than a dream</item>
-        <item>Take it slow, everything will come</item>
-        <item>Think sincerely, discern right from wrong</item>
-        <item>Give your soul a break</item>
-        <item>Did you forget to take a break?</item>
-        <item>Did you do the eye exercises?</item>
-        <item>I want to take you to my grandmother\'s house to watch the sunset together</item>
-        <item>Slow your pace, feel the present</item>
-        <item>When was the last time you bought flowers?</item>
-        <item>Give yourself time to unwind</item>
-        <item>Good afternoon, stay relaxed</item>
-        <item>Let me tell you a secret, my shoes don\'t have lift pads</item>
-        <item>Did you save a fox on a snowy mountain?</item>
-        <item>Neck sore? Do some neck circles</item>
-        <item>Plant a sunflower at your door</item>
-        <item>Hahahahahahahaha</item>
-        <item>Give your tired soul a rest</item>
-        <item>It\'s okay to be unhappy, no big deal</item>
-        <item>Don\'t be so hard on yourself</item>
-        <item>Please be a little nicer to yourself</item>
-        <item>Sit if you can, don\'t stand</item>
-        <item>Finish what\'s in front of you first, then think about the rest</item>
-        <item>You\'ve worked hard, that\'s enough for today</item>
-        <item>Being able to sleep well is a blessing</item>
-        <item>The rustling sound of turning pages, like scratching your ear</item>
-    </string-array>
     
     <!-- Healing Quotes - Evening -->
-    <string-array name="healing_quotes_evening">
-        <item>What time is it now?</item>
-        <item>It\'s late, time to rest</item>
-        <item>Stars don\'t ask travelers, time rewards the devoted</item>
-        <item>Hard work all day, tuck yourself in and sleep well</item>
-        <item>Are you happy today? Rest well tonight either way</item>
-        <item>Sleep well tonight, wake up well tomorrow</item>
-        <item>Today watch your diet, avoid greasy food</item>
-        <item>Good night, have sweet dreams</item>
-        <item>Night is gentle, so are you</item>
-        <item>Let go of today\'s worries, rest well</item>
-        <item>Good night, may the world treat you gently</item>
-        <item>Deep night, perfect for emptying your mind</item>
-        <item>Current obstacles are just tests before the final level</item>
-        <item>Stay patient, your results are on the way</item>
-        <item>Night\'s tranquility heals everything</item>
-        <item>May you sleep dreamlessly till dawn</item>
-        <item>Did you daydream well today?</item>
-        <item>Good night, tomorrow is another beautiful day</item>
-        <item>Don\'t worry, take a few deep breaths</item>
-        <item>Relax, enjoy the night\'s serenity</item>
-        <item>Good night, sleep well</item>
-        <item>It\'s late, let your soul rest</item>
-        <item>Are there stars out tonight where you are?</item>
-        <item>Has the evening breeze arrived?</item>
-        <item>A single spark can start a prairie fire</item>
-        <item>Difficulties are temporary, growth is continuous</item>
-        <item>Let me tell you a secret… ssshhh…</item>
-        <item>Good night, be your true self</item>
-        <item>Eat well, sleep well</item>
-        <item>Let go of fatigue, embrace sweet dreams</item>
-        <item>Don\'t feel like socializing today? Just give yourself back to yourself</item>
-        <item>Being lazy sometimes is being honest with your body</item>
-        <item>Forgot what you were going to do? Just don\'t think about it for now</item>
-        <item>Those three minutes under the instant noodle lid, that\'s your blank space</item>
-        <item>Bubbles from a cold cola tickle your nose a little</item>
-        <item>Your back hurts? Just shift to a more comfortable position</item>
-        <item>When your shoulders relax, the world feels a little lighter too</item>
-        <item>Pull the blanket up higher, it\'s okay to just show your nose tip</item>
-    </string-array>
     
     <!-- Weather Smart Recommend -->
-    <string name="weather_smart_recommend">Weather Smart Recommend</string>
-    <string name="weather_smart_recommend_desc">Auto-recommend white noise based on weather</string>
-    <string name="weather_source_title">QWeather Source</string>
-    <string name="weather_source_desc">Configure your own QWeather Key for accurate Chinese weather and city names. If not configured, the app falls back to the default service (Open-Meteo, free, no sign-up).</string>
-    <string name="weather_source_host">API Host</string>
-    <string name="weather_source_host_hint">e.g. xxxx.re.qweatherapi.com</string>
-    <string name="weather_source_key">Key</string>
-    <string name="weather_source_key_hint">Paste your QWeather auth Key</string>
-    <string name="weather_source_test">Test Connection</string>
-    <string name="weather_source_test_ok">✓ Connection successful</string>
-    <string name="weather_source_test_fail">✗ Connection failed: %1$s</string>
-    <string name="weather_source_save">Save</string>
-    <string name="weather_source_clear">Clear</string>
-    <string name="weather_source_cleared">Weather data source cleared</string>
-    <string name="weather_source_cancel">Cancel</string>
-    <string name="weather_source_tutorial">How to get a free QWeather Key?</string>
-    <string name="weather_source_tutorial_steps">1. Register and verify as an individual developer\n2. Create a project (Web API, free subscription)\n3. Create a \"Key\" credential in the project to get the Key\n4. Copy the API Host from project settings\n5. Paste the Host and Key here</string>
-    <string name="weather_source_apply_link">Go to QWeather Console</string>
-    <string name="weather_source_default">Default (Open-Meteo)</string>
-    <string name="weather_source_configured">Configured · QWeather (%1$s)</string>
-    <string name="weather_sound_mapping">Weather Sound Mapping</string>
-    <string name="save">Save</string>
-    <string name="weather_current">Current weather:</string>
-    <string name="weather_select_type">Select weather type</string>
-    <string name="weather_select_sound">Select white noise to play</string>
-    <string name="weather_loading">Fetching weather…</string>
-    <string name="weather_manual_select">Manual Weather Selection</string>
-    <string name="weather_location_failed">Location failed, please manually select current weather:</string>
-    <string name="weather_sound_rain">Rain</string>
-    <string name="weather_sound_light_rain">Light Rain</string>
-    <string name="weather_sound_heavy_rain">Heavy Rain</string>
-    <string name="weather_sound_thunder">Thunder</string>
-    <string name="weather_sound_wind">Wind</string>
-    <string name="weather_sound_birds">Birds</string>
-    <string name="weather_sound_river">River</string>
-    <string name="weather_sound_fireplace">Campfire</string>
-    <string name="weather_sound_waves">Waves</string>
-    <string name="weather_sound_jungle">Jungle</string>
-    <string name="weather_sound_drizzle">Drizzle</string>
-    <string name="weather_sound_walk_in_snow">Walk in Snow</string>
-    <string name="weather_sound_night">Night Village</string>
-    <string name="weather_sound_crickets">Crickets</string>
-    <string name="weather_sound_field">Field</string>
-    <string name="weather_sound_lake">Lake</string>
-    <string name="weather_sound_kitchen">Kitchen Cooking</string>
-    <string name="weather_sound_wind_chimes">Wind Chimes</string>
-    <string name="weather_sound_light_piano">Light Piano</string>
-    <string name="weather_sound_rain_on_car_roof">Rain on Car Roof</string>
-    <string name="weather_sound_rain_on_umbrella">Rain on Umbrella</string>
-    <string name="weather_sound_rain_on_tent">Rain on Tent</string>
-    <string name="weather_sound_rain_on_leaves">Rain on Leaves</string>
-    <string name="weather_sound_rain_on_raincoat">Rain on Raincoat</string>
-    <string name="weather_sound_rain_on_windowsill">Rain on Windowsill</string>
-    <string name="weather_sound_rain_on_wooden_house">Rain on Wooden House</string>
-    <string name="weather_sound_rain_while_driving">Rain While Driving</string>
-    <string name="weather_sound_rain_on_empty_street">Rain on Empty Street</string>
-    <string name="weather_sound_rain_on_eaves">Rain on Eaves</string>
-    <string name="weather_sound_heavy_rain_on_glass">Heavy Rain on Glass</string>
-    <string name="weather_category_nature">Nature</string>
-    <string name="weather_category_rain">Rain</string>
-    <string name="weather_category_other">Other</string>
-    <string name="weather_sunny_clear">Clear</string>
-    <string name="weather_sunny_night">Clear Night</string>
-    <string name="weather_cloudy_partly">Partly Cloudy</string>
-    <string name="weather_cloudy_overcast">Overcast</string>
-    <string name="weather_foggy">Fog</string>
-    <string name="weather_foggy_drizzle">Drizzle</string>
-    <string name="weather_rain_light">Light Rain</string>
-    <string name="weather_rain_moderate">Moderate Rain</string>
-    <string name="weather_rain_heavy">Heavy Rain</string>
-    <string name="weather_rain_shower">Rain Shower</string>
-    <string name="weather_snow_light">Light Snow</string>
-    <string name="weather_snow_moderate">Moderate Snow</string>
-    <string name="weather_snow_heavy">Heavy Snow</string>
-    <string name="weather_snow_sleet">Sleet</string>
-    <string name="weather_clear">Clear</string>
-    <string name="weather_partly_cloudy">Partly Cloudy</string>
-    <string name="weather_cloudy">Cloudy</string>
-    <string name="weather_overcast">Overcast</string>
-    <string name="weather_fog">Fog</string>
-    <string name="weather_drizzle">Drizzle</string>
-    <string name="weather_freezing_fog">Freezing Drizzle</string>
-    <string name="weather_rain">Rain</string>
-    <string name="weather_freezing_rain">Freezing Rain</string>
-    <string name="weather_snow">Snow</string>
-    <string name="weather_snow_grains">Snow Grains</string>
-    <string name="weather_shower">Shower</string>
-    <string name="weather_snow_shower">Snow Shower</string>
-    <string name="weather_thunderstorm">Thunderstorm</string>
-    <string name="weather_thunderstorm_hail">Thunderstorm with Hail</string>
     <string name="humidity">Humidity</string>
     <string name="feels_like">Feels like</string>
     <string name="playing">Playing</string>    
@@ -598,7 +352,7 @@
     <string name="breathing_method_primary">Recommended</string>
     
     <!-- Bottom Navigation Tabs -->
-    <string name="tab_white_noise">XM</string>
+    <string name="tab_white_noise">Good Night</string>
     <string name="tab_starsky">Stars</string>
     <string name="tab_breathing">Breathe</string>
     <string name="tab_radio">Radio</string>
@@ -661,7 +415,6 @@
     <string name="flip_clock_font_oswald_desc">Industrial vintage style</string>
     
     <!-- Widget -->
-    <string name="widget_description">Daily Quote - Inspirational quotes</string>
     <!-- Recent play dialog settings -->
     <string name="show_recent_play_dialog">Recent Play</string>
     <string name="show_recent_play_dialog_description">Show recent play popup on launch</string>
@@ -693,31 +446,11 @@
     <string name="audio_play_error_decoder">Audio decoder temporarily unavailable</string>
     <string name="audio_play_error_format">Unsupported audio format or corrupted file</string>
     <string name="audio_play_error_unknown">Unable to play this audio file</string>
-    <string name="load_quote_failed">Failed to load quote</string>
     <string name="log_copied_to_clipboard">Log copied to clipboard</string>
-    <string name="share_failed">Share failed: %1$s</string>
-    <string name="save_failed">Save failed: %1$s</string>
     <string name="storage_permission_required_for_save">Storage permission required to save image</string>
-    <string name="saved_to_gallery">Saved to gallery</string>
-    <string name="unable_to_open_link">Unable to open link</string>
-    <string name="unable_to_open_link_check_telegram">Unable to open link, please check if Telegram or browser is installed</string>
     
     <!-- Audio import permission dialog -->    
     <!-- Weather manual selection -->
-    <string name="weather_option_sunny">☀️ Sunny</string>
-    <string name="weather_option_partly_cloudy">⛅ Partly Cloudy</string>
-    <string name="weather_option_cloudy">⛅ Cloudy</string>
-    <string name="weather_option_overcast">☁️ Overcast</string>
-    <string name="weather_option_foggy">🌫️ Foggy</string>
-    <string name="weather_option_light_drizzle">🌧️ Light Drizzle</string>
-    <string name="weather_option_light_rain">🌧️ Light Rain</string>
-    <string name="weather_option_moderate_rain">🌧️ Moderate Rain</string>
-    <string name="weather_option_heavy_rain">🌧️ Heavy Rain</string>
-    <string name="weather_option_light_snow">❄️ Light Snow</string>
-    <string name="weather_option_moderate_snow">❄️ Moderate Snow</string>
-    <string name="weather_option_heavy_snow">❄️ Heavy Snow</string>
-    <string name="weather_option_shower">🌧️ Shower</string>
-    <string name="weather_option_thunderstorm">⛈️ Thunderstorm</string>
 
     <!-- Listening Diary -->
     <string name="diary">Listening Diary</string>
@@ -748,27 +481,21 @@
 
     <!-- Developer's Letter -->
     <string name="developer_letter_title">A Letter from the Developer</string>
-    <string name="developer_letter_content">Dear friend,\n\nIf you\'ve found this letter, I hope you can feel the warmth I\'ve hidden in the code.\n\nXMSLEEP was never just a technical project. It was a little sanctuary I built for you during countless late nights, listening to rain, campfires, and the sound of keyboards.\n\nLife can be noisy. Work can be busy. Emotions can feel heavy. If these sounds can bring you even a moment of peace — just a few seconds — then all of this has been worth it.\n\nThank you for using XMSLEEP. Thank you for giving this little world meaning.\n\nWishing you a peaceful night.\n\n—— Tosencen</string>
+    <string name="developer_letter_content">Dear friend,\n\nIf you\'ve found this letter, I hope you can feel the warmth I\'ve hidden in the code.\n\nSLEEPYA was never just a technical project. It was a little sanctuary I built for you during countless late nights, listening to rain, campfires, and the sound of keyboards.\n\nLife can be noisy. Work can be busy. Emotions can feel heavy. If these sounds can bring you even a moment of peace — just a few seconds — then all of this has been worth it.\n\nThank you for using SLEEPYA. Thank you for giving this little world meaning.\n\nWishing you a peaceful night.\n\n—— Tosencen</string>
     <string name="radio_station_noise">Radio Noise</string>
     <string name="storage_management">Storage</string>
     <string name="clear_downloaded">Clear Downloaded</string>
     <string name="storage_space">Used Space: %s</string>
     <string name="simple_mode_button">Simple Mode</string>
-    <string name="simple_mode_full_version">Full Version</string>
     <string name="back">Back</string>
     <string name="allowed_continue_install">I\'ve allowed it, continue installing</string>
-    <string name="donate_amount_value_1">¥5.4</string>
     <string name="install_permission_hint">Please allow installation from this source in Settings, then return to the app to continue.</string>
-    <string name="donate_amount_value_2">¥6.9</string>
     <string name="loading">Loading…</string>
     <string name="check_update_failed_hint">Possible network issue or API limit. Please try again later.</string>
     <string name="copy_error">Copy error</string>
-    <string name="donate_amount_value_3">¥16.8</string>
     <string name="download_failed_hint">Possible network issue. Please check your connection and try again.</string>
-    <string name="weather_unknown">Unknown</string>
     <string name="install_permission_required">Install permission required</string>
     <string name="restart_app">Restart app</string>
-    <string name="widget_refresh">Refresh</string>
     <string name="error_copied">Error info copied to clipboard</string>
     <string name="crash_title">The app encountered a problem</string>
     <string name="crash_subtitle">We\'ve logged this error. You can try restarting the app.</string>
@@ -779,23 +506,16 @@
     <string name="starsky_load_failed">Load failed: %1$s</string>
     <string name="preset_default_name">Preset %1$d</string>
     <string name="storage_download_complete">%1$s download complete: %2$d/%3$d</string>
-    <string name="weather_qweather_incomplete">Please fill in both Host and Key</string>
-    <string name="weather_empty_response">Empty response</string>
-    <string name="weather_qweather_error_code">QWeather returned code=%1$s (invalid Key or insufficient permission)</string>
     <string name="meditation_downloaded">Downloaded</string>
     <string name="meditation_download_failed">Download failed</string>
     <string name="cd_download">Download</string>
-    <string name="cd_daily_quote">Daily quote</string>
     <string name="cd_local_audio">Local audio</string>
     <string name="cd_storage">Storage</string>
     <string name="cd_copy_log">Copy log</string>
-    <string name="cd_weather_settings">Weather settings</string>
     <string name="cd_volume">Volume</string>
     <string name="debug_log_title">Load log (tap title to hide)</string>
     <string name="action_copy">Copy</string>
     <string name="radio_online_count">%1$d online</string>
-    <string name="share_app_desc">White noise sleep app</string>
-    <string name="share_text">From XMSLEEP - White noise sleep app</string>
 
     <!-- Star Sky · Imported audio -->
     <string name="imported_category">Local</string>

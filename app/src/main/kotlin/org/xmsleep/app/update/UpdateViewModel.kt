@@ -247,7 +247,7 @@ class UpdateViewModel(private val app: Application) : AndroidViewModel(app) {
             val downloadDir = File(app.getExternalFilesDir(null), "updates")
             downloadDir.mkdirs()
             
-            val apkFile = File(downloadDir, "XMSLEEP-${version.version}.apk")
+            val apkFile = File(downloadDir, "SLEEPYA-${version.version}.apk")
             
             // 监听下载进度和状态
             var progressJob: Job? = null

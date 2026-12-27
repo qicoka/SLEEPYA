@@ -24,7 +24,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.content.ContextCompat
 import org.xmsleep.app.i18n.LanguageManager
 import org.xmsleep.app.theme.DarkModeOption
-import org.xmsleep.app.theme.XMSLEEPTheme
+import org.xmsleep.app.theme.SLEEPYATheme
 import org.xmsleep.app.ui.MainScreen
 import org.xmsleep.app.ui.BackgroundSelection
 import org.xmsleep.app.ui.CrashScreen
@@ -46,7 +46,7 @@ import org.xmsleep.app.audio.LocalAudioMediaService
 import org.xmsleep.app.preferences.PreferencesManager
 
 /**
- * XMSLEEP 主Activity
+ * SLEEPYA 主Activity
  * 负责应用启动、权限请求和主题配置
  */
 class MainActivity : ComponentActivity() {
@@ -97,7 +97,7 @@ class MainActivity : ComponentActivity() {
                 )
             } else {
                 // 正常显示应用
-                XMSLEEPApp()
+                SLEEPYAApp()
             }
         }
     }
@@ -115,11 +115,11 @@ class MainActivity : ComponentActivity() {
 }
 
 /**
- * XMSLEEP 应用入口Composable
+ * SLEEPYA 应用入口Composable
  * 负责主题配置、语言管理和权限请求
  */
 @Composable
-fun XMSLEEPApp() {
+fun SLEEPYAApp() {
     val context = LocalContext.current
     
     // 语言状态管理
@@ -187,13 +187,6 @@ fun XMSLEEPApp() {
         }
     }
     
-    // 位置权限请求 launcher（用于天气功能，SettingsScreen 内使用）
-    val locationPermissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { isGranted ->
-        Logger.d("MainActivity", "位置权限请求结果: $isGranted")
-    }
-
     // 导入音频文件选择 launcher（繁星「本地」分类使用）
     // 页面所在组合拿不到 ActivityResultRegistryOwner，因此在 Activity 层创建后传入
     var pendingImportUris by remember { mutableStateOf<List<android.net.Uri>>(emptyList()) }
@@ -356,7 +349,7 @@ fun XMSLEEPApp() {
     }
     
     // 应用主题
-    XMSLEEPTheme(
+    SLEEPYATheme(
         isDark = isDark,
         seedColor = selectedColor,
         useDynamicColor = useDynamicColor,
@@ -387,7 +380,6 @@ fun XMSLEEPApp() {
                     soundCardsColumnsCount = soundCardsColumnsCount,
                     currentLanguage = currentLanguage,
                     audioPermissionLauncher = audioPermissionLauncher,
-                    locationPermissionLauncher = locationPermissionLauncher,
                     importAudioLauncher = importAudioLauncher,
                     pendingImportUris = pendingImportUris,
                     onPendingImportUrisConsumed = { pendingImportUris = emptyList() },

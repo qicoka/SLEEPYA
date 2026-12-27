@@ -57,7 +57,9 @@ object ImportedAudioPreviewPlayer {
         val appContext = context.applicationContext
         scope.launch {
             try {
-                val created = ExoPlayer.Builder(appContext).build().apply {
+                val created = ExoPlayer.Builder(appContext)
+                    .setLoadControl(PlaybackBuffers.lowLatency())
+                    .build().apply {
                     setAudioAttributes(
                         AudioAttributes.Builder()
                             .setUsage(C.USAGE_MEDIA)

@@ -12,8 +12,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.xmsleep.app.audio.AudioManager
-import org.xmsleep.app.weather.WeatherSoundMapper
-import org.xmsleep.app.weather.WeatherData
 
 /**
  * SoundsScreen 的 ViewModel
@@ -24,13 +22,6 @@ class SoundsViewModel(application: Application) : AndroidViewModel(application) 
     private val context: Context = getApplication<Application>()
 
     private val audioManager = AudioManager.getInstance()
-
-    // 天气相关状态
-    private val _weatherEnabled = MutableStateFlow(false)
-    val weatherEnabled: StateFlow<Boolean> = _weatherEnabled.asStateFlow()
-
-    private val _currentWeather = MutableStateFlow<WeatherData?>(null)
-    val currentWeather: StateFlow<WeatherData?> = _currentWeather.asStateFlow()
 
     // 预设远程固定列表
     private val _presetRemotePinned = MutableStateFlow<Set<String>>(emptySet())
@@ -73,31 +64,7 @@ class SoundsViewModel(application: Application) : AndroidViewModel(application) 
     val defaultAreaSoundsPlaying: StateFlow<Boolean> = _defaultAreaSoundsPlaying
 
     init {
-        initializeWeatherState()
         observeAudioStates()
-    }
-
-    /**
-     * 初始化天气状态
-     */
-    private fun initializeWeatherState() {
-        _weatherEnabled.value = WeatherSoundMapper.isEnabled(context)
-        
-        // 加载缓存的天气数据
-        val lastWeather = WeatherSoundMapper.getLastWeather(context)
-        if (lastWeather != null) {
-            _currentWeather.value = lastWeather
-        }
-
-        // 监听天气开关变化
-        viewModelScope.launch {
-            WeatherSoundMapper.weatherEnabled.collect { enabled ->
-                _weatherEnabled.value = enabled
-                if (!enabled) {
-                    _currentWeather.value = null
-                }
-            }
-        }
     }
 
     /**
@@ -141,27 +108,4 @@ class SoundsViewModel(application: Application) : AndroidViewModel(application) 
         _defaultRemoteSounds.value = sounds
     }
 
-    /**
-     * 刷新天气数据
-     */
-    fun refreshWeather() {
-        viewModelScope.launch {
-            val result = fetchAndRefreshWeather()
-            if (result != null) {
-                _currentWeather.value = result
-            }
-        }
-    }
-
-    /**
-     * 获取并刷新天气数据
-     */
-    private suspend fun fetchAndRefreshWeather(): WeatherData? {
-        return try {
-            // 实现天气数据获取逻辑
-            null // 临时返回 null
-        } catch (e: Exception) {
-            null
-        }
-    }
 }

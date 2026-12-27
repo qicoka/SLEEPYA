@@ -124,7 +124,9 @@ class LocalSoundPlayer private constructor() {
         }
 
         try {
-            val player = ExoPlayer.Builder(context).build().apply {
+            val player = ExoPlayer.Builder(context)
+                .setLoadControl(PlaybackBuffers.lowLatency())
+                .build().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(C.USAGE_MEDIA)

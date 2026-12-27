@@ -314,6 +314,12 @@ class AudioManager private constructor() {
     @UnstableApi
     fun playSound(context: Context, sound: Sound) {
         stopRadio()
+        // 互斥：停止郭德纲相声播放
+        try {
+            org.xmsleep.app.gdg.GdgPlayer.getInstance(context).stop()
+        } catch (e: Exception) {
+            Logger.w(TAG, "停止郭德纲相声失败: ${e.message}")
+        }
         // 互斥：停止本地音频
         try {
             org.xmsleep.app.audio.LocalAudioPlayer.getInstance().stopAllAudios()
@@ -469,6 +475,8 @@ class AudioManager private constructor() {
             onStopRadioRequested?.invoke()
             // 停止冥想播放
             org.xmsleep.app.meditation.MeditationPlayerManager.getInstance().stop()
+            // 停止郭德纲相声播放
+            applicationContext?.let { org.xmsleep.app.gdg.GdgPlayer.getInstance(it).stop() }
 
             playingQueue.clear()
             onListeningStopped()
@@ -589,7 +597,8 @@ class AudioManager private constructor() {
             importedSoundPlayer.hasAnyPlayingSounds() ||
             _radioPlaying.value ||
             org.xmsleep.app.meditation.MeditationPlayerManager.getInstance().isPlaying.value ||
-            org.xmsleep.app.audio.LocalAudioPlayer.getInstance().playingAudioIds.value.isNotEmpty()
+            org.xmsleep.app.audio.LocalAudioPlayer.getInstance().playingAudioIds.value.isNotEmpty() ||
+            (applicationContext != null && org.xmsleep.app.gdg.GdgPlayer.getInstance(applicationContext!!).isPlaying.value)
     }
 
     /**
@@ -673,6 +682,12 @@ class AudioManager private constructor() {
         uri: android.net.Uri
     ) {
         stopRadio()
+        // 互斥：停止郭德纲相声播放
+        try {
+            org.xmsleep.app.gdg.GdgPlayer.getInstance(context).stop()
+        } catch (e: Exception) {
+            Logger.w(TAG, "停止郭德纲相声失败: ${e.message}")
+        }
         // 互斥：停止本地音频
         try {
             org.xmsleep.app.audio.LocalAudioPlayer.getInstance().stopAllAudios()

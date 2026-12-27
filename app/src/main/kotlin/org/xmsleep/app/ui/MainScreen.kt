@@ -37,7 +37,7 @@ import org.xmsleep.app.R
 import org.xmsleep.app.audio.AudioManager
 import org.xmsleep.app.i18n.LanguageManager
 import org.xmsleep.app.navigation.ProvideNavigator
-import org.xmsleep.app.navigation.rememberXMSleepNavigator
+import org.xmsleep.app.navigation.rememberSLEEPYANavigator
 import org.xmsleep.app.theme.DarkModeOption
 import org.xmsleep.app.ui.settings.SettingsScreen
 import org.xmsleep.app.ui.settings.ThemeSettingsScreen
@@ -91,7 +91,6 @@ fun MainScreen(
     soundCardsColumnsCount: Int,
     currentLanguage: LanguageManager.Language,
     audioPermissionLauncher: androidx.activity.compose.ManagedActivityResultLauncher<String, Boolean>,
-    locationPermissionLauncher: androidx.activity.compose.ManagedActivityResultLauncher<String, Boolean>,
     onAudioPermissionGranted: () -> Unit,
     selectedLanguageCode: String,
     onLanguageCodeChange: (String) -> Unit,
@@ -125,7 +124,7 @@ fun MainScreen(
     onPendingImportUrisConsumed: () -> Unit = {}
 ) {
     // 使用Navigator接口来管理导航
-    val navigator = rememberXMSleepNavigator()
+    val navigator = rememberSLEEPYANavigator()
     var selectedItem by remember { mutableIntStateOf(1) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember { context.getSharedPreferences("app_prefs", Context.MODE_PRIVATE) }
@@ -389,7 +388,7 @@ fun MainScreen(
     val currentRoute = currentBackStackEntry?.destination?.route
     val secondaryRoutes = remember {
         setOf(
-            "theme", "local_audio", "quoteHistory", "flipclock", "tomato_timer",
+            "theme", "local_audio", "flipclock", "tomato_timer",
             "diary", "breathing_detail/{methodId}",
             "meditation/{categoryId}/{sessionId}", "meditation/{categoryId}"
         )
@@ -566,9 +565,6 @@ fun MainScreen(
                                 onNavigateToTheme = remember {
                                     { navigator.navigateToTheme() }
                                 },
-                                onNavigateToQuoteHistory = remember {
-                                    { navigator.navigateToQuoteHistory() }
-                                },
                                 onNavigateToFlipClock = remember {
                                     { navigator.navigateToFlipClock() }
                                 },
@@ -576,7 +572,6 @@ fun MainScreen(
                                     { navigator.navigateToDiary() }
                                 },
                                 pinnedSounds = pinnedSounds,
-                                locationPermissionLauncher = locationPermissionLauncher,
                                 onShowDeveloperLetter = remember { { showDeveloperLetter = true } },
                                 onEnterSimpleMode = remember { { simpleMode = true } },
                                 onPickCustomBackground = onPickCustomBackground,
@@ -661,8 +656,7 @@ fun MainScreen(
                             }
                     ) {
                         org.xmsleep.app.ui.starsky.StarSkySimpleContent(
-                            modifier = Modifier.fillMaxSize(),
-                            onExitSimpleMode = { simpleMode = false }
+                            modifier = Modifier.fillMaxSize()
                         )
                     }
                     return@composable
@@ -901,16 +895,7 @@ fun MainScreen(
                 )
             }
             
-            composable("quoteHistory") {
-                org.xmsleep.app.quote.QuoteHistoryScreen(
-                    onBack = { navigator.popBackStack() },
-                    onScrollDetected = {
-                        // 滚动时收缩悬浮按钮
-                        shouldCollapseFloatingButton = true
-                    }
-                )
-            }
-            
+
             composable("flipclock") {
                 FlipClockScreen(
                     onBack = { navigator.popBackStack() },

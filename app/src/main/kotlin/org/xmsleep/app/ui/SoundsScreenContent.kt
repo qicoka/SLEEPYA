@@ -735,7 +735,7 @@ internal fun BuiltInSoundsContent(
                             )
                         }
                     }
-                    // XMSLEEP 品牌文字
+                    // SLEEPYA 品牌文字
                     item(span = { GridItemSpan(columnsCount) }) {
                         Box(
                             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 32.dp),
@@ -743,7 +743,7 @@ internal fun BuiltInSoundsContent(
                         ) {
                             Column(horizontalAlignment = Alignment.Start) {
                                 Text(
-                                    text = "XMSLEEP",
+                                    text = "SLEEPYA",
                                     style = MaterialTheme.typography.displaySmall.copy(fontSize = 28.sp),
                                     fontWeight = FontWeight.Bold,
                                     color = colorScheme.primary.copy(alpha = 0.6f),

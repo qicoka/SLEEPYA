@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">XMSLEEP</string>
+    <string name="app_name">SLEEPYA</string>
     <string name="language">Язык</string>
     <string name="language_description">Язык отображения</string>
     <string name="select_language">Выберите язык</string>
@@ -10,7 +10,7 @@
     <string name="settings">Настройки</string>
     <string name="theme_and_colors">Тема и цвета</string>
     <string name="software_update">Обновление ПО</string>
-    <string name="about_xmsleep">О XMSLEEP</string>
+    <string name="about_xmsleep">О SLEEPYA</string>
     <string name="ok">ОК</string>
     <string name="cancel">Отмена</string>
     <string name="appearance">Функции</string>
@@ -21,7 +21,7 @@
     <string name="feature_settings_description">Настройки функций</string>
     <string name="feature_dialog_title">Функции</string>
     <string name="version">Версия: %1$s (Сборка %2$d)</string>
-    <string name="app_description">XMSLEEP — профессиональное приложение для воспроизведения белого шума и природных звуков, созданное для высококачественного аудио. Приложение содержит множество тщательно подобранных звуков природы, включая дождь, гром, костёр, пение птиц и другие, чтобы помочь вам расслабиться, улучшить концентрацию и качество сна.\n\nПриложение выполнено в соответствии со спецификациями Material Design 3 с чистым и красивым интерфейсом, а также плавным и интуитивным управлением. Поддерживает множество функций: переключение языков, настройка темы, независимая регулировка громкости, закреплённая область звуков, избранное и многое другое, позволяя вам наслаждаться индивидуальным звуковым опытом.</string>
+    <string name="app_description">SLEEPYA — профессиональное приложение для воспроизведения белого шума и природных звуков, созданное для высококачественного аудио. Приложение содержит множество тщательно подобранных звуков природы, включая дождь, гром, костёр, пение птиц и другие, чтобы помочь вам расслабиться, улучшить концентрацию и качество сна.\n\nПриложение выполнено в соответствии со спецификациями Material Design 3 с чистым и красивым интерфейсом, а также плавным и интуитивным управлением. Поддерживает множество функций: переключение языков, настройка темы, независимая регулировка громкости, закреплённая область звуков, избранное и многое другое, позволяя вам наслаждаться индивидуальным звуковым опытом.</string>
     <string name="sound_source_title">Информация об источниках звуков</string>
     <string name="sound_source">Все аудиоматериалы, предоставленные этим приложением, взяты из общедоступных библиотек аудиоресурсов, включая, но не ограничиваясь:
 
@@ -30,7 +30,7 @@
 • Сетевые звуки: звуковые ресурсы, загружаемые через сеть, взяты из проекта moodist (https://github.com/remvze/moodist) — проекта с открытым исходным кодом. Все ресурсы распространяются по лицензии MIT.
 
 • Уведомление об авторских правах: это приложение предоставляет только функции воспроизведения аудио и не владеет авторскими правами на какой-либо аудиоконтент. Весь аудиоконтент предназначен только для личного обучения и развлечения и не должен использоваться в коммерческих целях. Если вы обнаружили, что какой-либо аудиоконтент нарушает ваши авторские права, пожалуйста, свяжитесь с нами, и мы незамедлительно примем меры.</string>
-    <string name="copyright">© XMSLEEP. Все права защищены.\n\nАудиоматериалы, предоставляемые этим приложением, предназначены только для личного обучения и развлечения.\nПожалуйста, уважайте авторские права соответствующих аудиоресурсов и не используйте их в коммерческих целях.</string>
+    <string name="copyright">© SLEEPYA. Все права защищены.\n\nАудиоматериалы, предоставляемые этим приложением, предназначены только для личного обучения и развлечения.\nПожалуйста, уважайте авторские права соответствующих аудиоресурсов и не используйте их в коммерческих целях.</string>
     <string name="background_settings">Настройки фона</string>
     <string name="select_background">Выбрать фон</string>
     <string name="no_background">Без фона</string>
@@ -135,31 +135,6 @@
     <string name="installing">Установка</string>
     <string name="starting_installer">Запуск установщика…</string>
     <string name="install_failed">Установка не удалась</string>
-    <string name="web_version">Веб-версия</string>
-    <string name="web_version_description">Слушайте все звуки прямо в браузере</string>
-    <string name="copied">Скопировано</string>
-    <string name="open_failed">Не удалось открыть, проверьте браузер</string>
-    <string name="join_group">Сообщество</string>
-    <string name="join_group_description">Подпишитесь на новости</string>
-    <string name="buy_me_a_coffee">Поддержать Сяо Мань</string>
-    <string name="buy_me_a_coffee_description">Ваша поддержка — мой мотив продолжать обновления</string>
-    <string name="donate_amount_1">Оплатить завтрак Сяо Мань</string>
-    <string name="donate_amount_2">Оплатить метро для Сяо Мань</string>
-    <string name="donate_amount_3">Оплатить обед Сяо Мань</string>
-    <string name="donate_hint">QR-код автоматически сохраняется в галерею. Нажмите «Сканировать», чтобы открыть WeChat, затем выберите изображение из галереи, чтобы завершить донатинг.</string>
-    <string name="go_wechat_scan">Сканировать через WeChat</string>
-    <string name="wechat_not_installed">WeChat не установлен</string>
-    <string name="wechat_launch_failed">Не удалось открыть WeChat. Откройте сканер вручную</string>
-    <string name="wechat_pay_qr">Мой QR-код</string>
-    <string name="qr_saved">QR-код сохранён в галерею</string>
-    <string name="qr_save_failed">Не удалось сохранить, попробуйте ещё раз</string>
-    <string name="community_dialog_title">Сообщество</string>
-    <string name="open_github">GitHub</string>
-    <string name="open_github_description">Исходный код</string>
-    <string name="join_telegram">Telegram</string>
-    <string name="join_telegram_description">Поделитесь своими мыслями</string>
-    <string name="join_qq">QQ группа</string>
-    <string name="join_qq_description">Наша QQ группа</string>
     <string name="load_failed">Ошибка загрузки: %1$s</string>
     <string name="all_categories">Все</string>
     <string name="wish_good_sleep">~ Сладких снов ~</string>
@@ -169,6 +144,7 @@
     <string name="auto_countdown_description">Автотаймер при воспроизведении</string>
     <string name="select_countdown_time">Выберите время таймера</string>
     <string name="no_countdown">Без таймера</string>
+    <string name="countdown_20_minutes">20 минут</string>
     <string name="countdown_30_minutes">30 минут</string>
     <string name="countdown_45_minutes">45 минут</string>
     <string name="countdown_60_minutes">60 минут</string>
@@ -280,20 +256,8 @@
     <string name="manage_folders_other_section">Остальные папки (видны по умолчанию)</string>
     <string name="manage_folders_no_system_audio">В системных папках пока нет аудио</string>
     <!-- Daily Quote Feature -->
-    <string name="daily_quote">Цитата дня</string>
-    <string name="daily_quote_description">Просмотр истории цитат</string>
-    <string name="quote_history">История цитат</string>
-    <string name="no_quote_history">Нет истории</string>
-    <string name="no_quote_history_hint">Просмотренные цитаты появятся здесь</string>
     <string name="clear_history">Очистить историю</string>
-    <string name="clear_history_confirm">Вы уверены, что хотите очистить всю историю? Это действие нельзя отменить.</string>
     <string name="clear">Очистить</string>
-    <string name="share">Поделиться</string>
-    <string name="save_image">Сохранить изображение</string>
-    <string name="sharing">Отправка…</string>
-    <string name="saving">Сохранение…</string>
-    <string name="loading_quote">Загрузка цитаты…</string>
-    <string name="refresh_quote">Обновить</string>
     
     <!-- Recent Play -->
     <string name="recent_play">Недавнее</string>
@@ -302,222 +266,12 @@
     <string name="refresh_failed">Ошибка обновления</string>
     
     <!-- Healing Quotes - Morning -->
-    <string-array name="healing_quotes_morning">
-        <item>Доброе утро, пусть ваш день будет полон энергии</item>
-        <item>Новый день — новое начало</item>
-        <item>Вставай! Умойся, почисти зубы и обязательно позавтракай</item>
-        <item>Ещё одни новые 24 часа</item>
-        <item>Утренняя роса, прозрачная как хрусталь</item>
-        <item>Будьте сегодня полны энергии</item>
-        <item>Кто рано встаёт, тому Бог подаёт</item>
-        <item>Спокойный день начинается прямо сейчас</item>
-        <item>Пусть каждое утро будет полно надежды</item>
-        <item>Когда застреваешь, не волнуйся — выход всегда больше, чем проблема</item>
-        <item>Доброе утро, будьте лучшей версией себя</item>
-        <item>Новый день, полный возможностей</item>
-        <item>Утренний ветерок приносит хорошее настроение</item>
-        <item>Будьте сегодня спокойно счастливы и радостны</item>
-        <item>Доброе утро~~~~, мой друг</item>
-        <item>Тот, кто работает усердно, время не обманет</item>
-        <item>Иногда застревать нормально — передохни, оглянись, и путь найдётся</item>
-        <item>Держи темп, медленнее — ничего, главное продолжай идти</item>
-        <item>Новый день, новые ожидания</item>
-        <item>Вставай рано, сияй ярко</item>
-        <item>Утренняя роса, прозрачная как хрусталь</item>
-        <item>Доброе утро, живи сегодня счастливо</item>
-        <item>Горы и реки — временно, не останавливайся, и путь откроется</item>
-        <item>Отпусти тревогу, сосредоточься на том, что можешь контролировать</item>
-        <item>Бури — лишь вставка, долгая награда достаётся тем, кто ждёт</item>
-        <item>Встречай трудности с позитивным настроем</item>
-        <item>Доброе утро, пусть всё идёт хорошо</item>
-        <item>Доброе утро, этот человек!</item>
-        <item>Сохраняйте хорошее настроение сегодня</item>
-        <item>Не завидуй чужому прогрессу — у каждого свой таймлайн</item>
-        <item>Можно фантазировать, это нормально</item>
-        <item>Некуда спешить, за тобой никто не гонится</item>
-        <item>Можно быть обычным, это нормально</item>
-        <item>Не получается — и ладно, не получается</item>
-        <item>Сначала выпей воды, голова прояснится</item>
-        <item>Может, сделай что-нибудь маленькое просто для себя прямо сейчас</item>
-        <item>Ты сильнее, чем думаешь</item>
-        <item>Просто сделай следующий шаг перед тобой</item>
-    </string-array>
     
     <!-- Healing Quotes - Afternoon -->
-    <string-array name="healing_quotes_afternoon">
-        <item>Это мир цветов</item>
-        <item>Будьте спокойным человеком</item>
-        <item>Замедлитесь, почувствуйте красоту жизни</item>
-        <item>Полдень, не пора ли вздремнуть?</item>
-        <item>Позвольте себе мгновение отдыха</item>
-        <item>Время чая, наслаждайтесь досугом</item>
-        <item>Пейте больше тёплой воды, двигайтесь</item>
-        <item>О чём вы сейчас думаете?</item>
-        <item>Медленная жизнь — это настоящая жизнь</item>
-        <item>Вы сегодня хорошо поели?</item>
-        <item>Обнимите себя</item>
-        <item>Добрый день, не забывайте отдыхать</item>
-        <item>Скажите нет 996</item>
-        <item>Какая чудесная весна, лучше любого сна</item>
-        <item>Не торопитесь, всё придёт</item>
-        <item>Думайте искренне, отличайте правильное от неправильного</item>
-        <item>Дайте своей душе отдохнуть</item>
-        <item>Вы забыли сделать перерыв?</item>
-        <item>Вы сделали гимнастику для глаз?</item>
-        <item>Хочу отвезти тебя к бабушке смотреть закат вместе</item>
-        <item>Замедлите шаг, почувствуйте настоящее</item>
-        <item>Когда вы в последний раз покупали цветы?</item>
-        <item>Дайте себе время расслабиться</item>
-        <item>Добрый день, оставайтесь расслабленными</item>
-        <item>Скажу вам по секрету, в моих туфлях нет стелек</item>
-        <item>Вы спасли лису на заснеженной горе?</item>
-        <item>Шея болит? Покрутите головой</item>
-        <item>Посадите подсолнух у двери</item>
-        <item>Хахахахахахахаха</item>
-        <item>Дайте своей уставшей душе отдохнуть</item>
-        <item>Не хочется быть весёлым? Это не страшно, не беда</item>
-        <item>Не будь таким строгим к себе</item>
-        <item>Будь к себе пояче, пожалуйста</item>
-        <item>Можно сесть — стоять необязательно</item>
-        <item>Сначала сделай то, что перед тобой, остальное потом</item>
-        <item>Ты потрудился, на сегодня хватит</item>
-        <item>Хорошо спать — это благословение</item>
-        <item>Шорох перелистываемых страниц — как чешут ухо</item>
-    </string-array>
     
     <!-- Healing Quotes - Evening -->
-    <string-array name="healing_quotes_evening">
-        <item>Который сейчас час?</item>
-        <item>Уже поздно, пора отдыхать</item>
-        <item>Звёзды не спрашивают путников, время вознаграждает преданных</item>
-        <item>Долго работал сегодня, укройся одеялом и сладко спи</item>
-        <item>Вы сегодня счастливы? В любом случае, выспитесь хорошо</item>
-        <item>Спи хорошо сегодня, завтра хорошо встань</item>
-        <item>Следите за питанием, избегайте жирной пищи</item>
-        <item>Спокойной ночи, сладких снов</item>
-        <item>Ночь нежна, и вы тоже</item>
-        <item>Оставьте сегодняшние заботы, отдохните</item>
-        <item>Спокойной ночи, пусть мир будет к вам добр</item>
-        <item>Глубокая ночь — отличное время очистить разум</item>
-        <item>Текущее препятствие — лишь испытание перед финальным уровнем</item>
-        <item>Будьте терпеливы, ваш результат уже в пути</item>
-        <item>Ночная тишина исцеляет всё</item>
-        <item>Пусть вам ничего не снится до рассвета</item>
-        <item>Вы сегодня хорошо помечтали?</item>
-        <item>Спокойной ночи, завтра снова прекрасный день</item>
-        <item>Не волнуйтесь, сделайте несколько глубоких вдохов</item>
-        <item>Расслабьтесь, наслаждайтесь безмятежностью ночи</item>
-        <item>Спокойной ночи, крепкого сна</item>
-        <item>Уже поздно, дайте душе отдохнуть</item>
-        <item>Там, где вы, сегодня видны звёзды?</item>
-        <item>Вечерний ветерок уже пришёл?</item>
-        <item>Искра может зажечь целое поле</item>
-        <item>Трудности временные, рост — постоянный</item>
-        <item>Скажу вам секрет… тссс…</item>
-        <item>Спокойной ночи, будьте собой</item>
-        <item>Хорошо ешьте, хорошо спите</item>
-        <item>Оставьте усталость, встретьте сладкие сны</item>
-        <item>Не хочется общаться сегодня? Верни себя себе</item>
-        <item>Иногда полениться — это честность перед телом</item>
-        <item>Забыл, что хотел сделать? Тогда пока не думай об этом</item>
-        <item>Те три минуты под крышкой лапши — твоё пустое пространство</item>
-        <item>Пузырьки колды слегка щекочут нос</item>
-        <item>Болит спина? Прими более удобную позу</item>
-        <item>Когда плечи расслабляются, мир тоже кажется легче</item>
-        <item>Подтяни одеяло выше — можно показать только кончик носа</item>
-    </string-array>
     
     <!-- Weather Smart Recommend -->
-    <string name="weather_smart_recommend">По погоде</string>
-    <string name="weather_smart_recommend_desc">Рекомендовать звуки по погоде</string>
-    <string name="weather_source_title">Источник QWeather</string>
-    <string name="weather_source_desc">Настройте свой ключ QWeather, чтобы получать точную погоду и названия городов (на вашем языке). Если не настроено, приложение использует сервис по умолчанию (Open-Meteo, бесплатно, без регистрации).</string>
-    <string name="weather_source_host">API-хост</string>
-    <string name="weather_source_host_hint">напр. xxxx.re.qweatherapi.com</string>
-    <string name="weather_source_key">Ключ</string>
-    <string name="weather_source_key_hint">Вставьте ваш ключ авторизации QWeather</string>
-    <string name="weather_source_test">Проверить соединение</string>
-    <string name="weather_source_test_ok">✓ Соединение установлено</string>
-    <string name="weather_source_test_fail">✗ Ошибка соединения: %1$s</string>
-    <string name="weather_source_save">Сохранить</string>
-    <string name="weather_source_clear">Очистить</string>
-    <string name="weather_source_cleared">Источник погоды очищен</string>
-    <string name="weather_source_cancel">Отмена</string>
-    <string name="weather_source_tutorial">Как бесплатно получить ключ QWeather?</string>
-    <string name="weather_source_tutorial_steps">1. Зарегистрируйтесь и подтвердитесь как частный разработчик\n2. Создайте проект (Web API, бесплатная подписка)\n3. Создайте учётные данные «Ключ» в проекте, чтобы получить Key\n4. Скопируйте выделенный домен (Host) в настройках проекта\n5. Вставьте Host и Key сюда</string>
-    <string name="weather_source_apply_link">Перейти в консоль QWeather</string>
-    <string name="weather_source_default">По умолчанию (Open-Meteo)</string>
-    <string name="weather_source_configured">Настроено · QWeather (%1$s)</string>
-    <string name="weather_sound_mapping">Сопоставление звуков с погодой</string>
-    <string name="save">Сохранить</string>
-    <string name="weather_current">Текущая погода:</string>
-    <string name="weather_select_type">Выберите тип погоды</string>
-    <string name="weather_select_sound">Выберите белый шум для воспроизведения</string>
-    <string name="weather_loading">Получение данных о погоде…</string>
-    <string name="weather_manual_select">Выбор погоды вручную</string>
-    <string name="weather_location_failed">Ошибка определения местоположения. Пожалуйста, выберите текущую погоду вручную:</string>
-    <string name="weather_sound_rain">Дождь</string>
-    <string name="weather_sound_light_rain">Лёгкий дождь</string>
-    <string name="weather_sound_heavy_rain">Сильный дождь</string>
-    <string name="weather_sound_thunder">Гром</string>
-    <string name="weather_sound_wind">Ветер</string>
-    <string name="weather_sound_birds">Птицы</string>
-    <string name="weather_sound_river">Река</string>
-    <string name="weather_sound_fireplace">Костёр</string>
-    <string name="weather_sound_waves">Волны</string>
-    <string name="weather_sound_jungle">Джунгли</string>
-    <string name="weather_sound_drizzle">Морось</string>
-    <string name="weather_sound_walk_in_snow">Прогулка по снегу</string>
-    <string name="weather_sound_night">Ночная деревня</string>
-    <string name="weather_sound_crickets">Сверчки</string>
-    <string name="weather_sound_field">Поле</string>
-    <string name="weather_sound_lake">Озеро</string>
-    <string name="weather_sound_kitchen">Готовка на кухне</string>
-    <string name="weather_sound_wind_chimes">Колокольчики ветра</string>
-    <string name="weather_sound_light_piano">Лёгкое пианино</string>
-    <string name="weather_sound_rain_on_car_roof">Дождь по крыше машины</string>
-    <string name="weather_sound_rain_on_umbrella">Дождь по зонту</string>
-    <string name="weather_sound_rain_on_tent">Дождь по палатке</string>
-    <string name="weather_sound_rain_on_leaves">Дождь по листьям</string>
-    <string name="weather_sound_rain_on_raincoat">Дождь по плащу</string>
-    <string name="weather_sound_rain_on_windowsill">Дождь по подоконнику</string>
-    <string name="weather_sound_rain_on_wooden_house">Дождь по деревянному дому</string>
-    <string name="weather_sound_rain_while_driving">Дождь во время вождения</string>
-    <string name="weather_sound_rain_on_empty_street">Дождь на пустой улице</string>
-    <string name="weather_sound_rain_on_eaves">Дождь по карнизу</string>
-    <string name="weather_sound_heavy_rain_on_glass">Сильный дождь по стеклу</string>
-    <string name="weather_category_nature">Природа</string>
-    <string name="weather_category_rain">Дождь</string>
-    <string name="weather_category_other">Другое</string>
-    <string name="weather_sunny_clear">Ясно</string>
-    <string name="weather_sunny_night">Ясная ночь</string>
-    <string name="weather_cloudy_partly">Переменная облачность</string>
-    <string name="weather_cloudy_overcast">Пасмурно</string>
-    <string name="weather_foggy">Туман</string>
-    <string name="weather_foggy_drizzle">Морось</string>
-    <string name="weather_rain_light">Лёгкий дождь</string>
-    <string name="weather_rain_moderate">Умеренный дождь</string>
-    <string name="weather_rain_heavy">Сильный дождь</string>
-    <string name="weather_rain_shower">Ливень</string>
-    <string name="weather_snow_light">Лёгкий снег</string>
-    <string name="weather_snow_moderate">Умеренный снег</string>
-    <string name="weather_snow_heavy">Сильный снегопад</string>
-    <string name="weather_snow_sleet">Мокрый снег</string>
-    <string name="weather_clear">Ясно</string>
-    <string name="weather_partly_cloudy">Переменная облачность</string>
-    <string name="weather_cloudy">Облачно</string>
-    <string name="weather_overcast">Пасмурно</string>
-    <string name="weather_fog">Туман</string>
-    <string name="weather_drizzle">Морось</string>
-    <string name="weather_freezing_fog">Ледяная морось</string>
-    <string name="weather_rain">Дождь</string>
-    <string name="weather_freezing_rain">Ледяной дождь</string>
-    <string name="weather_snow">Снег</string>
-    <string name="weather_snow_grains">Снежная крупа</string>
-    <string name="weather_shower">Ливень</string>
-    <string name="weather_snow_shower">Снегопад</string>
-    <string name="weather_thunderstorm">Гроза</string>
-    <string name="weather_thunderstorm_hail">Гроза с градом</string>
     <string name="humidity">Влажность</string>
     <string name="feels_like">Ощущается как</string>
     <string name="playing">Воспроизводится</string>    
@@ -626,7 +380,7 @@
     <string name="breathing_method_primary">Рекомендуется</string>
     
     <!-- Bottom Navigation Tabs -->
-    <string name="tab_white_noise">XM</string>
+    <string name="tab_white_noise">Спокойной ночи</string>
     <string name="tab_starsky">Звёзды</string>
     <string name="tab_breathing">Дыхание</string>
     <string name="tab_radio">Радио</string>
@@ -679,7 +433,6 @@
     <string name="flip_clock_font_oswald_desc">Индустриальный винтажный стиль</string>
     
     <!-- Widget -->
-    <string name="widget_description">Цитата дня — вдохновляющие цитаты</string>
     <!-- Recent play dialog settings -->
     <string name="show_recent_play_dialog">Недавнее</string>
     <string name="show_recent_play_dialog_description">Показывать при запуске</string>
@@ -713,31 +466,11 @@
     <string name="audio_play_error_decoder">Декодер устройства временно недоступен</string>
     <string name="audio_play_error_format">Формат не поддерживается или файл повреждён</string>
     <string name="audio_play_error_unknown">Не удаётся воспроизвести этот файл</string>
-    <string name="load_quote_failed">Не удалось загрузить цитату</string>
     <string name="log_copied_to_clipboard">Журнал скопирован в буфер обмена</string>
-    <string name="share_failed">Ошибка отправки: %1$s</string>
-    <string name="save_failed">Ошибка сохранения: %1$s</string>
     <string name="storage_permission_required_for_save">Для сохранения изображения необходимо разрешение на хранение</string>
-    <string name="saved_to_gallery">Сохранено в галерею</string>
-    <string name="unable_to_open_link">Не удалось открыть ссылку</string>
-    <string name="unable_to_open_link_check_telegram">Не удалось открыть ссылку, проверьте, установлен ли Telegram или браузер</string>
     
     <!-- Audio import permission dialog -->    
     <!-- Weather manual selection -->
-    <string name="weather_option_sunny">☀️ Солнечно</string>
-    <string name="weather_option_partly_cloudy">⛅ Переменная облачность</string>
-    <string name="weather_option_cloudy">⛅ Облачно</string>
-    <string name="weather_option_overcast">☁️ Пасмурно</string>
-    <string name="weather_option_foggy">🌫️ Туман</string>
-    <string name="weather_option_light_drizzle">🌧️ Лёгкая морось</string>
-    <string name="weather_option_light_rain">🌧️ Небольшой дождь</string>
-    <string name="weather_option_moderate_rain">🌧️ Умеренный дождь</string>
-    <string name="weather_option_heavy_rain">🌧️ Сильный дождь</string>
-    <string name="weather_option_light_snow">❄️ Небольшой снег</string>
-    <string name="weather_option_moderate_snow">❄️ Умеренный снег</string>
-    <string name="weather_option_heavy_snow">❄️ Сильный снег</string>
-    <string name="weather_option_shower">🌧️ Ливень</string>
-    <string name="weather_option_thunderstorm">⛈️ Гроза</string>
 
     <!-- Дневник прослушивания -->
     <string name="diary">Дневник прослушивания</string>
@@ -774,7 +507,7 @@
 
     <!-- Письмо разработчика -->
     <string name="developer_letter_title">Письмо от разработчика</string>
-    <string name="developer_letter_content">Дорогой друг,\n\nЕсли ты нашёл это письмо, я надеюсь, ты чувствуешь тепло, которое я спрятал в коде.\n\nXMSLEEP никогда не был просто техническим проектом. Это маленькое убежище, которое я создавал для тебя бессчётными ночами, слушая звуки дождя, костра и клавиатуры.\n\nЖизнь бывает шумной. Работа — занятой. Эмоции — тяжёлыми. Если эти звуки смогут подарить тебе мгновение покоя — хотя бы несколько секунд — то всё это было не зря.\n\nСпасибо, что используешь XMSLEEP. Спасибо, что придаёшь этому маленькому миру смысл.\n\nЖелаю тебе спокойной ночи.\n\n—— Tosencen</string>
+    <string name="developer_letter_content">Дорогой друг,\n\nЕсли ты нашёл это письмо, я надеюсь, ты чувствуешь тепло, которое я спрятал в коде.\n\nSLEEPYA никогда не был просто техническим проектом. Это маленькое убежище, которое я создавал для тебя бессчётными ночами, слушая звуки дождя, костра и клавиатуры.\n\nЖизнь бывает шумной. Работа — занятой. Эмоции — тяжёлыми. Если эти звуки смогут подарить тебе мгновение покоя — хотя бы несколько секунд — то всё это было не зря.\n\nСпасибо, что используешь SLEEPYA. Спасибо, что придаёшь этому маленькому миру смысл.\n\nЖелаю тебе спокойной ночи.\n\n—— Tosencen</string>
     <string name="radio_station_noise">Радиошум</string>
     <string name="tag_white_noise">Белый шум</string>
     <string name="tag_study_room">Занятия</string>
@@ -792,21 +525,15 @@
     <string name="clear_downloaded">Очистить загруженное</string>
     <string name="storage_space">Используемое место: %s</string>
     <string name="simple_mode_button">Упрощённый режим</string>
-    <string name="simple_mode_full_version">Полная версия</string>
     <string name="back">Назад</string>
     <string name="allowed_continue_install">Я разрешил, продолжить установку</string>
-    <string name="donate_amount_value_1">¥5.4</string>
     <string name="install_permission_hint">Разрешите установку из этого источника в настройках, затем вернитесь в приложение для продолжения.</string>
-    <string name="donate_amount_value_2">¥6.9</string>
     <string name="loading">Загрузка…</string>
     <string name="check_update_failed_hint">Возможно, проблема с сетью или ограничение API. Повторите попытку позже.</string>
     <string name="copy_error">Ошибка копирования</string>
-    <string name="donate_amount_value_3">¥16.8</string>
     <string name="download_failed_hint">Возможно, проблема с сетью. Проверьте подключение и повторите попытку.</string>
-    <string name="weather_unknown">Неизвестно</string>
     <string name="install_permission_required">Требуется разрешение на установку</string>
     <string name="restart_app">Перезапустить приложение</string>
-    <string name="widget_refresh">Обновить</string>
     <string name="error_copied">Информация об ошибке скопирована в буфер обмена</string>
     <string name="crash_title">В приложении возникла проблема</string>
     <string name="crash_subtitle">Мы записали эту ошибку. Попробуйте перезапустить приложение.</string>
@@ -817,23 +544,16 @@
     <string name="starsky_load_failed">Загрузка не удалась: %1$s</string>
     <string name="preset_default_name">Пресет %1$d</string>
     <string name="storage_download_complete">%1$s: загрузка завершена (%2$d/%3$d)</string>
-    <string name="weather_qweather_incomplete">Заполните поля Host и Key</string>
-    <string name="weather_empty_response">Пустой ответ</string>
-    <string name="weather_qweather_error_code">QWeather вернул code=%1$s (недействительный Key или недостаточно прав)</string>
     <string name="meditation_downloaded">Загружено</string>
     <string name="meditation_download_failed">Не удалось скачать</string>
     <string name="cd_download">Скачать</string>
-    <string name="cd_daily_quote">Цитата дня</string>
     <string name="cd_local_audio">Локальное аудио</string>
     <string name="cd_storage">Хранилище</string>
     <string name="cd_copy_log">Копировать журнал</string>
-    <string name="cd_weather_settings">Настройки погоды</string>
     <string name="cd_volume">Громкость</string>
     <string name="debug_log_title">Загрузить журнал (нажмите заголовок, чтобы скрыть)</string>
     <string name="action_copy">Копировать</string>
     <string name="radio_online_count">%1$d в сети</string>
-    <string name="share_app_desc">Приложение для сна с белым шумом</string>
-    <string name="share_text">Из XMSLEEP - Приложение для сна с белым шумом</string>
 
     <!-- Звёзды · Импортированное аудио -->
     <string name="imported_category">Локальное аудио</string>

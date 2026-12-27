@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Launcher icon background (Dark mode) -->
-    <color name="launcher_background">#121212</color>
+    <color name="launcher_background">#26282B</color>
     
     <!-- Splash Screen 背景色 - 深色模式 -->
     <color name="splash_background">#121212</color>

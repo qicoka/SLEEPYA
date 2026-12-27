@@ -1,12 +1,9 @@
 package org.xmsleep.app.ui.settings
 
 import android.annotation.SuppressLint
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.Manifest
 import android.net.Uri
 import android.os.Build
 import android.widget.Toast
@@ -22,8 +19,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.Cloud
-import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -33,7 +28,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.xmsleep.app.R
 import androidx.compose.ui.res.stringResource
@@ -46,15 +40,10 @@ import org.xmsleep.app.ui.components.LanguageSelectionDialog
 import org.xmsleep.app.ui.BackgroundSelection
 import org.xmsleep.app.preferences.PreferencesManager
 import org.xmsleep.app.update.UpdateDialog
-import org.xmsleep.app.ui.starsky.WeatherEditDialog
 import org.xmsleep.app.utils.Logger
-import org.xmsleep.app.weather.WeatherSourceConfig
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.xmsleep.app.ui.components.FrostedPopup
 import org.xmsleep.app.ui.components.FrostedGlassSheet
-
-/** 网页版在线播放器地址（GitHub Pages） */
-private const val WEB_VERSION_URL = "https://tosencen.github.io/XMSLEEP/player.html"
 
 /**
  * 设置页面 - 应用配置和管理
@@ -79,11 +68,9 @@ fun SettingsScreen(
     selectedLanguageCode: String,
     onLanguageCodeChange: (String) -> Unit,
     onNavigateToTheme: () -> Unit,
-    onNavigateToQuoteHistory: () -> Unit = {},
     onNavigateToFlipClock: () -> Unit = {},
     onNavigateToDiary: () -> Unit = {},
     pinnedSounds: MutableState<MutableSet<AudioManager.Sound>>,
-    locationPermissionLauncher: androidx.activity.compose.ManagedActivityResultLauncher<String, Boolean>,
     onScrollDetected: () -> Unit = {},
     onShowDeveloperLetter: () -> Unit = {},
     onEnterSimpleMode: () -> Unit = {},
@@ -107,42 +94,14 @@ fun SettingsScreen(
     var showBackgroundDialog by remember { mutableStateOf(false) }
     var showBackgroundHintDialog by remember { mutableStateOf(false) }
     var showFeatureDialog by remember { mutableStateOf(false) }
-    var showCommunityDialog by remember { mutableStateOf(false) }
-    var showDonateDialog by remember { mutableStateOf(false) }
     var showAutoCountdownDialog by remember { mutableStateOf(false) }
     var autoCountdownMinutes by remember { 
         mutableIntStateOf(org.xmsleep.app.preferences.PreferencesManager.getAutoCountdownMinutes(context))
     }
-    
-    // 天气智能推荐状态
-    var weatherEnabled by remember { mutableStateOf(org.xmsleep.app.weather.WeatherSoundMapper.isEnabled(context)) }
-    var showWeatherSourceDialog by remember { mutableStateOf(false) }
-    var weatherSourceSummary by remember { mutableStateOf(weatherSourceSummaryLabel(context)) }
-    var hasLocationPermission by remember { 
-        mutableStateOf(
-            androidx.core.content.ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-        )
-    }
-    var showWeatherEditDialog by remember { mutableStateOf(false) }
-    var currentWeatherCodeForDialog by remember { mutableIntStateOf(0) }
-    
-    // 天气开关处理
-    val onWeatherToggle: (Boolean) -> Unit = { enabled ->
-        weatherEnabled = enabled
-        org.xmsleep.app.weather.WeatherSoundMapper.setEnabled(context, enabled)
-        if (enabled && !hasLocationPermission) {
-            locationPermissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-        }
-    }
-    
-    // 生命周期回前台时重查权限：授权对话框关闭（Activity resume）后即时刷新天气开关
-    val lifecycleOwner = androidx.lifecycle.compose.LocalLifecycleOwner.current
-    androidx.lifecycle.compose.LifecycleResumeEffect(lifecycleOwner, Unit) {
-        hasLocationPermission = androidx.core.content.ContextCompat.checkSelfPermission(
-            context, Manifest.permission.ACCESS_COARSE_LOCATION
-        ) == PackageManager.PERMISSION_GRANTED
-        onPauseOrDispose { }
-    }
+
+    // 郭德纲相声 MP3 地址配置
+    var showGdgSourceDialog by remember { mutableStateOf(false) }
+    var gdgSourceSummary by remember { mutableStateOf(org.xmsleep.app.gdg.GdgSourceConfig.summary(context)) }
 
     val updateState by updateViewModel.updateState.collectAsStateWithLifecycle()
     // 获取当前版本号
@@ -166,20 +125,6 @@ fun SettingsScreen(
     // 倒计时状态
     val isTimerActive by timerManager.isTimerActive.collectAsStateWithLifecycle()
     val timeLeftMillis by timerManager.timeLeftMillis.collectAsStateWithLifecycle()
-    
-    // 监听音频播放状态，自动取消倒计时
-    LaunchedEffect(Unit) {
-        while (true) {
-            val hasAnyPlayingSounds = audioManager.hasAnyPlayingSounds()
-            
-            // 如果没有声音在播放且倒计时是激活状态，自动取消倒计时
-            if (!hasAnyPlayingSounds && isTimerActive) {
-                timerManager.cancelTimer()
-            }
-            
-            delay(1000) // 每秒检查一次
-        }
-    }
     
     Box(
         modifier = modifier.fillMaxSize()
@@ -221,30 +166,6 @@ fun SettingsScreen(
                     }
                 }
 
-                if (weatherEnabled) {
-                    Surface(
-                        onClick = {
-                            val lastWeather = org.xmsleep.app.weather.WeatherSoundMapper.getLastWeather(context)
-                            currentWeatherCodeForDialog = lastWeather?.weatherCode ?: 0
-                            showWeatherEditDialog = true
-                        },
-                        modifier = Modifier.size(40.dp),
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)
-                    ) {
-                        Box(
-                            contentAlignment = Alignment.Center,
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            Icon(
-                                imageVector = Icons.Outlined.Cloud,
-                                contentDescription = stringResource(R.string.cd_weather_settings),
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(24.dp)
-                            )
-                        }
-                    }
-                }
             }
         
         // 可滚动内容区域（LazyColumn：只组合可见条目，显著降低设置页首帧开销）
@@ -347,36 +268,6 @@ fun SettingsScreen(
                     onClick = { onNavigateToFlipClock() }
                 ),
                 SettingsCategoryItem(
-                    icon = Icons.Outlined.Cloud,
-                    title = { Text(context.getString(R.string.weather_smart_recommend)) },
-                    description = {
-                        Text(
-                            context.getString(R.string.weather_smart_recommend_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    },
-                    trailingContent = {
-                        Switch(
-                            checked = weatherEnabled,
-                            onCheckedChange = onWeatherToggle
-                        )
-                    },
-                    onClick = { onWeatherToggle(!weatherEnabled) }
-                ),
-                SettingsCategoryItem(
-                    icon = Icons.Outlined.LightMode,
-                    title = { Text(context.getString(R.string.weather_source_title)) },
-                    description = {
-                        Text(
-                            weatherSourceSummary,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    },
-                    onClick = { showWeatherSourceDialog = true }
-                ),
-                SettingsCategoryItem(
                     icon = Icons.Default.Timer,
                     title = { Text(context.getString(R.string.auto_countdown)) },
                     description = {
@@ -390,6 +281,7 @@ fun SettingsScreen(
                         Text(
                             when (autoCountdownMinutes) {
                                 0 -> context.getString(R.string.no_countdown)
+                                20 -> context.getString(R.string.countdown_20_minutes)
                                 30 -> context.getString(R.string.countdown_30_minutes)
                                 45 -> context.getString(R.string.countdown_45_minutes)
                                 60 -> context.getString(R.string.countdown_60_minutes)
@@ -437,53 +329,16 @@ fun SettingsScreen(
             title = context.getString(R.string.other),
             items = listOf(
                 SettingsCategoryItem(
-                    icon = Icons.Default.Public,
-                    title = { Text(context.getString(R.string.web_version)) },
+                    icon = Icons.Default.Mic,
+                    title = { Text("郭德纲相声") },
                     description = {
                         Text(
-                            context.getString(R.string.web_version_description),
+                            gdgSourceSummary,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     },
-                    trailingContent = {
-                        IconButton(
-                            onClick = {
-                                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                                clipboard.setPrimaryClip(ClipData.newPlainText("XMSLEEP Web", WEB_VERSION_URL))
-                                Toast.makeText(context, context.getString(R.string.copied), Toast.LENGTH_SHORT).show()
-                            }
-                        ) {
-                            Icon(
-                                Icons.Default.ContentCopy,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
-                    },
-                    onClick = {
-                        // LocalContext 是语言化包装的 application context，跨 Activity 启动需 NEW_TASK
-                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(WEB_VERSION_URL))
-                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        try {
-                            context.startActivity(intent)
-                        } catch (e: Exception) {
-                            Toast.makeText(context, context.getString(R.string.open_failed), Toast.LENGTH_SHORT).show()
-                        }
-                    }
-                ),
-                SettingsCategoryItem(
-                    icon = Icons.Default.FormatQuote,
-                    title = { Text(context.getString(R.string.daily_quote)) },
-                    description = {
-                        Text(
-                            context.getString(R.string.daily_quote_description),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    },
-                    onClick = onNavigateToQuoteHistory
+                    onClick = { showGdgSourceDialog = true }
                 ),
                 SettingsCategoryItem(
                     icon = Icons.Default.GraphicEq,
@@ -497,30 +352,6 @@ fun SettingsScreen(
                     },
                     onClick = { onNavigateToDiary() }
                 ),
-                SettingsCategoryItem(
-                    icon = painterResource(R.drawable.ic_telegram),
-                    title = { Text(context.getString(R.string.join_group)) },
-                    description = {
-                        Text(
-                            context.getString(R.string.join_group_description),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    },
-                    onClick = { showCommunityDialog = true }
-                ),
-                SettingsCategoryItem(
-                    icon = Icons.Default.Coffee,
-                    title = { Text(context.getString(R.string.buy_me_a_coffee)) },
-                    description = {
-                        Text(
-                            context.getString(R.string.buy_me_a_coffee_description),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    },
-                    onClick = { showDonateDialog = true }
-                )
             )
         )
         }
@@ -752,188 +583,6 @@ fun SettingsScreen(
             }
         }
 
-        // 社区对话框
-        FrostedPopup(visible = showCommunityDialog) {
-            FrostedGlassSheet(
-                visible = true,
-                onDismissRequest = { showCommunityDialog = false }
-            ) {
-                Text(
-                    text = context.getString(R.string.community_dialog_title),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    modifier = Modifier.padding(bottom = 8.dp)
-                )
-                Column(
-                    modifier = Modifier
-                        .padding(vertical = 8.dp)
-                        .heightIn(max = 480.dp)
-                        .verticalScroll(rememberScrollState()),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                        // QQ 按钮
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    showCommunityDialog = false
-                                    try {
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse("mqqapi://card/show_pslcard?src_type=internal&version=1&card_type=group&uin=805606877"))
-                                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                                        context.startActivity(intent)
-                                    } catch (e: Exception) {
-                                        Toast.makeText(context, context.getString(R.string.unable_to_open_link), Toast.LENGTH_SHORT).show()
-                                    }
-                                },
-                            shape = RoundedCornerShape(12.dp),
-                            color = Color.Transparent,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier.size(40.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_qq),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(16.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = context.getString(R.string.join_qq),
-                                        style = MaterialTheme.typography.bodyLarge
-                                    )
-                                    Text(
-                                        text = context.getString(R.string.join_qq_description),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                        }
-                        
-                        // Telegram 按钮
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    showCommunityDialog = false
-                                    try {
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(Constants.TELEGRAM_URL))
-                                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                                        context.startActivity(intent)
-                                    } catch (e: Exception) {
-                                        Toast.makeText(context, context.getString(R.string.unable_to_open_link_check_telegram), Toast.LENGTH_SHORT).show()
-                                    }
-                                },
-                            shape = RoundedCornerShape(12.dp),
-                            color = Color.Transparent,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier.size(40.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_telegram),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(16.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = context.getString(R.string.join_telegram),
-                                        style = MaterialTheme.typography.bodyLarge
-                                    )
-                                    Text(
-                                        text = context.getString(R.string.join_telegram_description),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                        }
-                        
-                        // GitHub 按钮
-                        Surface(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clickable {
-                                    showCommunityDialog = false
-                                    try {
-                                        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(Constants.GITHUB_URL))
-                                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                                        context.startActivity(intent)
-                                    } catch (e: Exception) {
-                                        Toast.makeText(context, context.getString(R.string.unable_to_open_link), Toast.LENGTH_SHORT).show()
-                                    }
-                                },
-                            shape = RoundedCornerShape(12.dp),
-                            color = Color.Transparent,
-                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f))
-                        ) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .padding(16.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Box(
-                                    modifier = Modifier.size(40.dp),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.ic_github),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(24.dp)
-                                    )
-                                }
-                                Spacer(modifier = Modifier.width(16.dp))
-                                Column(modifier = Modifier.weight(1f)) {
-                                    Text(
-                                        text = context.getString(R.string.open_github),
-                                        style = MaterialTheme.typography.bodyLarge
-                                    )
-                                    Text(
-                                        text = context.getString(R.string.open_github_description),
-                                        style = MaterialTheme.typography.bodySmall,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                                    )
-                                }
-                            }
-                        }
-                    }
-                TextButton(
-                    onClick = { showCommunityDialog = false },
-                    modifier = Modifier
-                        .align(Alignment.End)
-                        .padding(top = 12.dp)
-                ) {
-                    Text(context.getString(R.string.cancel))
-                }
-            }
-        }
-
-        // 给晓满加油弹窗
-        if (showDonateDialog) {
-            DonateDialog(onDismiss = { showDonateDialog = false })
-        }
-
         // 关于对话框（提升到顶层渲染：全页模糊 + tab 在遮罩下）
         FrostedPopup(visible = showAboutDialog) {
             AboutDialog(
@@ -957,13 +606,12 @@ fun SettingsScreen(
             )
         }
 
-        // 天气数据源（和风 BYOK）弹窗
-        if (showWeatherSourceDialog) {
-            WeatherSourceDialog(
-                context = context,
+        // 郭德纲相声 MP3 地址弹窗
+        if (showGdgSourceDialog) {
+            GdgSourceDialog(
                 onDismiss = {
-                    showWeatherSourceDialog = false
-                    weatherSourceSummary = weatherSourceSummaryLabel(context)
+                    showGdgSourceDialog = false
+                    gdgSourceSummary = org.xmsleep.app.gdg.GdgSourceConfig.summary(context)
                 }
             )
         }
@@ -1056,6 +704,7 @@ fun SettingsScreen(
         if (showAutoCountdownDialog) {
             val countdownOptions = listOf(
                 0 to context.getString(R.string.no_countdown),
+                20 to context.getString(R.string.countdown_20_minutes),
                 30 to context.getString(R.string.countdown_30_minutes),
                 45 to context.getString(R.string.countdown_45_minutes),
                 60 to context.getString(R.string.countdown_60_minutes),
@@ -1126,19 +775,6 @@ fun SettingsScreen(
             }
         }
         
-        // 天气编辑对话框
-        if (showWeatherEditDialog) {
-            val lastWeather = org.xmsleep.app.weather.WeatherSoundMapper.getLastWeather(context)
-            val weatherCode = lastWeather?.weatherCode ?: currentWeatherCodeForDialog
-            WeatherEditDialog(
-                context = context,
-                weatherCode = if (weatherCode != 0) weatherCode else 0,
-                onDismiss = { showWeatherEditDialog = false },
-                onRefreshWeather = {
-                    // 刷新天气功能在设置页面不需要实现
-                }
-            )
-        }
     }
 }
 
@@ -1267,13 +903,3 @@ private fun remuxVideoWithoutAudio(context: Context, uri: Uri, destFile: java.io
     }
 }
 
-/**
- * 天气数据源设置的摘要文案（设置页列表项展示用）
- */
-private fun weatherSourceSummaryLabel(context: Context): String {
-    return if (WeatherSourceConfig.isConfigured(context)) {
-        context.getString(R.string.weather_source_configured, WeatherSourceConfig.maskedHost(context))
-    } else {
-        context.getString(R.string.weather_source_default)
-    }
-}

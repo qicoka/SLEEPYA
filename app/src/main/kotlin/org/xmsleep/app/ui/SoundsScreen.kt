@@ -1,11 +1,14 @@
 package org.xmsleep.app.ui
 
 import androidx.compose.animation.core.*
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.material.icons.Icons
@@ -14,15 +17,18 @@ import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.*
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.foundation.background
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.runtime.*
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.font.FontWeight
@@ -41,11 +47,11 @@ import org.xmsleep.app.i18n.LanguageManager
 import org.xmsleep.app.update.UpdateViewModel
 import org.xmsleep.app.update.UpdateState
 import org.xmsleep.app.update.UpdateDialog
-import org.xmsleep.app.weather.WeatherData
-import org.xmsleep.app.weather.WeatherSoundMapper
 import org.xmsleep.app.utils.Logger
 import org.xmsleep.app.ui.viewmodel.SoundsViewModel
 import org.xmsleep.app.ui.components.FrostedPopup
+import org.xmsleep.app.ui.components.PlayingAnimation
+import org.xmsleep.app.ui.settings.GdgSourceDialog
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -81,6 +87,15 @@ fun SoundsScreen(
     val density = LocalDensity.current
     val audioManager = remember { AudioManager.getInstance() }
     val timerManager = remember { TimerManager.getInstance() }
+    val gdgPlayer = remember { org.xmsleep.app.gdg.GdgPlayer.getInstance(context) }
+    val gdgActive by gdgPlayer.active.collectAsStateWithLifecycle()
+    val gdgLoading by gdgPlayer.isLoading.collectAsStateWithLifecycle()
+    val gdgError by gdgPlayer.errorMessage.collectAsStateWithLifecycle()
+    LaunchedEffect(gdgError) {
+        if (!gdgError.isNullOrBlank()) {
+            android.widget.Toast.makeText(context, gdgError, android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
     val resourceManager = remember { org.xmsleep.app.audio.AudioResourceManager.getInstance(context) }
     val cacheManager = remember { org.xmsleep.app.audio.AudioCacheManager.getInstance(context) }
     val scope = rememberCoroutineScope()
@@ -126,62 +141,6 @@ fun SoundsScreen(
             remoteSounds = sounds
         } catch (e: Exception) {
             Logger.e("SoundsScreen", "加载远程音频失败: ${e.message}")
-        }
-    }
-    
-    // 天气智能推荐状态
-    var weatherEnabled by remember { mutableStateOf(WeatherSoundMapper.isEnabled(context)) }
-    var currentWeather by remember { mutableStateOf<WeatherData?>(null) }
-    
-    // 使用 ViewModel 的响应式状态替代轮询
-    LaunchedEffect(Unit) {
-        soundsViewModel.weatherEnabled.collect { enabled ->
-            weatherEnabled = enabled
-            if (!enabled) {
-                currentWeather = null
-            }
-        }
-    }
-    
-    // 天气数据获取（首次加载）
-    LaunchedEffect(weatherEnabled) {
-        if (!weatherEnabled) {
-            currentWeather = null
-            return@LaunchedEffect
-        }
-
-        // 先尝试加载上次缓存的天气（立即显示，不依赖网络）
-        val lastWeather = WeatherSoundMapper.getLastWeather(context)
-        if (lastWeather != null) {
-            currentWeather = lastWeather
-        }
-
-        // 若缓存有效，直接展示缓存，刷新交给下面的定期任务，避免首屏卡在请求上
-        if (WeatherSoundMapper.isWeatherCacheValid(context)) return@LaunchedEffect
-
-        // 缓存过期：后台静默刷新，失败时继续显示旧缓存（绝不清空）
-        launch {
-            fetchAndRefreshWeather(context)?.let { currentWeather = it }
-        }
-    }
-
-    // 定期刷新天气数据（每10分钟），带错误退避
-    LaunchedEffect(weatherEnabled) {
-        if (!weatherEnabled) return@LaunchedEffect
-        var consecutiveFailures = 0
-        while (true) {
-            // 错误退避：连续失败时逐步增加间隔（最多30分钟）
-            val baseInterval = 10 * 60 * 1000L // 10分钟
-            val backoff = minOf(consecutiveFailures * 5 * 60 * 1000L, 30 * 60 * 1000L)
-            delay(baseInterval + backoff)
-
-            val result = fetchAndRefreshWeather(context)
-            if (result != null) {
-                currentWeather = result
-                consecutiveFailures = 0
-            } else {
-                consecutiveFailures++
-            }
         }
     }
     
@@ -232,20 +191,6 @@ fun SoundsScreen(
         }
     }
     
-    // 检查是否有任何声音在播放（使用 ViewModel 的响应式状态）
-    var hasAnyPlayingSounds by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        soundsViewModel.hasAnyPlayingSounds.collect { hasPlaying ->
-            hasAnyPlayingSounds = hasPlaying
-            
-            // 如果没有声音在播放且倒计时是激活状态，自动取消倒计时
-            // 注意：临时暂停（拔耳机、媒体面板暂停）时不能取消，否则重新播放后倒计时会丢失
-            if (!hasPlaying && isTimerActive && !audioManager.isPausedState) {
-                timerManager.cancelTimer()
-            }
-        }
-    }
-    
     // 倒计时监听器
     val timerListener = remember {
         object : TimerManager.TimerListener {
@@ -256,6 +201,8 @@ fun SoundsScreen(
             override fun onTimerFinished(durationMinutes: Int) {
                 android.os.Handler(android.os.Looper.getMainLooper()).post {
                     try {
+                        // 郭德纲相声立即随倒计时结束停止
+                        gdgPlayer.stop()
                         // 定时到点：淡出 30 秒后停止，避免突然中断
                         audioManager.fadeOutAndStopAll()
 
@@ -340,7 +287,6 @@ fun SoundsScreen(
             )
     ) {
         // 顶部标题、深色模式切换按钮和收藏按钮（天气模式下隐藏）
-        if (!weatherEnabled) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
@@ -348,23 +294,14 @@ fun SoundsScreen(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            // 左侧：标题和治愈句子
+            // 左侧：标题
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    text = "XMSLEEP",
+                    text = "SLEEPYA",
                     style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold
-                )
-                // 治愈句子（根据时段随机显示，应用启动时生成，页面切换时不刷新）
-                val healingQuote = remember { 
-                    org.xmsleep.app.quote.HealingQuoteManager.getRandomQuote(context) 
-                }
-                Text(
-                    text = healingQuote,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
+                    fontWeight = FontWeight.Bold,
                     modifier = Modifier.clickable(
                         interactionSource = remember { MutableInteractionSource() },
                         indication = null
@@ -415,6 +352,164 @@ fun SoundsScreen(
                 }
             }
         }
+
+        // 郭德纲相声快捷入口：点击即进入播放动效，默认 20 分钟倒计时自动关闭
+        fun ensureGdgCountdown() {
+            if (!timerManager.isTimerActive.value) timerManager.startTimer(20)
+        }
+        val gdgAlpha by animateFloatAsState(
+            targetValue = if (gdgActive) 1f else 0.6f,
+            label = "gdgAlpha"
+        )
+        val gdgTransition = rememberInfiniteTransition(label = "gdg_playing")
+        val gdgPulseScale by gdgTransition.animateFloat(
+            initialValue = 1f,
+            targetValue = 1.08f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(800, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "gdgPulseScale"
+        )
+        val gdgFloatOffset by gdgTransition.animateFloat(
+            initialValue = 0f,
+            targetValue = -5f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(800, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "gdgFloatOffset"
+        )
+        var showGdgSourceDialog by remember { mutableStateOf(false) }
+        LaunchedEffect(Unit) {
+            gdgPlayer.setEpisodes(org.xmsleep.app.gdg.GdgCatalog.loadBundled(context))
+            if (org.xmsleep.app.gdg.GdgSourceConfig.isConfigured(context)) {
+                org.xmsleep.app.gdg.GdgCatalog.refreshFromRemote(context)
+                    .onSuccess { gdgPlayer.setEpisodes(it, replace = true) }
+            }
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 4.dp)
+                .height(140.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            Card(
+                modifier = Modifier
+                    .weight(1.55f)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable {
+                        if (!org.xmsleep.app.gdg.GdgSourceConfig.isConfigured(context)) {
+                            showGdgSourceDialog = true
+                        } else if (gdgActive) {
+                            // 停止郭德纲相声时保留倒计时，倒计时只在结束或被手动取消时停止
+                            gdgPlayer.stop()
+                        } else {
+                            gdgPlayer.playRandom(context)
+                            ensureGdgCountdown()
+                        }
+                    },
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+                )
+            ) {
+                Box(modifier = Modifier.fillMaxSize().padding(12.dp)) {
+                    Column(
+                        modifier = Modifier.fillMaxSize(),
+                        verticalArrangement = Arrangement.Center,
+                        horizontalAlignment = Alignment.CenterHorizontally
+                    ) {
+                        Text(
+                            text = "郭德纲相声",
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            modifier = Modifier.alpha(gdgAlpha)
+                        )
+                        Spacer(modifier = Modifier.height(6.dp))
+                        Image(
+                            painter = painterResource(R.drawable.gdg_portrait),
+                            contentDescription = "郭德纲相声",
+                            contentScale = ContentScale.Fit,
+                            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary),
+                            modifier = Modifier
+                                .size(76.dp)
+                                .alpha(gdgAlpha)
+                                .graphicsLayer {
+                                    val scale = if (gdgActive) gdgPulseScale else 1f
+                                    scaleX = scale
+                                    scaleY = scale
+                                    translationY = if (gdgActive) gdgFloatOffset else 0f
+                                }
+                        )
+                    }
+                    if (gdgLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier
+                                .align(Alignment.BottomEnd)
+                                .size(26.dp),
+                            color = MaterialTheme.colorScheme.primary,
+                            strokeWidth = 2.5.dp
+                        )
+                    } else if (gdgActive) {
+                        PlayingAnimation(
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.align(Alignment.BottomEnd),
+                            isPlaying = true
+                        )
+                    }
+                }
+            }
+            Card(
+                modifier = Modifier
+                    .weight(0.65f)
+                    .fillMaxHeight()
+                    .clip(RoundedCornerShape(16.dp))
+                    .clickable {
+                        if (!org.xmsleep.app.gdg.GdgSourceConfig.isConfigured(context)) {
+                            showGdgSourceDialog = true
+                        } else {
+                            gdgPlayer.nextRandom(context)
+                            ensureGdgCountdown()
+                        }
+                    },
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.4f)
+                )
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxSize().padding(8.dp),
+                    verticalArrangement = Arrangement.Center,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    if (gdgLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(36.dp),
+                            color = MaterialTheme.colorScheme.primary,
+                            strokeWidth = 3.dp
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Default.SkipNext,
+                            contentDescription = "下一曲",
+                            modifier = Modifier.size(40.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                    Text(
+                        text = "下一曲",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+            }
+        }
+        if (showGdgSourceDialog) {
+            GdgSourceDialog(onDismiss = { showGdgSourceDialog = false })
         }
         
         // 快捷播放展开/收缩状态（提前定义，以便在Column中使用）
@@ -452,83 +547,7 @@ fun SoundsScreen(
                 modifier = Modifier
                     .fillMaxSize()
             ) {
-                // 天气智能推荐卡片（天气模式下居中显示）
-                if (weatherEnabled) {
-                    Box(
-                        modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        WeatherCard(
-                            currentWeather = currentWeather,
-                            remoteSounds = remoteSounds,
-                            context = context,
-                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                            onQuoteClick = onShowDeveloperLetter
-                        )
-                        
-                        // 更新图标 + 预设按钮（天气模式下右上角显示）
-                        Box(
-                            modifier = Modifier
-                                .align(Alignment.TopEnd)
-                                .padding(16.dp)
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(4.dp)
-                            ) {
-                                if (showUpdateIcon) {
-                                    Box {
-                                        IconButton(
-                                            onClick = { showUpdateDialog = true }
-                                        ) {
-                                            Icon(
-                                                imageVector = Icons.Default.SystemUpdate,
-                                                contentDescription = context.getString(R.string.software_update),
-                                                tint = MaterialTheme.colorScheme.primary
-                                            )
-                                        }
-                                        // 小红点Badge
-                                        Box(
-                                            modifier = Modifier
-                                                .size(8.dp)
-                                                .align(Alignment.TopEnd)
-                                                .offset(x = (-8).dp, y = 8.dp)
-                                                .background(
-                                                    color = MaterialTheme.colorScheme.error,
-                                                    shape = CircleShape
-                                                )
-                                        )
-                                    }
-                                }
-                                if (hasAnyPresetItems) {
-                                    IconButton(
-                                        onClick = { showPresetDialog = true }
-                                    ) {
-                                        Icon(
-                                            painter = painterResource(id = R.drawable.grass_24px),
-                                            contentDescription = context.getString(R.string.preset),
-                                            tint = MaterialTheme.colorScheme.primary
-                                        )
-                                    }
-                                }
-                                
-                                // 番茄时钟按钮
-                                IconButton(
-                                    onClick = { onNavigateToFlipClock() }
-                                ) {
-                                    Icon(
-                                        painter = painterResource(R.drawable.nutrition_24px),
-                                        contentDescription = context.getString(R.string.tomato_timer_title),
-                                        tint = MaterialTheme.colorScheme.primary
-                                    )
-                                }
-                            }
-                        }
-                    }
-                }
-                
-                // 标题和布局切换按钮 + 内置声音内容（天气模式下隐藏）
-                if (!weatherEnabled) {
+                // 标题和布局切换按钮 + 内置声音内容
                 // 标题和布局切换按钮（独立一行）
                 Row(
                     modifier = Modifier
@@ -559,8 +578,8 @@ fun SoundsScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        // 预设按钮（只在有预设内容时显示，且天气推荐未开启）
-                        if (hasAnyPresetItems && !weatherEnabled) {
+                        // 预设按钮（只在有预设内容时显示）
+                        if (hasAnyPresetItems) {
                             IconButton(
                                 onClick = { showPresetDialog = true } // 显示弹窗
                             ) {
@@ -638,8 +657,7 @@ fun SoundsScreen(
                     }
                 }
             )
-        } // end if (!weatherEnabled || currentWeather == null) - 内置声音模块
-        }
+        } // end 内置声音模块
         
         // 实时检测快捷播放的播放状态（使用 ViewModel 的响应式状态）
         var defaultAreaSoundsPlaying by remember { mutableStateOf(false) }
@@ -778,7 +796,7 @@ fun SoundsScreen(
             isTimerActive = isTimerActive,
             timeLeftMillis = timeLeftMillis,
             onClick = { showTimerDialog = true },
-            enabled = hasAnyPlayingSounds, // 只有在有声音播放时才可点击
+            enabled = true, // 任何时候都可从首页设置或取消倒计时
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(bottom = timerFABBottomPadding, end = 16.dp)
@@ -793,14 +811,8 @@ fun SoundsScreen(
             onDismiss = { showTimerDialog = false },
             onTimerSet = { minutes ->
                 if (minutes > 0) {
-                    // 只有在有声音播放时才允许设置倒计时
-                    val hasPlaying = audioManager.hasAnyPlayingSounds()
-                    if (hasPlaying) {
-                        timerManager.startTimer(minutes)
-                        android.widget.Toast.makeText(context, context.resources.getQuantityString(R.plurals.countdown_set_minutes, minutes, minutes), android.widget.Toast.LENGTH_SHORT).show()
-                    } else {
-                        android.widget.Toast.makeText(context, context.getString(R.string.please_play_sound_before_timer), android.widget.Toast.LENGTH_SHORT).show()
-                    }
+                    timerManager.startTimer(minutes)
+                    android.widget.Toast.makeText(context, context.resources.getQuantityString(R.plurals.countdown_set_minutes, minutes, minutes), android.widget.Toast.LENGTH_SHORT).show()
                 } else {
                     timerManager.cancelTimer()
                     android.widget.Toast.makeText(context, context.getString(R.string.countdown_cancelled), android.widget.Toast.LENGTH_SHORT).show()

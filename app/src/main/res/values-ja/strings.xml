@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">XMSLEEP</string>
+    <string name="app_name">SLEEPYA</string>
     <string name="language">言語</string>
     <string name="language_description">表示言語を選択</string>
     <string name="select_language">言語を選択</string>
@@ -10,7 +10,7 @@
     <string name="settings">設定</string>
     <string name="theme_and_colors">テーマと色</string>
     <string name="software_update">ソフトウェア更新</string>
-    <string name="about_xmsleep">XMSLEEPについて</string>
+    <string name="about_xmsleep">SLEEPYAについて</string>
     <string name="ok">OK</string>
     <string name="cancel">キャンセル</string>
     <string name="appearance">機能</string>
@@ -21,7 +21,7 @@
     <string name="feature_settings_description">機能設定をカスタマイズ</string>
     <string name="feature_dialog_title">機能</string>
     <string name="version">バージョン: %1$s (ビルド %2$d)</string>
-    <string name="app_description">XMSLEEPは、プロ仕様のホワイトノイズ＆自然音再生アプリで、高品質なオーディオ体験を提供します。雨、雷、キャンプファイヤー、鳥のさえずりなど、厳選された自然音を多数収録し、リラックス、集中力向上、睡眠の質の向上をサポートします。\n\n本アプリはMaterial Design 3を採用し、クリーンで美しいインターフェースとスムーズで直感的な操作を実現。多言語対応、テーマカスタマイズ、個別音量調整、ピン留め、お気に入りなど、豊富な機能でパーソナライズされたサウンド体験をお楽しみいただけます。</string>
+    <string name="app_description">SLEEPYAは、プロ仕様のホワイトノイズ＆自然音再生アプリで、高品質なオーディオ体験を提供します。雨、雷、キャンプファイヤー、鳥のさえずりなど、厳選された自然音を多数収録し、リラックス、集中力向上、睡眠の質の向上をサポートします。\n\n本アプリはMaterial Design 3を採用し、クリーンで美しいインターフェースとスムーズで直感的な操作を実現。多言語対応、テーマカスタマイズ、個別音量調整、ピン留め、お気に入りなど、豊富な機能でパーソナライズされたサウンド体験をお楽しみいただけます。</string>
     <string name="sound_source_title">サウンドソース情報</string>
     <string name="sound_source">本アプリが提供するすべてのオーディオコンテンツは、公開されているオーディオリソースライブラリから提供されています。これには以下が含まれますが、これに限定されません：
 \n
@@ -30,7 +30,7 @@
 • ネットワークサウンド: ネットワーク経由で読み込まれるサウンドリソースは、moodistプロジェクト（https://github.com/remvze/moodist）から提供されています。これはオープンソースの環境音プロジェクトであり、すべてのリソースはMITオープンソースライセンスに従います。
 \n
 • 著作権について: 本アプリはオーディオ再生機能のみを提供し、オーディオコンテンツの著作権を所有しません。すべてのオーディオコンテンツは個人の学習および娯楽のみを目的としており、商業目的での使用は禁止されています。著作権を侵害するコンテンツを見つけた場合は、ご連絡ください。迅速に対応いたします。</string>
-    <string name="copyright">© XMSLEEP. All rights reserved.\n\n本アプリが提供するオーディオコンテンツは、個人の学習および娯楽のみを目的としています。\n関連するオーディオリソースの著作権を尊重し、商業目的での使用はご遠慮ください。</string>
+    <string name="copyright">© SLEEPYA. All rights reserved.\n\n本アプリが提供するオーディオコンテンツは、個人の学習および娯楽のみを目的としています。\n関連するオーディオリソースの著作権を尊重し、商業目的での使用はご遠慮ください。</string>
     <string name="background_settings">背景設定</string>
     <string name="select_background">背景を選択</string>
     <string name="no_background">背景なし</string>
@@ -123,31 +123,6 @@
     <string name="installing">インストール中</string>
     <string name="starting_installer">インストーラーを起動中…</string>
     <string name="install_failed">インストールに失敗しました</string>
-    <string name="web_version">ウェブ版</string>
-    <string name="web_version_description">ブラウザですべての自然音を再生</string>
-    <string name="copied">コピーしました</string>
-    <string name="open_failed">開けませんでした。ブラウザを確認してください</string>
-    <string name="join_group">コミュニティ</string>
-    <string name="join_group_description">最新情報をフォロー</string>
-    <string name="buy_me_a_coffee">晓满を応援する</string>
-    <string name="buy_me_a_coffee_description">あなたの応援が更新の动力になります</string>
-    <string name="donate_amount_1">晓满の朝ごはん</string>
-    <string name="donate_amount_2">晓满の電車代</string>
-    <string name="donate_amount_3">晓满のお昼ごはん</string>
-    <string name="donate_hint">支払いQRコードはアルバムに自動保存されます。「スキャン」をタップして微信を開き、アルバムの画像を選択すると寄付が完了します。</string>
-    <string name="go_wechat_scan">微信でスキャン</string>
-    <string name="wechat_not_installed">微信がインストールされていません</string>
-    <string name="wechat_launch_failed">微信を開けませんでした。手動でスキャナーを開いてください</string>
-    <string name="wechat_pay_qr">私のQRコード</string>
-    <string name="qr_saved">QRコードをギャラリーに保存しました</string>
-    <string name="qr_save_failed">保存に失敗しました。もう一度お試しください</string>
-    <string name="community_dialog_title">コミュニティ</string>
-    <string name="open_github">GitHub</string>
-    <string name="open_github_description">プロジェクトのソースコードを表示</string>
-    <string name="join_telegram">Telegramグループに参加</string>
-    <string name="join_telegram_description">ご意見をお聞かせください</string>
-    <string name="join_qq">QQグループに参加</string>
-    <string name="join_qq_description">QQグループでフィードバック</string>
     <string name="load_failed">読み込みに失敗しました: %1$s</string>
     <string name="all_categories">すべて</string>
     <string name="wish_good_sleep">〜いい夢が見られますように〜</string>
@@ -157,6 +132,7 @@
     <string name="auto_countdown_description">プリセット再生時に自動でタイマーを開始</string>
     <string name="select_countdown_time">カウントダウン時間を選択</string>
     <string name="no_countdown">カウントダウンなし</string>
+    <string name="countdown_20_minutes">20分</string>
     <string name="countdown_30_minutes">30分</string>
     <string name="countdown_45_minutes">45分</string>
     <string name="countdown_60_minutes">60分</string>
@@ -262,20 +238,8 @@
     <string name="manage_folders_other_section">その他のフォルダ（既定で表示）</string>
     <string name="manage_folders_no_system_audio">システムフォルダに音声はまだありません</string>
     <!-- Daily Quote Feature -->
-    <string name="daily_quote">日替わり名言</string>
-    <string name="daily_quote_description">名言の履歴を表示</string>
-    <string name="quote_history">名言履歴</string>
-    <string name="no_quote_history">履歴なし</string>
-    <string name="no_quote_history_hint">閲覧した名言がここに表示されます</string>
     <string name="clear_history">履歴を消去</string>
-    <string name="clear_history_confirm">すべての履歴を消去してもよろしいですか？この操作は元に戻せません。</string>
     <string name="clear">消去</string>
-    <string name="share">共有</string>
-    <string name="save_image">画像を保存</string>
-    <string name="sharing">共有中…</string>
-    <string name="saving">保存中…</string>
-    <string name="loading_quote">名言を読み込み中…</string>
-    <string name="refresh_quote">更新</string>
     
     <!-- Recent Play -->
     <string name="recent_play">最近再生したもの</string>
@@ -284,222 +248,12 @@
     <string name="refresh_failed">更新失敗</string>
     
     <!-- Healing Quotes - Morning -->
-    <string-array name="healing_quotes_morning">
-        <item>おはようございます、素敵な一日になりますように</item>
-        <item>新しい一日、新しい始まり</item>
-        <item>起きよう！顔を洗い、歯を磨いて、朝ごはんを食べよう</item>
-        <item>また新しい24時間</item>
-        <item>朝露、透き通って</item>
-        <item>今日も元気に過ごしましょう</item>
-        <item>早起きは三文の徳</item>
-        <item>穏やかな一日はここから始まる</item>
-        <item>毎朝が希望に満ちていますように</item>
-        <item>詰まったときでも焦らなくていい、答えは必ず壁よりも多い</item>
-        <item>おはようございます、最高の自分でいましょう</item>
-        <item>新しい一日、可能性に満ちて</item>
-        <item>朝の風が良い気分を運んでくる</item>
-        <item>今日も穏やかに楽しい幸せに</item>
-        <item>おはよう～～～～、友よ</item>
-        <item>しっかりと耕耘する人は、時間を無駄にしない</item>
-        <item>たまに詰まるのは普通、一息ついて振り返れば道は見つかる</item>
-        <item>ペースを保ち、ゆっくりでもいい、前進し続ければいい</item>
-        <item>新しい一日、新しい期待</item>
-        <item>早起きして、輝こう</item>
-        <item>朝露、透き通って</item>
-        <item>おはよう、今日も幸せな暮らしを</item>
-        <item>山重水複は一時だけ、止まらなければ道は通じる</item>
-        <item>焦りを手放し、今できる小さなことに集中しよう</item>
-        <item>風雨はただの挿話、長い収穫は待てる人に残る</item>
-        <item>前向きな姿勢で挑戦に立ち向かおう</item>
-        <item>おはようございます、すべてがうまくいきますように</item>
-        <item>おはよう、この人！</item>
-        <item>今日も良い気分で過ごしましょう</item>
-        <item>他人の進歩を羨む必要はない、それぞれのタイムラインがある</item>
-        <item>ぼーっとしても大丈夫</item>
-        <item>急いでる人なんていないから、ゆっくり来て</item>
-        <item>普通でいてもいいんだよ</item>
-        <item>できないことはできないままにしておいて</item>
-        <item>まず水を飲めば、頭がちょっとクリアになる</item>
-        <item>今は自分をちょっと喜ばせる小さなことをしてもいいかも</item>
-        <item>自分より強いと思ってるより頼れるよ</item>
-        <item>目の前の一歩を踏み出せばいい</item>
-    </string-array>
     
     <!-- Healing Quotes - Afternoon -->
-    <string-array name="healing_quotes_afternoon">
-        <item>ここは花の世界</item>
-        <item>静かな人になりましょう</item>
-        <item>立ち止まって、人生の美しさを感じて</item>
-        <item>お昼ですね、ちょっとお昼寝はいかが？</item>
-        <item>自分にリラックスの時間を</item>
-        <item>ティータイム、ゆったりとしたひとときを</item>
-        <item>お湯をたくさん飲んで、体を動かしましょう</item>
-        <item>今、何を考えていますか？</item>
-        <item>スローライフこそ本当の暮らし</item>
-        <item>今日はちゃんと食べましたか？</item>
-        <item>自分をぎゅっと抱きしめて</item>
-        <item>こんにちは、休憩するのを忘れずに</item>
-        <item>過酷な労働にノーと言おう</item>
-        <item>なんて素敵な春でしょう、夢よりも</item>
-        <item>ゆっくりでいい、すべてはやってくる</item>
-        <item>心を込めて考え、善悪を見極める</item>
-        <item>心を休めてあげて</item>
-        <item>休憩するのを忘れていませんか？</item>
-        <item>目の体操はやりましたか？</item>
-        <item>一緒に祖母の家で夕日を見に行きたい</item>
-        <item>歩みを緩めて、今を感じて</item>
-        <item>最後に花を買ったのはいつですか？</item>
-        <item>リラックスする時間を自分に与えて</item>
-        <item>こんにちは、リラックスして過ごしましょう</item>
-        <item>秘密を教えます、私の靴には中敷きが入っていません</item>
-        <item>雪山でキツネを助けたことはありますか？</item>
-        <item>首が痛い？首を回してみましょう</item>
-        <item>玄関にひまわりを植えましょう</item>
-        <item>はははははははは</item>
-        <item>疲れた心を休ませてあげて</item>
-        <item>嬉しくなかったら嬉しくなくていい、大したことじゃない</item>
-        <item>自分をあんまり厳しくしないで</item>
-        <item>自分にもっと優しくしてあげて</item>
-        <item>座れるなら座ろう、立つことないから</item>
-        <item>まず目の前のことを済ませて、残りは後で考えよう</item>
-        <item>お疲れさま、今日はここまででいいよ</item>
-        <item>ぐっすり眠れるのは贅沢だよ</item>
-        <item>ページをめくるザッザッって音、耳をかいてるみたい</item>
-    </string-array>
     
     <!-- Healing Quotes - Evening -->
-    <string-array name="healing_quotes_evening">
-        <item>今、何時ですか？</item>
-        <item>遅い時間です、そろそろ休みましょう</item>
-        <item>星は旅人に問わず、時は努力する者を裏切らない</item>
-        <item>一日お疲れさまでした、布団に入ってぐっすり眠って</item>
-        <item>今日は幸せでしたか？どちらにせよ今夜はゆっくり休んで</item>
-        <item>今夜よく眠り、明日よく起きよう</item>
-        <item>今日は食事に気をつけて、油っこいものは控えめに</item>
-        <item>おやすみなさい、いい夢を</item>
-        <item>夜は優しい、あなたも</item>
-        <item>今日の悩みは手放して、ゆっくり休んで</item>
-        <item>おやすみなさい、世界が優しくありますように</item>
-        <item>深夜、頭を空っぽにするのにぴったり</item>
-        <item>今の壁は、最終レベル前の試練に過ぎない</item>
-        <item>辛抱強く、あなたの成果は道中にある</item>
-        <item>夜の静けさがすべてを癒す</item>
-        <item>夢も見ずに朝までぐっすり眠れますように</item>
-        <item>今日はいい夢を見ましたか？</item>
-        <item>おやすみなさい、明日もまた素敵な一日</item>
-        <item>心配しないで、深呼吸してみて</item>
-        <item>リラックスして、夜の静けさを楽しんで</item>
-        <item>おやすみなさい、よく眠って</item>
-        <item>遅い時間です、心を休めましょう</item>
-        <item>今夜、あなたのところには星が出ていますか？</item>
-        <item>夕風は届きましたか？</item>
-        <item>小さな火花も、草原の火を起こせる</item>
-        <item>困難は段階的で、成長は持続的</item>
-        <item>秘密を教えるね…しーっ…</item>
-        <item>おやすみなさい、自分らしく</item>
-        <item>しっかり食べて、しっかり眠って</item>
-        <item>疲れを手放して、素敵な夢を抱きしめて</item>
-        <item>今日は社交したくない？自分を自分に返そう</item>
-        <item>たまにはサボるのは、体への正直さ</item>
-        <item>さっき何やろうとしてたか忘れた？今はもう考えない</item>
-        <item>インスタント麺の蓋が押さえてる三分間、それはあなたの空白</item>
-        <item>コラの泡が鼻をちょっとくすぐる</item>
-        <item>腰が痛い？もっと楽な姿勢に転がればいい</item>
-        <item>肩が下がると、世界もちょっと軽くなる</item>
-        <item>布団をもうちょっと引き上げて、鼻先だけ出してても大丈夫</item>
-    </string-array>
     
     <!-- Weather Smart Recommend -->
-    <string name="weather_smart_recommend">天気スマートレコメンド</string>
-    <string name="weather_smart_recommend_desc">天気に基づいてホワイトノイズを自動提案</string>
-    <string name="weather_source_title">QWeatherソース</string>
-    <string name="weather_source_desc">自分のQWeatherキーを設定すると、正確な天気と都市名（多言語対応）を取得できます。未設定の場合はデフォルトのサービス（Open-Meteo、無料・登録不要）を自動的に使用します。</string>
-    <string name="weather_source_host">APIホスト</string>
-    <string name="weather_source_host_hint">例: xxxx.re.qweatherapi.com</string>
-    <string name="weather_source_key">キー</string>
-    <string name="weather_source_key_hint">QWeather認証キーを貼り付け</string>
-    <string name="weather_source_test">接続テスト</string>
-    <string name="weather_source_test_ok">✓ 接続成功</string>
-    <string name="weather_source_test_fail">✗ 接続失敗: %1$s</string>
-    <string name="weather_source_save">保存</string>
-    <string name="weather_source_clear">削除</string>
-    <string name="weather_source_cleared">天気データソースを削除しました</string>
-    <string name="weather_source_cancel">キャンセル</string>
-    <string name="weather_source_tutorial">無料のQWeatherキーを取得する方法</string>
-    <string name="weather_source_tutorial_steps">1. 個人開発者として登録・認証\n2. プロジェクトを作成（Web API、無料プラン）\n3. プロジェクトの「認証情報」で「キー」を作成してキーを取得\n4. プロジェクト設定から専用ドメイン（ホスト）をコピー\n5. ホストとキーをここに貼り付け</string>
-    <string name="weather_source_apply_link">QWeatherコンソールを開く</string>
-    <string name="weather_source_default">デフォルト（Open-Meteo）</string>
-    <string name="weather_source_configured">設定済み · QWeather (%1$s)</string>
-    <string name="weather_sound_mapping">天気サウンドマッピング</string>
-    <string name="save">保存</string>
-    <string name="weather_current">現在の天気:</string>
-    <string name="weather_select_type">天気の種類を選択</string>
-    <string name="weather_select_sound">再生するホワイトノイズを選択</string>
-    <string name="weather_loading">天気を取得中…</string>
-    <string name="weather_manual_select">天気を手動選択</string>
-    <string name="weather_location_failed">位置情報の取得に失敗しました。現在の天気を手動で選択してください：</string>
-    <string name="weather_sound_rain">雨</string>
-    <string name="weather_sound_light_rain">小雨</string>
-    <string name="weather_sound_heavy_rain">大雨</string>
-    <string name="weather_sound_thunder">雷</string>
-    <string name="weather_sound_wind">風</string>
-    <string name="weather_sound_birds">鳥</string>
-    <string name="weather_sound_river">川</string>
-    <string name="weather_sound_fireplace">キャンプファイヤー</string>
-    <string name="weather_sound_waves">波</string>
-    <string name="weather_sound_jungle">ジャングル</string>
-    <string name="weather_sound_drizzle">霧雨</string>
-    <string name="weather_sound_walk_in_snow">雪の中を歩く</string>
-    <string name="weather_sound_night">夜の村</string>
-    <string name="weather_sound_crickets">コオロギ</string>
-    <string name="weather_sound_field">野原</string>
-    <string name="weather_sound_lake">湖</string>
-    <string name="weather_sound_kitchen">キッチン料理</string>
-    <string name="weather_sound_wind_chimes">風鈴</string>
-    <string name="weather_sound_light_piano">軽やかなピアノ</string>
-    <string name="weather_sound_rain_on_car_roof">車の屋根に当たる雨</string>
-    <string name="weather_sound_rain_on_umbrella">傘に当たる雨</string>
-    <string name="weather_sound_rain_on_tent">テントに当たる雨</string>
-    <string name="weather_sound_rain_on_leaves">葉に当たる雨</string>
-    <string name="weather_sound_rain_on_raincoat">レインコートに当たる雨</string>
-    <string name="weather_sound_rain_on_windowsill">窓辺に当たる雨</string>
-    <string name="weather_sound_rain_on_wooden_house">木造家屋に当たる雨</string>
-    <string name="weather_sound_rain_while_driving">運転中の雨</string>
-    <string name="weather_sound_rain_on_empty_street">誰もいない通りに降る雨</string>
-    <string name="weather_sound_rain_on_eaves">軒先に当たる雨</string>
-    <string name="weather_sound_heavy_rain_on_glass">窓ガラスに打ちつける大雨</string>
-    <string name="weather_category_nature">自然</string>
-    <string name="weather_category_rain">雨</string>
-    <string name="weather_category_other">その他</string>
-    <string name="weather_sunny_clear">晴れ</string>
-    <string name="weather_sunny_night">夜晴れ</string>
-    <string name="weather_cloudy_partly">薄曇り</string>
-    <string name="weather_cloudy_overcast">曇り</string>
-    <string name="weather_foggy">霧</string>
-    <string name="weather_foggy_drizzle">霧雨</string>
-    <string name="weather_rain_light">小雨</string>
-    <string name="weather_rain_moderate">中雨</string>
-    <string name="weather_rain_heavy">大雨</string>
-    <string name="weather_rain_shower">にわか雨</string>
-    <string name="weather_snow_light">小雪</string>
-    <string name="weather_snow_moderate">中雪</string>
-    <string name="weather_snow_heavy">大雪</string>
-    <string name="weather_snow_sleet">みぞれ</string>
-    <string name="weather_clear">晴れ</string>
-    <string name="weather_partly_cloudy">薄曇り</string>
-    <string name="weather_cloudy">曇り</string>
-    <string name="weather_overcast">曇り</string>
-    <string name="weather_fog">霧</string>
-    <string name="weather_drizzle">霧雨</string>
-    <string name="weather_freezing_fog">氷霧</string>
-    <string name="weather_rain">雨</string>
-    <string name="weather_freezing_rain">寒冷雨</string>
-    <string name="weather_snow">雪</string>
-    <string name="weather_snow_grains">細氷</string>
-    <string name="weather_shower">にわか雨</string>
-    <string name="weather_snow_shower">雪あられ</string>
-    <string name="weather_thunderstorm">雷雨</string>
-    <string name="weather_thunderstorm_hail">雷雨を伴う雹</string>
     <string name="humidity">湿度</string>
     <string name="feels_like">体感温度</string>
     <string name="playing">再生中</string>    
@@ -596,7 +350,7 @@
     <string name="breathing_method_primary">おすすめ</string>
     
     <!-- Bottom Navigation Tabs -->
-    <string name="tab_white_noise">XM</string>
+    <string name="tab_white_noise">おやすみ</string>
     <string name="tab_starsky">星</string>
     <string name="tab_breathing">呼吸</string>
     <string name="tab_radio">ラジオ</string>
@@ -646,7 +400,6 @@
     <string name="flip_clock_font_oswald_desc">インダストリアルなビンテージスタイル</string>
     
     <!-- Widget -->
-    <string name="widget_description">日替わり名言 - 心に響く言葉</string>
     <!-- Recent play dialog settings -->
     <string name="show_recent_play_dialog">最近再生したもの</string>
     <string name="show_recent_play_dialog_description">起動時に最近再生したポップアップを表示</string>
@@ -677,31 +430,11 @@
     <string name="audio_play_error_decoder">端末のデコーダーを一時的に使用できません</string>
     <string name="audio_play_error_format">非対応の音声形式、またはファイルが破損しています</string>
     <string name="audio_play_error_unknown">この音声を再生できません</string>
-    <string name="load_quote_failed">名言の読み込みに失敗しました</string>
     <string name="log_copied_to_clipboard">ログがクリップボードにコピーされました</string>
-    <string name="share_failed">共有失敗: %1$s</string>
-    <string name="save_failed">保存失敗: %1$s</string>
     <string name="storage_permission_required_for_save">画像を保存するにはストレージの権限が必要です</string>
-    <string name="saved_to_gallery">ギャラリーに保存しました</string>
-    <string name="unable_to_open_link">リンクを開けません</string>
-    <string name="unable_to_open_link_check_telegram">リンクを開けません。Telegramまたはブラウザがインストールされているか確認してください</string>
     
     <!-- Audio import permission dialog -->    
     <!-- Weather manual selection -->
-    <string name="weather_option_sunny">☀️ 晴れ</string>
-    <string name="weather_option_partly_cloudy">⛅ 晴れ時々曇り</string>
-    <string name="weather_option_cloudy">⛅ 曇り</string>
-    <string name="weather_option_overcast">☁️ 曇り</string>
-    <string name="weather_option_foggy">🌫️ 霧</string>
-    <string name="weather_option_light_drizzle">🌧️ 軽い霧雨</string>
-    <string name="weather_option_light_rain">🌧️ 小雨</string>
-    <string name="weather_option_moderate_rain">🌧️ 中程度の雨</string>
-    <string name="weather_option_heavy_rain">🌧️ 大雨</string>
-    <string name="weather_option_light_snow">❄️ 小雪</string>
-    <string name="weather_option_moderate_snow">❄️ 中程度の雪</string>
-    <string name="weather_option_heavy_snow">❄️ 大雪</string>
-    <string name="weather_option_shower">🌧️ にわか雨</string>
-    <string name="weather_option_thunderstorm">⛈️ 雷雨</string>
 
     <!-- 聴音記録 -->
     <string name="diary">聴音記録</string>
@@ -729,7 +462,7 @@
 
     <!-- 開発者からの手紙 -->
     <string name="developer_letter_title">開発者からの手紙</string>
-    <string name="developer_letter_content">親愛なるあなたへ\n\nこの手紙を見つけたとき、コードの中に隠した私の想いが届いていれば嬉しいです。\n\nXMSLEEP は、決して単なる技術プロジェクトではありませんでした。雨音やキャンプファイヤー、キーボードの音を聴きながら、数えきれない夜更かしの中で、あなたのために作り上げた小さな避難所です。\n\n人生は時に騒がしく、仕事は忙しく、心は重くなることもあります。もしこれらの音が、一瞬でも、ほんの数秒でも、あなたに安らぎをもたらすなら、それだけで全てに意味があります。\n\nXMSLEEP を使ってくれてありがとう。この小さな世界に意味をくれてありがとう。\n\nどうか今夜は良い眠りを。\n\n—— Tosencen</string>
+    <string name="developer_letter_content">親愛なるあなたへ\n\nこの手紙を見つけたとき、コードの中に隠した私の想いが届いていれば嬉しいです。\n\nSLEEPYA は、決して単なる技術プロジェクトではありませんでした。雨音やキャンプファイヤー、キーボードの音を聴きながら、数えきれない夜更かしの中で、あなたのために作り上げた小さな避難所です。\n\n人生は時に騒がしく、仕事は忙しく、心は重くなることもあります。もしこれらの音が、一瞬でも、ほんの数秒でも、あなたに安らぎをもたらすなら、それだけで全てに意味があります。\n\nSLEEPYA を使ってくれてありがとう。この小さな世界に意味をくれてありがとう。\n\nどうか今夜は良い眠りを。\n\n—— Tosencen</string>
     <string name="radio_station_noise">ラジオノイズ</string>
     <string name="tag_white_noise">ホワイトノイズ</string>
     <string name="tag_study_room">自習室</string>
@@ -747,21 +480,15 @@
     <string name="clear_downloaded">ダウンロードをクリア</string>
     <string name="storage_space">使用容量: %s</string>
     <string name="simple_mode_button">シンプルモード</string>
-    <string name="simple_mode_full_version">フルバージョン</string>
     <string name="back">戻る</string>
     <string name="allowed_continue_install">許可しました。インストールを続行</string>
-    <string name="donate_amount_value_1">¥5.4</string>
     <string name="install_permission_hint">設定でこの提供元からのインストールを許可し、アプリに戻って続行してください。</string>
-    <string name="donate_amount_value_2">¥6.9</string>
     <string name="loading">読み込み中…</string>
     <string name="check_update_failed_hint">ネットワークの問題またはAPI制限の可能性があります。後でもう一度お試しください。</string>
     <string name="copy_error">コピーエラー</string>
-    <string name="donate_amount_value_3">¥16.8</string>
     <string name="download_failed_hint">ネットワークの問題の可能性があります。接続を確認して再度お試しください。</string>
-    <string name="weather_unknown">不明</string>
     <string name="install_permission_required">インストール権限が必要です</string>
     <string name="restart_app">アプリを再起動</string>
-    <string name="widget_refresh">更新</string>
     <string name="error_copied">エラー情報をクリップボードにコピーしました</string>
     <string name="crash_title">アプリで問題が発生しました</string>
     <string name="crash_subtitle">このエラーは記録されました。アプリを再起動してみてください。</string>
@@ -772,23 +499,16 @@
     <string name="starsky_load_failed">読み込み失敗: %1$s</string>
     <string name="preset_default_name">プリセット%1$d</string>
     <string name="storage_download_complete">%1$s のダウンロード完了: %2$d/%3$d</string>
-    <string name="weather_qweather_incomplete">Host と Key を入力してください</string>
-    <string name="weather_empty_response">空の応答</string>
-    <string name="weather_qweather_error_code">QWeather が code=%1$s を返しました（Key が無効または権限不足）</string>
     <string name="meditation_downloaded">ダウンロード済み</string>
     <string name="meditation_download_failed">ダウンロードに失敗しました</string>
     <string name="cd_download">ダウンロード</string>
-    <string name="cd_daily_quote">今日の一言</string>
     <string name="cd_local_audio">ローカル音声</string>
     <string name="cd_storage">ストレージ管理</string>
     <string name="cd_copy_log">ログをコピー</string>
-    <string name="cd_weather_settings">天気設定</string>
     <string name="cd_volume">音量調整</string>
     <string name="debug_log_title">ログを読み込む（タイトルをタップで隠す）</string>
     <string name="action_copy">コピー</string>
     <string name="radio_online_count">%1$d 人</string>
-    <string name="share_app_desc">ホワイトノイズ睡眠アプリ</string>
-    <string name="share_text">XMSLEEP - ホワイトノイズ睡眠アプリ</string>
 
     <!-- 星空 · 取り込んだオーディオ -->
     <string name="imported_category">ローカル</string>

@@ -92,7 +92,7 @@ fun AboutDialog(
                 // 应用名称和版本
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     Text(
-                        "XMSLEEP",
+                        "SLEEPYA",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.clickable(

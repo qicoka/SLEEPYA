@@ -13,7 +13,7 @@ import com.google.common.util.concurrent.ListenableFuture
 class AggregatePlayer : SimpleBasePlayer(Looper.getMainLooper()) {
 
     private var isPlaying = false
-    private var subtitle: String = "XMSLEEP"
+    private var subtitle: String = "SLEEPYA"
 
     // 封面 artwork（logo）字节数据
     var artworkData: ByteArray? = null
@@ -43,7 +43,7 @@ class AggregatePlayer : SimpleBasePlayer(Looper.getMainLooper()) {
     private fun buildPlaceholderItem(): MediaItemData {
         val mediaId = "xmsleep-$itemUid"
         val metadata = MediaMetadata.Builder()
-            .setTitle("XMSLEEP")
+            .setTitle("SLEEPYA")
             .setSubtitle(subtitle)
             // artist 映射到系统卡片第二行（description.subtitle）
             .setArtist(subtitle)
@@ -89,7 +89,7 @@ class AggregatePlayer : SimpleBasePlayer(Looper.getMainLooper()) {
             .setContentPositionMs(0)
             .setPlaylistMetadata(
                 MediaMetadata.Builder()
-                    .setTitle("XMSLEEP")
+                    .setTitle("SLEEPYA")
                     .setSubtitle(subtitle)
                     .build()
             )

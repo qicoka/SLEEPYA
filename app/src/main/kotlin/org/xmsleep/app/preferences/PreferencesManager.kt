@@ -360,10 +360,6 @@ object PreferencesManager {
 
     fun getShowBreathingTab(context: Context): Boolean = UiPrefs.getShowBreathingTab(context)
 
-    fun saveQuoteWidgetAdded(context: Context, added: Boolean) = UiPrefs.saveQuoteWidgetAdded(context, added)
-
-    fun isQuoteWidgetAdded(context: Context): Boolean = UiPrefs.isQuoteWidgetAdded(context)
-
     fun getAnonymousDeviceId(context: Context): String = UiPrefs.getAnonymousDeviceId(context)
 
     fun resetAnonymousDeviceId(context: Context) = UiPrefs.resetAnonymousDeviceId(context)

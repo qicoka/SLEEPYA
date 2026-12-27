@@ -82,18 +82,6 @@ object UiPrefs {
         return prefs.getBoolean(Constants.PrefsKeys.SHOW_BREATHING_TAB, true)
     }
 
-    // === 小组件 ===
-
-    fun saveQuoteWidgetAdded(context: Context, added: Boolean) {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        prefs.edit().putBoolean(Constants.PrefsKeys.QUOTE_WIDGET_ADDED, added).apply()
-    }
-
-    fun isQuoteWidgetAdded(context: Context): Boolean {
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        return prefs.getBoolean(Constants.PrefsKeys.QUOTE_WIDGET_ADDED, false)
-    }
-
     // === 匿名设备标识 ===
 
     /**

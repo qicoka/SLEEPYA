@@ -19,17 +19,16 @@ package org.xmsleep.app
  * ```
  * 
  * @since 2.0.5
- * @author XMSLEEP Team
+ * @author SLEEPYA Team
  */
 object Constants {
     
     // ==================== 应用信息 ====================
-    const val APP_NAME = "XMSLEEP"
+    const val APP_NAME = "SLEEPYA"
     const val APP_PACKAGE = "org.xmsleep.app"
     
     // ==================== 外部链接 ====================
-    const val GITHUB_URL = "https://github.com/Tosencen/XMSLEEP"
-    const val TELEGRAM_URL = "https://t.me/xmsleep"
+    const val GITHUB_URL = "https://github.com/qicoka/SLEEPYA"
     
     // ==================== API 配置 ====================
     const val GITHUB_API_BASE_URL = "https://api.github.com"
@@ -44,8 +43,8 @@ object Constants {
     )
     
     // ==================== 仓库信息 ====================
-    const val GITHUB_OWNER = "Tosencen"
-    const val GITHUB_REPO = "XMSLEEP"
+    const val GITHUB_OWNER = "qicoka"
+    const val GITHUB_REPO = "SLEEPYA"
     
     // ==================== 缓存配置 ====================
     const val CACHE_MAX_SIZE_MB = 200L
@@ -143,9 +142,6 @@ object Constants {
         const val SHOW_RECENT_PLAY_DIALOG = "show_recent_play_dialog"
         // 应用启动自动播放
         const val AUTO_PLAY_ON_START = "auto_play_on_start"
-        // 一言一句小组件相关
-        const val QUOTE_WIDGET_ADDED = "quote_widget_added"
-
         // 电台相关
         const val RADIO_STATION_ID = "radio_station_id"
         const val RADIO_VOLUME = "radio_volume"

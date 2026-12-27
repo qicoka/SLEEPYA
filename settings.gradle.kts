@@ -2,23 +2,18 @@ rootProject.name = "XMSLEEP"
 
 pluginManagement {
     repositories {
-        maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
-        maven { url = uri("https://maven.aliyun.com/repository/public") }
-        maven { url = uri("https://maven.aliyun.com/repository/google") }
-        gradlePluginPortal()
         mavenCentral()
         google()
+        gradlePluginPortal()
     }
 }
 
 dependencyResolutionManagement {
     @Suppress("UnstableApiUsage")
     repositories {
-        maven { url = uri("https://maven.aliyun.com/repository/public") }
-        maven { url = uri("https://maven.aliyun.com/repository/google") }
-        maven { url = uri("https://jitpack.io") } // 添加 JitPack 仓库
         mavenCentral()
         google()
+        maven { url = uri("https://jitpack.io") } // 添加 JitPack 仓库
     }
 }
 

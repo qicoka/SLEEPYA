@@ -145,7 +145,9 @@ class ImportedSoundPlayer private constructor() {
         }
 
         val player = try {
-            ExoPlayer.Builder(context).build().apply {
+            ExoPlayer.Builder(context)
+                .setLoadControl(PlaybackBuffers.lowLatency())
+                .build().apply {
                 setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(C.USAGE_MEDIA)

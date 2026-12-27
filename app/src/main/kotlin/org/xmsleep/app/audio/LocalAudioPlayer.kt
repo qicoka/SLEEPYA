@@ -573,6 +573,7 @@ class LocalAudioPlayer private constructor() {
         appContext = ctx
         val dataSourceFactory = DefaultDataSource.Factory(ctx)
         val created = ExoPlayer.Builder(ctx)
+            .setLoadControl(PlaybackBuffers.lowLatency())
             .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
             .setAudioAttributes(
                 AudioAttributes.Builder()

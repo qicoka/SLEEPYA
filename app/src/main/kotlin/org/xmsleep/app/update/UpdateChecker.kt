@@ -18,8 +18,8 @@ import java.io.IOException
  * @param repositoryName 仓库名称
  */
 class UpdateChecker(
-    private val repositoryOwner: String = "Tosencen",
-    private val repositoryName: String = "XMSLEEP"
+    private val repositoryOwner: String = "qicoka",
+    private val repositoryName: String = "SLEEPYA"
 ) {
     private val client = NetworkClient.default
     
@@ -142,8 +142,8 @@ class UpdateChecker(
      * 构建下载源列表（按国内可达性排序）
      * 依次尝试多个 GitHub Release 代理（如 ghproxy.net），最后以 GitHub 原始直链兜底。
      * 拼接规则：代理地址（带末尾斜杠） + GitHub Release 下载 URL。
-     * 例如: https://github.com/Tosencen/XMSLEEP/releases/download/v2.2.8/XMSLEEP-v2.2.8.apk
-     * 转换为: https://ghproxy.net/https://github.com/Tosencen/XMSLEEP/releases/download/v2.2.8/XMSLEEP-v2.2.8.apk
+     * 例如: https://github.com/qicoka/SLEEPYA/releases/download/v2.2.8/SLEEPYA-v2.2.8.apk
+     * 转换为: https://ghproxy.net/https://github.com/qicoka/SLEEPYA/releases/download/v2.2.8/SLEEPYA-v2.2.8.apk
      */
     private fun buildDownloadUrls(githubUrl: String): List<String> {
         return try {

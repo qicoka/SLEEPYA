@@ -1,0 +1,728 @@
+{
+  "version": "3.0",
+  "source": "https://github.com/hellohuaxuan/xiangsheng",
+  "count": 80,
+  "note": "已复检并删除含唱曲/持续伴奏段落的文件；48k 单声道，原标题写入 ID3 title 标签",
+  "episodes": [
+    {
+      "index": 1,
+      "title": "31号技师",
+      "artist": "郭德纲 于谦",
+      "file": "001.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/31%E5%8F%B7%E6%8A%80%E5%B8%88.m4a",
+      "originalFile": "001.mp3",
+      "durationSec": 2172.2
+    },
+    {
+      "index": 2,
+      "title": "三级演员苍空空",
+      "artist": "郭德纲 于谦",
+      "file": "002.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E4%B8%89%E7%BA%A7%E6%BC%94%E5%91%98%E8%8B%8D%E7%A9%BA%E7%A9%BA.m4a",
+      "originalFile": "003.mp3",
+      "durationSec": 1841.6
+    },
+    {
+      "index": 3,
+      "title": "两元古玩店",
+      "artist": "郭德纲 于谦",
+      "file": "003.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E4%B8%A4%E5%85%83%E5%8F%A4%E7%8E%A9%E5%BA%97.m4a",
+      "originalFile": "004.mp3",
+      "durationSec": 1582.4
+    },
+    {
+      "index": 4,
+      "title": "乾隆谕旨",
+      "artist": "郭德纲 于谦",
+      "file": "004.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E4%B9%BE%E9%9A%86%E8%B0%95%E6%97%A8.m4a",
+      "originalFile": "005.mp3",
+      "durationSec": 1793.7
+    },
+    {
+      "index": 5,
+      "title": "你这孙子不厚道",
+      "artist": "郭德纲 于谦",
+      "file": "005.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E4%BD%A0%E8%BF%99%E5%AD%99%E5%AD%90%E4%B8%8D%E5%8E%9A%E9%81%93.m4a",
+      "originalFile": "006.mp3",
+      "durationSec": 2038.7
+    },
+    {
+      "index": 6,
+      "title": "大爷和女鸡",
+      "artist": "郭德纲 于谦",
+      "file": "006.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E5%A4%A7%E7%88%B7%E5%92%8C%E5%A5%B3%E9%B8%A1.m4a",
+      "originalFile": "007.mp3",
+      "durationSec": 1589.4
+    },
+    {
+      "index": 7,
+      "title": "妙龄印度女郎",
+      "artist": "郭德纲 于谦",
+      "file": "007.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E5%A6%99%E9%BE%84%E5%8D%B0%E5%BA%A6%E5%A5%B3%E9%83%8E.m4a",
+      "originalFile": "008.mp3",
+      "durationSec": 1925.6
+    },
+    {
+      "index": 8,
+      "title": "日本电影演员",
+      "artist": "郭德纲 于谦",
+      "file": "008.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E6%97%A5%E6%9C%AC%E7%94%B5%E5%BD%B1%E6%BC%94%E5%91%98.m4a",
+      "originalFile": "009.mp3",
+      "durationSec": 2191.4
+    },
+    {
+      "index": 9,
+      "title": "梁祝蝴蝶梦",
+      "artist": "郭德纲 于谦",
+      "file": "009.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E6%A2%81%E7%A5%9D%E8%9D%B4%E8%9D%B6%E6%A2%A6.m4a",
+      "originalFile": "010.mp3",
+      "durationSec": 1647.0
+    },
+    {
+      "index": 10,
+      "title": "电台风云",
+      "artist": "郭德纲 于谦",
+      "file": "010.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E7%94%B5%E5%8F%B0%E9%A3%8E%E4%BA%91.m4a",
+      "originalFile": "013.mp3",
+      "durationSec": 1545.4
+    },
+    {
+      "index": 11,
+      "title": "电影风云",
+      "artist": "郭德纲 于谦",
+      "file": "011.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E7%94%B5%E5%BD%B1%E9%A3%8E%E4%BA%91.m4a",
+      "originalFile": "014.mp3",
+      "durationSec": 1571.1
+    },
+    {
+      "index": 12,
+      "title": "阿凡提的小毛驴",
+      "artist": "郭德纲 于谦",
+      "file": "012.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E9%98%BF%E5%87%A1%E6%8F%90%E7%9A%84%E5%B0%8F%E6%AF%9B%E9%A9%B4.m4a",
+      "originalFile": "018.mp3",
+      "durationSec": 1417.3
+    },
+    {
+      "index": 13,
+      "title": "隔壁有奸情",
+      "artist": "郭德纲 于谦",
+      "file": "013.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E9%9A%94%E5%A3%81%E6%9C%89%E5%A5%B8%E6%83%85.m4a",
+      "originalFile": "019.mp3",
+      "durationSec": 1568.3
+    },
+    {
+      "index": 14,
+      "title": "韩国小鲜肉",
+      "artist": "郭德纲 于谦",
+      "file": "014.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-A/%E9%9F%A9%E5%9B%BD%E5%B0%8F%E9%B2%9C%E8%82%89.m4a",
+      "originalFile": "020.mp3",
+      "durationSec": 1615.6
+    },
+    {
+      "index": 15,
+      "title": "假戏真做",
+      "artist": "郭德纲 于谦",
+      "file": "015.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E5%81%87%E6%88%8F%E7%9C%9F%E5%81%9A.m4a",
+      "originalFile": "023.mp3",
+      "durationSec": 1585.4
+    },
+    {
+      "index": 16,
+      "title": "元宵也疯狂",
+      "artist": "郭德纲 于谦",
+      "file": "016.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E5%85%83%E5%AE%B5%E4%B9%9F%E7%96%AF%E7%8B%82.m4a",
+      "originalFile": "024.mp3",
+      "durationSec": 1337.8
+    },
+    {
+      "index": 17,
+      "title": "十八岁的姑娘",
+      "artist": "郭德纲 于谦",
+      "file": "017.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E5%8D%81%E5%85%AB%E5%B2%81%E7%9A%84%E5%A7%91%E5%A8%98.m4a",
+      "originalFile": "025.mp3",
+      "durationSec": 1729.3
+    },
+    {
+      "index": 18,
+      "title": "吃论",
+      "artist": "郭德纲 于谦",
+      "file": "018.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E5%90%83%E8%AE%BA.m4a",
+      "originalFile": "026.mp3",
+      "durationSec": 2459.9
+    },
+    {
+      "index": 19,
+      "title": "天下无贼",
+      "artist": "郭德纲 于谦",
+      "file": "019.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E5%A4%A9%E4%B8%8B%E6%97%A0%E8%B4%BC.m4a",
+      "originalFile": "028.mp3",
+      "durationSec": 1453.2
+    },
+    {
+      "index": 20,
+      "title": "富贵有余",
+      "artist": "郭德纲 于谦",
+      "file": "020.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E5%AF%8C%E8%B4%B5%E6%9C%89%E4%BD%99.m4a",
+      "originalFile": "030.mp3",
+      "durationSec": 1785.6
+    },
+    {
+      "index": 21,
+      "title": "我得盘你",
+      "artist": "郭德纲 于谦",
+      "file": "021.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E6%88%91%E5%BE%97%E7%9B%98%E4%BD%A0.m4a",
+      "originalFile": "032.mp3",
+      "durationSec": 1350.4
+    },
+    {
+      "index": 22,
+      "title": "我是厨神",
+      "artist": "郭德纲 于谦",
+      "file": "022.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E6%88%91%E6%98%AF%E5%8E%A8%E7%A5%9E.m4a",
+      "originalFile": "033.mp3",
+      "durationSec": 1455.0
+    },
+    {
+      "index": 23,
+      "title": "打倒郭德纲",
+      "artist": "郭德纲 于谦",
+      "file": "023.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E6%89%93%E5%80%92%E9%83%AD%E5%BE%B7%E7%BA%B2.m4a",
+      "originalFile": "034.mp3",
+      "durationSec": 1052.1
+    },
+    {
+      "index": 24,
+      "title": "找骂",
+      "artist": "郭德纲 于谦",
+      "file": "024.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E6%89%BE%E9%AA%82.m4a",
+      "originalFile": "035.mp3",
+      "durationSec": 1603.8
+    },
+    {
+      "index": 25,
+      "title": "智力飞飞飞",
+      "artist": "郭德纲 于谦",
+      "file": "025.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E6%99%BA%E5%8A%9B%E9%A3%9E%E9%A3%9E%E9%A3%9E.m4a",
+      "originalFile": "037.mp3",
+      "durationSec": 1033.7
+    },
+    {
+      "index": 26,
+      "title": "裤衩有味道",
+      "artist": "郭德纲 于谦",
+      "file": "026.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E8%A3%A4%E8%A1%A9%E6%9C%89%E5%91%B3%E9%81%93.m4a",
+      "originalFile": "038.mp3",
+      "durationSec": 988.5
+    },
+    {
+      "index": 27,
+      "title": "门当户对",
+      "artist": "郭德纲 于谦",
+      "file": "027.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-B/%E9%97%A8%E5%BD%93%E6%88%B7%E5%AF%B9.m4a",
+      "originalFile": "040.mp3",
+      "durationSec": 2061.2
+    },
+    {
+      "index": 28,
+      "title": "偷师学艺",
+      "artist": "郭德纲 于谦",
+      "file": "028.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E5%81%B7%E5%B8%88%E5%AD%A6%E8%89%BA.m4a",
+      "originalFile": "041.mp3",
+      "durationSec": 1680.9
+    },
+    {
+      "index": 29,
+      "title": "兄弟情长",
+      "artist": "郭德纲 于谦",
+      "file": "029.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E5%85%84%E5%BC%9F%E6%83%85%E9%95%BF.m4a",
+      "originalFile": "042.mp3",
+      "durationSec": 2298.6
+    },
+    {
+      "index": 30,
+      "title": "十万个为什么",
+      "artist": "郭德纲 于谦",
+      "file": "030.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E5%8D%81%E4%B8%87%E4%B8%AA%E4%B8%BA%E4%BB%80%E4%B9%88.m4a",
+      "originalFile": "043.mp3",
+      "durationSec": 2049.5
+    },
+    {
+      "index": 31,
+      "title": "压寨夫人",
+      "artist": "郭德纲 于谦",
+      "file": "031.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E5%8E%8B%E5%AF%A8%E5%A4%AB%E4%BA%BA.m4a",
+      "originalFile": "045.mp3",
+      "durationSec": 2113.0
+    },
+    {
+      "index": 32,
+      "title": "外国娘们",
+      "artist": "郭德纲 于谦",
+      "file": "032.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E5%A4%96%E5%9B%BD%E5%A8%98%E4%BB%AC.m4a",
+      "originalFile": "046.mp3",
+      "durationSec": 1825.4
+    },
+    {
+      "index": 33,
+      "title": "媳妇怀孕了",
+      "artist": "郭德纲 于谦",
+      "file": "033.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E5%AA%B3%E5%A6%87%E6%80%80%E5%AD%95%E4%BA%86.m4a",
+      "originalFile": "047.mp3",
+      "durationSec": 2188.3
+    },
+    {
+      "index": 34,
+      "title": "小姐跳槽",
+      "artist": "郭德纲 于谦",
+      "file": "034.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E5%B0%8F%E5%A7%90%E8%B7%B3%E6%A7%BD.m4a",
+      "originalFile": "048.mp3",
+      "durationSec": 2228.4
+    },
+    {
+      "index": 35,
+      "title": "我和唐僧都一样",
+      "artist": "郭德纲 于谦",
+      "file": "035.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E6%88%91%E5%92%8C%E5%94%90%E5%83%A7%E9%83%BD%E4%B8%80%E6%A0%B7.m4a",
+      "originalFile": "050.mp3",
+      "durationSec": 2048.6
+    },
+    {
+      "index": 36,
+      "title": "我要泡温泉",
+      "artist": "郭德纲 于谦",
+      "file": "036.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E6%88%91%E8%A6%81%E6%B3%A1%E6%B8%A9%E6%B3%89.m4a",
+      "originalFile": "051.mp3",
+      "durationSec": 1666.4
+    },
+    {
+      "index": 37,
+      "title": "新大爷传奇",
+      "artist": "郭德纲 于谦",
+      "file": "037.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E6%96%B0%E5%A4%A7%E7%88%B7%E4%BC%A0%E5%A5%87.m4a",
+      "originalFile": "056.mp3",
+      "durationSec": 2002.8
+    },
+    {
+      "index": 38,
+      "title": "新扒马褂",
+      "artist": "郭德纲 于谦",
+      "file": "038.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E6%96%B0%E6%89%92%E9%A9%AC%E8%A4%82.m4a",
+      "originalFile": "057.mp3",
+      "durationSec": 2602.8
+    },
+    {
+      "index": 39,
+      "title": "水中撒尿",
+      "artist": "郭德纲 于谦",
+      "file": "039.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E6%B0%B4%E4%B8%AD%E6%92%92%E5%B0%BF.m4a",
+      "originalFile": "058.mp3",
+      "durationSec": 1518.4
+    },
+    {
+      "index": 40,
+      "title": "神马都是浮云",
+      "artist": "郭德纲 于谦",
+      "file": "040.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E7%A5%9E%E9%A9%AC%E9%83%BD%E6%98%AF%E6%B5%AE%E4%BA%91.m4a",
+      "originalFile": "059.mp3",
+      "durationSec": 2080.9
+    },
+    {
+      "index": 41,
+      "title": "龌龊于谦买光盘",
+      "artist": "郭德纲 于谦",
+      "file": "041.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-C/%E9%BE%8C%E9%BE%8A%E4%BA%8E%E8%B0%A6%E4%B9%B0%E5%85%89%E7%9B%98.m4a",
+      "originalFile": "060.mp3",
+      "durationSec": 1620.3
+    },
+    {
+      "index": 42,
+      "title": "于大夫品尿",
+      "artist": "郭德纲 于谦",
+      "file": "042.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E4%BA%8E%E5%A4%A7%E5%A4%AB%E5%93%81%E5%B0%BF.m4a",
+      "originalFile": "062.mp3",
+      "durationSec": 1758.3
+    },
+    {
+      "index": 43,
+      "title": "于谦又喝多了",
+      "artist": "郭德纲 于谦",
+      "file": "043.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E4%BA%8E%E8%B0%A6%E5%8F%88%E5%96%9D%E5%A4%9A%E4%BA%86.m4a",
+      "originalFile": "063.mp3",
+      "durationSec": 1865.7
+    },
+    {
+      "index": 44,
+      "title": "回家吃豆腐",
+      "artist": "郭德纲 于谦",
+      "file": "044.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E5%9B%9E%E5%AE%B6%E5%90%83%E8%B1%86%E8%85%90.m4a",
+      "originalFile": "066.mp3",
+      "durationSec": 1294.2
+    },
+    {
+      "index": 45,
+      "title": "大爷传奇",
+      "artist": "郭德纲 于谦",
+      "file": "045.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E5%A4%A7%E7%88%B7%E4%BC%A0%E5%A5%87.m4a",
+      "originalFile": "068.mp3",
+      "durationSec": 1811.9
+    },
+    {
+      "index": 46,
+      "title": "我要上春晚",
+      "artist": "郭德纲 于谦",
+      "file": "046.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E6%88%91%E8%A6%81%E4%B8%8A%E6%98%A5%E6%99%9A.m4a",
+      "originalFile": "070.mp3",
+      "durationSec": 1070.1
+    },
+    {
+      "index": 47,
+      "title": "我要抄作业",
+      "artist": "郭德纲 于谦",
+      "file": "047.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E6%88%91%E8%A6%81%E6%8A%84%E4%BD%9C%E4%B8%9A.m4a",
+      "originalFile": "071.mp3",
+      "durationSec": 2191.0
+    },
+    {
+      "index": 48,
+      "title": "知心姐姐",
+      "artist": "郭德纲 于谦",
+      "file": "048.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E7%9F%A5%E5%BF%83%E5%A7%90%E5%A7%90.m4a",
+      "originalFile": "075.mp3",
+      "durationSec": 1699.2
+    },
+    {
+      "index": 49,
+      "title": "祖宗十九代",
+      "artist": "郭德纲 于谦",
+      "file": "049.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E7%A5%96%E5%AE%97%E5%8D%81%E4%B9%9D%E4%BB%A3.m4a",
+      "originalFile": "076.mp3",
+      "durationSec": 2137.6
+    },
+    {
+      "index": 50,
+      "title": "笑傲江湖",
+      "artist": "郭德纲 于谦",
+      "file": "050.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E7%AC%91%E5%82%B2%E6%B1%9F%E6%B9%96.m4a",
+      "originalFile": "077.mp3",
+      "durationSec": 1940.2
+    },
+    {
+      "index": 51,
+      "title": "给林志玲随喜",
+      "artist": "郭德纲 于谦",
+      "file": "051.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E7%BB%99%E6%9E%97%E5%BF%97%E7%8E%B2%E9%9A%8F%E5%96%9C.m4a",
+      "originalFile": "078.mp3",
+      "durationSec": 1753.9
+    },
+    {
+      "index": 52,
+      "title": "舌尖上的大爷",
+      "artist": "郭德纲 于谦",
+      "file": "052.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-D/%E8%88%8C%E5%B0%96%E4%B8%8A%E7%9A%84%E5%A4%A7%E7%88%B7.m4a",
+      "originalFile": "080.mp3",
+      "durationSec": 1458.8
+    },
+    {
+      "index": 53,
+      "title": "为了孩子",
+      "artist": "郭德纲 于谦",
+      "file": "053.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E4%B8%BA%E4%BA%86%E5%AD%A9%E5%AD%90.m4a",
+      "originalFile": "081.mp3",
+      "durationSec": 1679.4
+    },
+    {
+      "index": 54,
+      "title": "冷面杀手",
+      "artist": "郭德纲 于谦",
+      "file": "054.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E5%86%B7%E9%9D%A2%E6%9D%80%E6%89%8B.m4a",
+      "originalFile": "082.mp3",
+      "durationSec": 2086.0
+    },
+    {
+      "index": 55,
+      "title": "刷我的卡",
+      "artist": "郭德纲 于谦",
+      "file": "055.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E5%88%B7%E6%88%91%E7%9A%84%E5%8D%A1.m4a",
+      "originalFile": "084.mp3",
+      "durationSec": 2035.0
+    },
+    {
+      "index": 56,
+      "title": "十年",
+      "artist": "郭德纲 于谦",
+      "file": "056.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E5%8D%81%E5%B9%B4.m4a",
+      "originalFile": "085.mp3",
+      "durationSec": 1488.9
+    },
+    {
+      "index": 57,
+      "title": "我要和女粉丝睡觉",
+      "artist": "郭德纲 于谦",
+      "file": "057.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E6%88%91%E8%A6%81%E5%92%8C%E5%A5%B3%E7%B2%89%E4%B8%9D%E7%9D%A1%E8%A7%89.m4a",
+      "originalFile": "086.mp3",
+      "durationSec": 2549.0
+    },
+    {
+      "index": 58,
+      "title": "是秃子总会发光",
+      "artist": "郭德纲 于谦",
+      "file": "058.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E6%98%AF%E7%A7%83%E5%AD%90%E6%80%BB%E4%BC%9A%E5%8F%91%E5%85%89.m4a",
+      "originalFile": "088.mp3",
+      "durationSec": 1504.5
+    },
+    {
+      "index": 59,
+      "title": "民以食为天",
+      "artist": "郭德纲 于谦",
+      "file": "059.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E6%B0%91%E4%BB%A5%E9%A3%9F%E4%B8%BA%E5%A4%A9.m4a",
+      "originalFile": "089.mp3",
+      "durationSec": 2111.3
+    },
+    {
+      "index": 60,
+      "title": "泰国归来",
+      "artist": "郭德纲 于谦",
+      "file": "060.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E6%B3%B0%E5%9B%BD%E5%BD%92%E6%9D%A5.m4a",
+      "originalFile": "090.mp3",
+      "durationSec": 1680.0
+    },
+    {
+      "index": 61,
+      "title": "浪的难受",
+      "artist": "郭德纲 于谦",
+      "file": "061.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E6%B5%AA%E7%9A%84%E9%9A%BE%E5%8F%97.m4a",
+      "originalFile": "091.mp3",
+      "durationSec": 1961.4
+    },
+    {
+      "index": 62,
+      "title": "爱情万岁",
+      "artist": "郭德纲 于谦",
+      "file": "062.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E7%88%B1%E6%83%85%E4%B8%87%E5%B2%81.m4a",
+      "originalFile": "093.mp3",
+      "durationSec": 2966.4
+    },
+    {
+      "index": 63,
+      "title": "穿越神器",
+      "artist": "郭德纲 于谦",
+      "file": "063.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E7%A9%BF%E8%B6%8A%E7%A5%9E%E5%99%A8.m4a",
+      "originalFile": "094.mp3",
+      "durationSec": 1422.1
+    },
+    {
+      "index": 64,
+      "title": "纲丝一家亲",
+      "artist": "郭德纲 于谦",
+      "file": "064.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E7%BA%B2%E4%B8%9D%E4%B8%80%E5%AE%B6%E4%BA%B2.m4a",
+      "originalFile": "095.mp3",
+      "durationSec": 1641.8
+    },
+    {
+      "index": 65,
+      "title": "老冒儿",
+      "artist": "郭德纲 于谦",
+      "file": "065.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E8%80%81%E5%86%92%E5%84%BF.m4a",
+      "originalFile": "096.mp3",
+      "durationSec": 1755.0
+    },
+    {
+      "index": 66,
+      "title": "语言的艺术",
+      "artist": "郭德纲 于谦",
+      "file": "066.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E8%AF%AD%E8%A8%80%E7%9A%84%E8%89%BA%E6%9C%AF.m4a",
+      "originalFile": "098.mp3",
+      "durationSec": 1648.9
+    },
+    {
+      "index": 67,
+      "title": "这里真热闹",
+      "artist": "郭德纲 于谦",
+      "file": "067.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E8%BF%99%E9%87%8C%E7%9C%9F%E7%83%AD%E9%97%B9.m4a",
+      "originalFile": "099.mp3",
+      "durationSec": 1469.3
+    },
+    {
+      "index": 68,
+      "title": "黑蛇传奇",
+      "artist": "郭德纲 于谦",
+      "file": "068.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-E/%E9%BB%91%E8%9B%87%E4%BC%A0%E5%A5%87.m4a",
+      "originalFile": "100.mp3",
+      "durationSec": 838.3
+    },
+    {
+      "index": 69,
+      "title": "于老师在台上说日语",
+      "artist": "郭德纲 于谦",
+      "file": "069.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E4%BA%8E%E8%80%81%E5%B8%88%E5%9C%A8%E5%8F%B0%E4%B8%8A%E8%AF%B4%E6%97%A5%E8%AF%AD.m4a",
+      "originalFile": "102.mp3",
+      "durationSec": 2604.3
+    },
+    {
+      "index": 70,
+      "title": "你以为呢",
+      "artist": "郭德纲 于谦",
+      "file": "070.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E4%BD%A0%E4%BB%A5%E4%B8%BA%E5%91%A2.m4a",
+      "originalFile": "104.mp3",
+      "durationSec": 2036.6
+    },
+    {
+      "index": 71,
+      "title": "和于老师同居",
+      "artist": "郭德纲 于谦",
+      "file": "071.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E5%92%8C%E4%BA%8E%E8%80%81%E5%B8%88%E5%90%8C%E5%B1%85.m4a",
+      "originalFile": "106.mp3",
+      "durationSec": 2638.2
+    },
+    {
+      "index": 72,
+      "title": "我有强迫症",
+      "artist": "郭德纲 于谦",
+      "file": "072.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E6%88%91%E6%9C%89%E5%BC%BA%E8%BF%AB%E7%97%87.m4a",
+      "originalFile": "110.mp3",
+      "durationSec": 1319.7
+    },
+    {
+      "index": 73,
+      "title": "我要去美国",
+      "artist": "郭德纲 于谦",
+      "file": "073.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E6%88%91%E8%A6%81%E5%8E%BB%E7%BE%8E%E5%9B%BD.m4a",
+      "originalFile": "111.mp3",
+      "durationSec": 2069.3
+    },
+    {
+      "index": 74,
+      "title": "我要反三俗",
+      "artist": "郭德纲 于谦",
+      "file": "074.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E6%88%91%E8%A6%81%E5%8F%8D%E4%B8%89%E4%BF%97.m4a",
+      "originalFile": "112.mp3",
+      "durationSec": 1268.8
+    },
+    {
+      "index": 75,
+      "title": "文史专家",
+      "artist": "郭德纲 于谦",
+      "file": "075.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E6%96%87%E5%8F%B2%E4%B8%93%E5%AE%B6.m4a",
+      "originalFile": "113.mp3",
+      "durationSec": 1059.6
+    },
+    {
+      "index": 76,
+      "title": "浪荡江湖",
+      "artist": "郭德纲 于谦",
+      "file": "076.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E6%B5%AA%E8%8D%A1%E6%B1%9F%E6%B9%96.m4a",
+      "originalFile": "114.mp3",
+      "durationSec": 2192.8
+    },
+    {
+      "index": 77,
+      "title": "烟瘾犯了",
+      "artist": "郭德纲 于谦",
+      "file": "077.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E7%83%9F%E7%98%BE%E7%8A%AF%E4%BA%86.m4a",
+      "originalFile": "115.mp3",
+      "durationSec": 2149.6
+    },
+    {
+      "index": 78,
+      "title": "疯狂外星人",
+      "artist": "郭德纲 于谦",
+      "file": "078.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E7%96%AF%E7%8B%82%E5%A4%96%E6%98%9F%E4%BA%BA.m4a",
+      "originalFile": "116.mp3",
+      "durationSec": 1772.2
+    },
+    {
+      "index": 79,
+      "title": "过家家",
+      "artist": "郭德纲 于谦",
+      "file": "079.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E8%BF%87%E5%AE%B6%E5%AE%B6.m4a",
+      "originalFile": "119.mp3",
+      "durationSec": 2848.6
+    },
+    {
+      "index": 80,
+      "title": "这腰子真齁",
+      "artist": "郭德纲 于谦",
+      "file": "080.mp3",
+      "sourceUrl": "https://raw.githubusercontent.com/hellohuaxuan/xiangsheng/master/LIST-F/%E8%BF%99%E8%85%B0%E5%AD%90%E7%9C%9F%E9%BD%81.m4a",
+      "originalFile": "120.mp3",
+      "durationSec": 1351.0
+    }
+  ]
+}

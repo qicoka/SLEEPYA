@@ -72,7 +72,7 @@ object NotificationHelper {
 
         val lc = localizedContext(context)
         val title = buildString {
-            append("XMSLEEP")
+            append("SLEEPYA")
             if (!timeLeftText.isNullOrEmpty()) {
                 append("  ·  $timeLeftText")
             }

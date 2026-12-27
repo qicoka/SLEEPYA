@@ -132,7 +132,7 @@ fun TimerDialog(
         initialMinute = initialMinute.coerceIn(0, 59),
         is24Hour = true
     )
-    val presetMinutes = listOf(15, 30, 45, 60, 90, 120)
+    val presetMinutes = listOf(20, 30, 45, 60, 90, 120)
 
     FrostedGlassSheet(
         visible = true,

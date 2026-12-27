@@ -101,7 +101,9 @@ class RadioPlayer {
             .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
             .build()
 
-        val p = ExoPlayer.Builder(context).build().apply {
+        val p = ExoPlayer.Builder(context)
+            .setLoadControl(PlaybackBuffers.lowLatency())
+            .build().apply {
             setAudioAttributes(audioAttrs, false)
             addListener(playerListener)
             repeatMode = Player.REPEAT_MODE_ONE

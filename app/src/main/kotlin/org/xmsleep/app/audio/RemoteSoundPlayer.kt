@@ -218,7 +218,9 @@ class RemoteSoundPlayer private constructor() {
         // 初始化播放器
         if (remotePlayers[soundId] == null) {
             try {
-                val player = ExoPlayer.Builder(context).build().apply {
+                val player = ExoPlayer.Builder(context)
+                    .setLoadControl(PlaybackBuffers.lowLatency())
+                    .build().apply {
                     setAudioAttributes(
                         AudioAttributes.Builder()
                             .setUsage(C.USAGE_MEDIA)

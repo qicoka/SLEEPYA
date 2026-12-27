@@ -32,11 +32,6 @@ import org.xmsleep.app.ui.TimerDialog
 import org.xmsleep.app.ui.TimerFAB
 import org.xmsleep.app.ui.components.FrostedPopup
 import org.xmsleep.app.ui.components.FrostedGlassSheet
-import org.xmsleep.app.weather.WeatherCodeMapper
-import org.xmsleep.app.weather.WeatherSoundMapper
-import com.airbnb.lottie.compose.LottieAnimation
-import com.airbnb.lottie.compose.LottieCompositionSpec
-import com.airbnb.lottie.compose.rememberLottieComposition
 import org.xmsleep.app.utils.Logger
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
@@ -46,8 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
  */
 @Composable
 fun StarSkySimpleContent(
-    modifier: Modifier = Modifier,
-    onExitSimpleMode: () -> Unit = {}
+    modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -106,18 +100,6 @@ fun StarSkySimpleContent(
     val timeLeftMillis by timerManager.timeLeftMillis.collectAsStateWithLifecycle()
     var showTimerDialog by remember { mutableStateOf(false) }
 
-    // 右上角天气模块（优先显示缓存，避免依赖网络）
-    var currentWeather by remember { mutableStateOf(WeatherSoundMapper.getLastWeather(context)) }
-
-    // 进入简化版时主动取一次天气：有缓存秒显，无缓存则后台刷新（失败保留 null）
-    LaunchedEffect(Unit) {
-        currentWeather = WeatherSoundMapper.getLastWeather(context)
-        val fetched = org.xmsleep.app.ui.fetchAndRefreshWeather(context)
-        if (fetched != null) {
-            currentWeather = fetched
-        }
-    }
-
     // 音量调整弹窗
     var showVolumeDialog by remember { mutableStateOf(false) }
     var selectedSoundForVolume by remember { mutableStateOf<SoundMetadata?>(null) }
@@ -133,47 +115,11 @@ fun StarSkySimpleContent(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            TextButton(onClick = onExitSimpleMode) {
-                Icon(
-                    painter = painterResource(R.drawable.low_priority_24),
-                    contentDescription = null,
-                    modifier = Modifier.size(28.dp)
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    context.getString(R.string.simple_mode_full_version),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontSize = 18.sp
-                )
-            }
-
-            // 右上角天气模块（紧凑版：图标 + 温度 + 描述）
-            currentWeather?.let { weather ->
-                val lottieRes = WeatherCodeMapper.toLottieResId(weather.weatherCode, weather.isDay)
-                val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(lottieRes))
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    LottieAnimation(
-                        composition = composition,
-                        iterations = Int.MAX_VALUE,
-                        modifier = Modifier.size(40.dp)
-                    )
-                    Column {
-                        Text(
-                            text = "${weather.temperature.toInt()}°",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = WeatherCodeMapper.toDescription(weather.weatherCode, context),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
-                        )
-                    }
-                }
-            }
+            Text(
+                context.getString(R.string.app_name),
+                style = MaterialTheme.typography.titleMedium,
+                fontSize = 18.sp
+            )
         }
 
         Box(modifier = Modifier.fillMaxSize()) {

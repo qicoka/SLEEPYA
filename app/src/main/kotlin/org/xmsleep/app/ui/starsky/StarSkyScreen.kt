@@ -45,7 +45,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import org.xmsleep.app.R
 import androidx.compose.ui.res.stringResource
-import org.xmsleep.app.quote.DailyImageProvider
 import org.xmsleep.app.utils.Logger
 
 /**
@@ -200,13 +199,6 @@ fun StarSkyScreen(
     var remotePinned by remember(activePreset) { 
         mutableStateOf(org.xmsleep.app.preferences.PreferencesManager.getPresetRemotePinned(context, activePreset).toMutableSet()) 
     }
-    
-    // 每日一言状态
-    var showDailyQuoteDialog by remember { mutableStateOf(false) }
-    var dailyQuote by remember { mutableStateOf<org.xmsleep.app.quote.Quote?>(null) }
-    var isLoadingQuote by remember { mutableStateOf(false) }
-    var dailyImageUrl by remember { mutableStateOf<String?>(null) }
-    var dailyImageCopyright by remember { mutableStateOf<String?>(null) }
     
     // 存储管理弹窗
     var showStorageDialog by remember { mutableStateOf(false) }
@@ -603,42 +595,6 @@ fun StarSkyScreen(
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // 每日一言按钮
-                IconButton(
-                    onClick = {
-                        // 立即显示弹窗
-                        showDailyQuoteDialog = true
-                        isLoadingQuote = true
-                        dailyQuote = null
-                        dailyImageUrl = null
-                        dailyImageCopyright = null
-
-                        // 异步加载名句 + 每日一图（并行）
-                        scope.launch {
-                            try {
-                                val quoteManager = org.xmsleep.app.quote.QuoteManager.getInstance(context)
-                                val quoteDeferred = async { quoteManager.getTodayQuote() }
-                                val imageDeferred = async { DailyImageProvider.getTodayImage(random = true) }
-                                dailyQuote = quoteDeferred.await()
-                                val img = imageDeferred.await()
-                                dailyImageUrl = img?.url
-                                dailyImageCopyright = img?.copyright
-                            } catch (e: Exception) {
-                                Toast.makeText(context, context.getString(R.string.load_quote_failed), Toast.LENGTH_SHORT).show()
-                                showDailyQuoteDialog = false
-                            } finally {
-                                isLoadingQuote = false
-                            }
-                        }
-                    }
-                ) {
-                    Icon(
-                        imageVector = Icons.Outlined.AutoAwesome,
-                        contentDescription = stringResource(R.string.cd_daily_quote),
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                }
-                
                 // 文件夹图标（本地音频）
                 IconButton(
                     onClick = onNavigateToLocalAudio
@@ -1409,39 +1365,6 @@ fun StarSkyScreen(
                     }
                 }
             }
-        }
-        
-        // 每日一言对话框
-        if (showDailyQuoteDialog) {
-            org.xmsleep.app.quote.DailyQuoteDialog(
-                quote = dailyQuote,
-                onDismiss = { showDailyQuoteDialog = false },
-                onRefresh = {
-                    // 刷新名句 + 每日一图
-                    isLoadingQuote = true
-                    dailyQuote = null
-                    dailyImageUrl = null
-                    dailyImageCopyright = null
-                    scope.launch {
-                        try {
-                            val quoteManager = org.xmsleep.app.quote.QuoteManager.getInstance(context)
-                            val quoteDeferred = async { quoteManager.getTodayQuote() }
-                            val imageDeferred = async { DailyImageProvider.getTodayImage(random = true) }
-                            dailyQuote = quoteDeferred.await()
-                            val img = imageDeferred.await()
-                            dailyImageUrl = img?.url
-                            dailyImageCopyright = img?.copyright
-                        } catch (e: Exception) {
-                            Toast.makeText(context, context.getString(R.string.load_quote_failed), Toast.LENGTH_SHORT).show()
-                        } finally {
-                            isLoadingQuote = false
-                        }
-                    }
-                },
-                isLoading = isLoadingQuote,
-                imageUrl = dailyImageUrl,
-                imageCopyright = dailyImageCopyright
-            )
         }
         
         // 存储管理对话框

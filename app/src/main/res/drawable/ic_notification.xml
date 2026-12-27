@@ -4,7 +4,7 @@
     android:height="24dp"
     android:viewportWidth="96"
     android:viewportHeight="96">
-    <!-- XMSLEEP 应用图标（通知栏专用） -->
+    <!-- SLEEPYA 应用图标（通知栏专用） -->
     <path
         android:fillColor="#FFFFFF"
         android:fillType="evenOdd"

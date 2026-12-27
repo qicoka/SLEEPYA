@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <string name="app_name">XMSLEEP</string>
+    <string name="app_name">SLEEPYA</string>
     <string name="language">语言</string>
     <string name="language_description">选择应用显示语言</string>
     <string name="select_language">选择语言</string>
@@ -10,7 +10,7 @@
     <string name="settings">设置</string>
     <string name="theme_and_colors">主题与色彩</string>
     <string name="software_update">软件更新</string>
-    <string name="about_xmsleep">关于 XMSLEEP</string>
+    <string name="about_xmsleep">关于 SLEEPYA</string>
     <string name="ok">确定</string>
     <string name="cancel">取消</string>
     <string name="appearance">特色</string>
@@ -21,7 +21,7 @@
     <string name="feature_settings_description">自定义特色功能设置</string>
     <string name="feature_dialog_title">特色功能</string>
     <string name="version">版本: %1$s (Build %2$d)</string>
-    <string name="app_description">XMSLEEP 是一款专业的白噪音和自然声音播放应用，致力于为您提供高质量的音频体验。应用内置多种精选的自然声音，包括雨声、雷声、篝火声、鸟鸣声等，帮助您放松心情、提高专注力、改善睡眠质量。\n\n应用采用 Material Design 3 设计规范，界面简洁美观，操作流畅直观。支持多语言切换、主题自定义、音量独立调节、固定声音区域、收藏功能等丰富特性，让您享受个性化的声音体验。</string>
+    <string name="app_description">SLEEPYA 是一款专业的白噪音和自然声音播放应用，致力于为您提供高质量的音频体验。应用内置多种精选的自然声音，包括雨声、雷声、篝火声、鸟鸣声等，帮助您放松心情、提高专注力、改善睡眠质量。\n\n应用采用 Material Design 3 设计规范，界面简洁美观，操作流畅直观。支持多语言切换、主题自定义、音量独立调节、固定声音区域、收藏功能等丰富特性，让您享受个性化的声音体验。</string>
     <string name="sound_source_title">声音来源说明</string>
     <string name="sound_source">本应用提供的所有音频内容均来自公开可用的音频资源库，包括但不限于：
 
@@ -30,7 +30,7 @@
 • 网络声音：应用通过网络加载的声音资源来自 moodist 项目（https://github.com/remvze/moodist），这是一个开源的氛围声音项目，所有资源均遵循 MIT 开源许可协议。
 
 • 版权声明：本应用仅提供音频播放功能，不拥有任何音频内容的版权。所有音频内容仅供个人学习和娱乐使用，请勿用于商业用途。如您发现任何音频内容侵犯了您的版权，请联系我们，我们将及时处理。</string>
-    <string name="copyright">© XMSLEEP。保留所有权利。\n\n本应用提供的音频内容仅供个人学习和娱乐使用。\n请尊重相关音频资源的版权，不得用于商业用途。</string>
+    <string name="copyright">© SLEEPYA。保留所有权利。\n\n本应用提供的音频内容仅供个人学习和娱乐使用。\n请尊重相关音频资源的版权，不得用于商业用途。</string>
     <string name="background_settings">背景设置</string>
     <string name="select_background">选择背景</string>
     <string name="no_background">无背景</string>
@@ -143,34 +143,6 @@
     <string name="installing">正在安装</string>
     <string name="starting_installer">正在启动安装程序…</string>
     <string name="install_failed">安装失败</string>
-    <string name="web_version">网页版</string>
-    <string name="web_version_description">浏览器中直接播放全部自然声音</string>
-    <string name="copied">已复制</string>
-    <string name="open_failed">打开失败，请检查浏览器</string>
-    <string name="join_group">社区</string>
-    <string name="join_group_description">关注我获取最新资讯</string>
-    <string name="buy_me_a_coffee">给晓满加油</string>
-    <string name="buy_me_a_coffee_description">你的支持是我持续更新的动力</string>
-    <string name="donate_amount_1">请晓满吃早餐</string>
-    <string name="donate_amount_2">请晓满坐地铁</string>
-    <string name="donate_amount_3">请晓满吃午餐</string>
-    <string name="donate_amount_value_1">¥5.4</string>
-    <string name="donate_amount_value_2">¥6.9</string>
-    <string name="donate_amount_value_3">¥16.8</string>
-    <string name="donate_hint">收款码已自动保存到相册，点击「去微信扫码」打开微信后，在「扫一扫」中选择相册里的图片即可完成打赏</string>
-    <string name="go_wechat_scan">去微信扫码</string>
-    <string name="wechat_not_installed">未检测到微信，请先安装微信</string>
-    <string name="wechat_launch_failed">拉起微信失败，请手动打开微信扫码</string>
-    <string name="qr_saved">收款码已保存到相册</string>
-    <string name="qr_save_failed">保存失败，请重试</string>
-    <string name="wechat_pay_qr">我的二维码</string>
-    <string name="community_dialog_title">社区</string>
-    <string name="open_github">GitHub</string>
-    <string name="open_github_description">查看项目源码</string>
-    <string name="join_telegram">加入Telegram群聊</string>
-    <string name="join_telegram_description">来表达你的想法</string>
-    <string name="join_qq">加入QQ群</string>
-    <string name="join_qq_description">加入QQ群交流反馈</string>
     <string name="load_failed">加载失败: %1$s</string>
     <string name="all_categories">全部</string>
     <string name="wish_good_sleep">～愿你有个好梦～</string>
@@ -180,6 +152,7 @@
     <string name="auto_countdown_description">播放预设自动开始计时</string>
     <string name="select_countdown_time">选择倒计时时间</string>
     <string name="no_countdown">不设置</string>
+    <string name="countdown_20_minutes">20分钟</string>
     <string name="countdown_30_minutes">30分钟</string>
     <string name="countdown_45_minutes">45分钟</string>
     <string name="countdown_60_minutes">60分钟</string>
@@ -297,240 +270,12 @@
     <string name="refresh_success">刷新成功</string>
     <string name="refresh_failed">刷新失败</string>
     
-    <!-- 一言一句功能 -->
-    <string name="daily_quote">一言一句</string>
-    <string name="daily_quote_description">查看历史名句记录</string>
-    <string name="quote_history">一言一句历史</string>
-    <string name="no_quote_history">暂无历史记录</string>
-    <string name="no_quote_history_hint">查看过的每日一言会显示在这里</string>
     <string name="clear_history">清空历史</string>
-    <string name="clear_history_confirm">确定要清空所有历史记录吗？此操作不可恢复。</string>
     <string name="clear">清空</string>
-    <string name="share">分享</string>
-    <string name="save_image">保存图片</string>
-    <string name="sharing">分享中…</string>
-    <string name="saving">保存中…</string>
-    <string name="loading_quote">正在获取名句…</string>
-    <string name="refresh_quote">换一句</string>
     
-    <!-- 治愈句子 - 早上 -->
-    <string-array name="healing_quotes_morning">
-        <item>早安，愿你今天充满能量</item>
-        <item>新的一天，新的开始</item>
-        <item>起床了！记得洗脸刷牙，特别是要吃早餐</item>
-        <item>又是一个新的24小时</item>
-        <item>清晨的露珠，晶莹剔透</item>
-        <item>今天也要元气满满哦</item>
-        <item>早起的鸟儿有虫吃，加油</item>
-        <item>淡定的一天从现在开始</item>
-        <item>愿你的每个早晨都充满希望</item>
-        <item>遇到卡点不必焦虑，办法永远比困难多</item>
-        <item>早安，做最好的自己</item>
-        <item>新的一天，充满无限可能</item>
-        <item>清晨的风，带来好心情</item>
-        <item>今天也要淡定的开心快乐</item>
-        <item>早上好～～～～，我的朋友</item>
-        <item>踏实耕耘的人，时间不会亏待</item>
-        <item>偶尔遇到卡点很正常，歇口气，转头总能找到办法</item>
-        <item>稳住节奏，慢一点没关系，持续向前就好</item>
-        <item>新的一天，新的期待</item>
-        <item>早起三光，晚起三慌</item>
-        <item>清晨的露珠，晶莹剔透</item>
-        <item>早安，今天也要开心的生活</item>
-        <item>山重水复只是暂时，只要不停下，路总会通</item>
-        <item>把焦虑放下，专注手头能掌控的小事</item>
-        <item>风雨只是插曲，长久的收获，都留给愿意等待的人</item>
-        <item>用积极的心态迎接挑战</item>
-        <item>早安，愿你一切顺利</item>
-        <item>早上好啊这位同学</item>
-        <item>今天也要保持好心情</item>
-        <item>不必羡慕别人的进度，每个人都有自己的时间表</item>
-        <item>发会儿呆也没关系</item>
-        <item>慢慢来，又没人追你</item>
-        <item>允许自己做个普通人</item>
-        <item>做不到的事，做不到就好了</item>
-        <item>先喝口水，脑子会清楚一点</item>
-        <item>也许现在你可以做一件让自己开心的小事讨好自己</item>
-        <item>你比自己想象的能扛事</item>
-        <item>先把眼前的一步走好</item>
-    </string-array>
     
-    <!-- 治愈句子 - 中午 -->
-    <string-array name="healing_quotes_afternoon">
-        <item>这是一个花花的世界</item>
-        <item>做一个安静的人</item>
-        <item>慢下来，感受生活的美好</item>
-        <item>中午了你是不是该午休啦</item>
-        <item>给自己一个放松的时刻</item>
-        <item>下午茶时间，享受悠闲</item>
-        <item>多喝热水，动起来</item>
-        <item>这一刻你在想什么</item>
-        <item>慢生活，才是真生活</item>
-        <item>今天有好好吃饭吗</item>
-        <item>给忙碌的自己一个拥抱</item>
-        <item>下午好，记得休息一下</item>
-        <item>拒绝996</item>
-        <item>好春光，不如梦一场</item>
-        <item>慢慢来，一切都来得及</item>
-        <item>真诚的明辨是非</item>
-        <item>给心灵放个假</item>
-        <item>是不是忘记摸鱼了</item>
-        <item>眼播间操做了吗</item>
-        <item>我想带你去我的外婆家，一起看看日落</item>
-        <item>慢下脚步，感受当下</item>
-        <item>最近一次买花是什么时候了</item>
-        <item>给自己一点时间放空</item>
-        <item>下午好，愿你轻松愉快</item>
-        <item>告诉你个秘密，其实我的鞋子没有增高垫</item>
-        <item>你是不是在雪山上救过一只狐狸</item>
-        <item>脖子酸了吗，左三圈右三圈来一遍</item>
-        <item>在门口种一株向日葵吧</item>
-        <item>哈哈哈哈哈哈哈哈</item>
-        <item>给疲惫的心灵一个休息</item>
-        <item>不开心就不开心，没什么大不了</item>
-        <item>少为难自己</item>
-        <item>也请对自己好一点</item>
-        <item>能坐着就别站着</item>
-        <item>先把手头的事做完，再想其他的</item>
-        <item>辛苦了，今天到这里就好</item>
-        <item>能好好睡觉就是幸福</item>
-        <item>翻书页的声音，沙沙的，像在挠耳朵</item>
-    </string-array>
     
-    <!-- 治愈句子 - 晚上 -->
-    <string-array name="healing_quotes_evening">
-        <item>现在几点了</item>
-        <item>夜深了，该休息了</item>
-        <item>星光不问赶路人，岁月不负有心人</item>
-        <item>辛苦一天了，盖好被子，睡个好觉。</item>
-        <item>今天开心吗？不管怎样，今晚好好休息。</item>
-        <item>今天好好睡觉，明天好好起床</item>
-        <item>今日宜注意饮食，忌油腻</item>
-        <item>晚安，做个好梦</item>
-        <item>夜色温柔，你也是</item>
-        <item>放下一天的烦恼，好好休息</item>
-        <item>晚安，愿你被世界温柔以待</item>
-        <item>夜深人静，适合放空自己</item>
-        <item>眼下的阻碍，只是通关前必经的考验</item>
-        <item>保持耐心，属于你的成果正在路上</item>
-        <item>夜晚的静谧，治愈一切</item>
-        <item>愿你今夜无梦，一觉到天明</item>
-        <item>今天有没有好好发呆</item>
-        <item>晚安，明天又是美好的一天</item>
-        <item>不要急，多来几次深呼吸吧</item>
-        <item>放松身心，享受夜晚的宁静</item>
-        <item>晚安，愿你睡个好觉</item>
-        <item>夜深了，让心灵休息</item>
-        <item>今夜你那里有星星出现吗</item>
-        <item>晚风来了吗</item>
-        <item>星星之火，可以燎原</item>
-        <item>难题是阶段性的，成长是持续性的</item>
-        <item>偷偷告诉你个秘密～密～密～～～</item>
-        <item>晚安，做最真实的自己</item>
-        <item>好好吃饭，好好睡觉</item>
-        <item>放下疲惫，拥抱美梦</item>
-        <item>今天不想社交，那就把自己还给自己</item>
-        <item>偶尔偷个懒，是对身体的诚实</item>
-        <item>忘了刚才想干嘛，那就先不想了</item>
-        <item>泡面盖子压住的那三分钟，是属于你的空白</item>
-        <item>冰可乐冒上来的气泡，顶得鼻子有点痒</item>
-        <item>腰酸了就换个姿势瘫着，怎么舒服怎么来</item>
-        <item>肩膀沉下来的时候，世界也跟着轻了一点</item>
-        <item>把被子拉高一点，只露个鼻尖也没关系</item>
-    </string-array>
     
-    <!-- 天气智能推荐 -->
-    <string name="weather_smart_recommend">天气智能推荐</string>
-    <string name="weather_smart_recommend_desc">根据天气自动推荐白噪音</string>
-    <string name="weather_source_title">和风天气源</string>
-    <string name="weather_source_desc">配置个人和风天气 Key 可获得精准的中文天气与城市名；未配置时自动使用默认服务（Open-Meteo，免费免申请）。</string>
-    <string name="weather_source_host">专属域名 (Host)</string>
-    <string name="weather_source_host_hint">如 xxxx.re.qweatherapi.com</string>
-    <string name="weather_source_key">Key</string>
-    <string name="weather_source_key_hint">粘贴你的和风认证 Key</string>
-    <string name="weather_source_test">测试连接</string>
-    <string name="weather_source_test_ok">✓ 连接成功</string>
-    <string name="weather_source_test_fail">✗ 连接失败：%1$s</string>
-    <string name="weather_source_save">保存</string>
-    <string name="weather_source_clear">清除</string>
-    <string name="weather_source_cleared">已清除天气数据源</string>
-    <string name="weather_source_cancel">取消</string>
-    <string name="weather_source_tutorial">如何免费申请和风 Key？</string>
-    <string name="weather_source_tutorial_steps">1. 注册并认证为个人开发者\n2. 新建项目（Web API，免费订阅）\n3. 在项目「凭据」中创建「密钥」获取 Key\n4. 在项目设置复制专属域名 (Host)\n5. 将 Host 和 Key 粘贴到此处</string>
-    <string name="weather_source_apply_link">前往和风控制台</string>
-    <string name="weather_source_default">默认（Open-Meteo）</string>
-    <string name="weather_source_configured">已配置 · 和风 (%1$s)</string>
-    <string name="weather_sound_mapping">天气噪音映射</string>
-    <string name="save">保存</string>
-    <string name="weather_current">当前天气：</string>
-    <string name="weather_select_type">选择天气类型</string>
-    <string name="weather_select_sound">选择播放的白噪音</string>
-    <string name="weather_loading">正在获取天气…</string>
-    <string name="weather_manual_select">手动选择天气</string>
-    <string name="weather_location_failed">定位失败，请手动选择当前天气：</string>
-    <string name="weather_sound_rain">雨声</string>
-    <string name="weather_sound_light_rain">小雨</string>
-    <string name="weather_sound_heavy_rain">大雨</string>
-    <string name="weather_sound_thunder">雷声</string>
-    <string name="weather_sound_wind">风声</string>
-    <string name="weather_sound_birds">鸟叫</string>
-    <string name="weather_sound_river">河流</string>
-    <string name="weather_sound_fireplace">篝火</string>
-    <string name="weather_sound_waves">海浪</string>
-    <string name="weather_sound_jungle">丛林</string>
-    <string name="weather_sound_drizzle">毛毛雨</string>
-    <string name="weather_sound_walk_in_snow">踩雪</string>
-    <string name="weather_sound_night">夜晚村庄</string>
-    <string name="weather_sound_crickets">蟋蟀</string>
-    <string name="weather_sound_field">田野</string>
-    <string name="weather_sound_lake">湖泊</string>
-    <string name="weather_sound_kitchen">厨房烹饪</string>
-    <string name="weather_sound_wind_chimes">风铃</string>
-    <string name="weather_sound_light_piano">轻钢琴</string>
-    <string name="weather_sound_rain_on_car_roof">雨打车顶</string>
-    <string name="weather_sound_rain_on_umbrella">雨打伞</string>
-    <string name="weather_sound_rain_on_tent">雨打帐篷</string>
-    <string name="weather_sound_rain_on_leaves">雨打树叶</string>
-    <string name="weather_sound_rain_on_raincoat">雨打雨衣</string>
-    <string name="weather_sound_rain_on_windowsill">雨打窗台</string>
-    <string name="weather_sound_rain_on_wooden_house">雨打木屋</string>
-    <string name="weather_sound_rain_while_driving">开车遇雨</string>
-    <string name="weather_sound_rain_on_empty_street">雨打空街</string>
-    <string name="weather_sound_rain_on_eaves">雨打屋檐</string>
-    <string name="weather_sound_heavy_rain_on_glass">大雨打玻璃</string>
-    <string name="weather_category_nature">自然</string>
-    <string name="weather_category_rain">下雨</string>
-    <string name="weather_category_other">其他</string>
-    <string name="weather_sunny_clear">晴</string>
-    <string name="weather_sunny_night">晴晚</string>
-    <string name="weather_cloudy_partly">多云</string>
-    <string name="weather_cloudy_overcast">阴</string>
-    <string name="weather_foggy">雾</string>
-    <string name="weather_foggy_drizzle">毛毛雨</string>
-    <string name="weather_rain_light">小雨</string>
-    <string name="weather_rain_moderate">中雨</string>
-    <string name="weather_rain_heavy">大雨</string>
-    <string name="weather_rain_shower">阵雨</string>
-    <string name="weather_snow_light">小雪</string>
-    <string name="weather_snow_moderate">中雪</string>
-    <string name="weather_snow_heavy">大雪</string>
-    <string name="weather_snow_sleet">雨夹雪</string>
-    <string name="weather_clear">晴</string>
-    <string name="weather_partly_cloudy">晴间多云</string>
-    <string name="weather_cloudy">多云</string>
-    <string name="weather_overcast">阴</string>
-    <string name="weather_fog">雾</string>
-    <string name="weather_drizzle">毛毛雨</string>
-    <string name="weather_freezing_fog">冻毛毛雨</string>
-    <string name="weather_rain">雨</string>
-    <string name="weather_freezing_rain">冻雨</string>
-    <string name="weather_snow">雪</string>
-    <string name="weather_snow_grains">雪粒</string>
-    <string name="weather_shower">阵雨</string>
-    <string name="weather_snow_shower">阵雪</string>
-    <string name="weather_thunderstorm">雷暴</string>
-    <string name="weather_thunderstorm_hail">雷暴伴冰雹</string>
-    <string name="weather_unknown">未知</string>
     <string name="humidity">湿度</string>
     <string name="feels_like">体感</string>
     <string name="playing">正在播放</string>    
@@ -630,13 +375,12 @@
     <string name="tutorial">教程</string>
     
     <!-- 底部导航 Tab -->
-    <string name="tab_white_noise">晓满</string>
+    <string name="tab_white_noise">晚安</string>
     <string name="tab_starsky">繁星</string>
     <string name="tab_breathing">呼吸</string>
     <string name="tab_radio">电台</string>
     <string name="tab_settings">设置</string>
     <string name="simple_mode_button">简化版</string>
-    <string name="simple_mode_full_version">完整版</string>
     <string name="tag_white_noise">白噪音</string>
     <string name="tag_study_room">自习室</string>
     <string name="refresh">刷新</string>
@@ -678,8 +422,6 @@
     <string name="tomato_vibrate">震动</string>
     
     <!-- 小组件 -->
-    <string name="widget_description">一言一句 - 每日名句</string>
-    <string name="widget_refresh">刷新</string>
     
     <!-- 最近播放弹窗设置 -->
     <string name="show_recent_play_dialog">最近播放</string>
@@ -697,31 +439,11 @@
     <string name="audio_play_error_decoder">设备解码器暂时不可用</string>
     <string name="audio_play_error_format">音频格式不支持或文件已损坏</string>
     <string name="audio_play_error_unknown">音频无法播放</string>
-    <string name="load_quote_failed">加载名句失败</string>
     <string name="log_copied_to_clipboard">日志已复制到剪贴板</string>
-    <string name="share_failed">分享失败: %1$s</string>
-    <string name="save_failed">保存失败: %1$s</string>
     <string name="storage_permission_required_for_save">需要存储权限才能保存图片</string>
-    <string name="saved_to_gallery">已保存到相册</string>
-    <string name="unable_to_open_link">无法打开链接</string>
-    <string name="unable_to_open_link_check_telegram">无法打开链接，请检查是否安装了Telegram或浏览器</string>
     
     <!-- 音频导入权限弹窗 -->
     <!-- 天气手动选择 -->
-    <string name="weather_option_sunny">☀️ 晴天</string>
-    <string name="weather_option_partly_cloudy">⛅ 晴间多云</string>
-    <string name="weather_option_cloudy">⛅ 多云</string>
-    <string name="weather_option_overcast">☁️ 阴</string>
-    <string name="weather_option_foggy">🌫️ 雾</string>
-    <string name="weather_option_light_drizzle">🌧️ 小雾</string>
-    <string name="weather_option_light_rain">🌧️ 小雨</string>
-    <string name="weather_option_moderate_rain">🌧️ 中雨</string>
-    <string name="weather_option_heavy_rain">🌧️ 大雨</string>
-    <string name="weather_option_light_snow">❄️ 小雪</string>
-    <string name="weather_option_moderate_snow">❄️ 中雪</string>
-    <string name="weather_option_heavy_snow">❄️ 大雪</string>
-    <string name="weather_option_shower">🌧️ 阵雨</string>
-    <string name="weather_option_thunderstorm">⛈️ 雷暴</string>
 
     <!-- MediaSession 锁屏副标题：超过 3 个声音时显示「其他 N 个」 -->
     <plurals name="aggregate_others_format">
@@ -756,7 +478,7 @@
 
     <!-- 开发者来信 -->
     <string name="developer_letter_title">来自开发者的信</string>
-    <string name="developer_letter_content">亲爱的朋友：\n\n当你发现这封信时，希望你能感受到我藏在代码里的一点心意。\n\nXMSLEEP 从一开始就不只是一个技术项目。它是我在无数个深夜，听着雨声、篝火声、键盘声时，想要为你建造的一个小小的避风港。\n\n生活有时候很吵，工作很忙，情绪也会低落。如果这些声音能让你在某个瞬间感到平静，哪怕只是几秒钟，那这一切就是值得的。\n\n谢谢你使用 XMSLEEP，谢谢你让这个小小的世界有了意义。\n\n愿你今夜好眠。\n\n—— Tosencen</string>
+    <string name="developer_letter_content">亲爱的朋友：\n\n当你发现这封信时，希望你能感受到我藏在代码里的一点心意。\n\nSLEEPYA 从一开始就不只是一个技术项目。它是我在无数个深夜，听着雨声、篝火声、键盘声时，想要为你建造的一个小小的避风港。\n\n生活有时候很吵，工作很忙，情绪也会低落。如果这些声音能让你在某个瞬间感到平静，哪怕只是几秒钟，那这一切就是值得的。\n\n谢谢你使用 SLEEPYA，谢谢你让这个小小的世界有了意义。\n\n愿你今夜好眠。\n\n—— Tosencen</string>
     <string name="radio_station_noise">电台噪音</string>
     <string name="storage_management">存储管理</string>
     <string name="clear_downloaded">清除已下载</string>
@@ -770,23 +492,16 @@
     <string name="starsky_play_failed_no_file">播放失败: 无法获取音频文件</string>
     <string name="preset_default_name">预设%1$d</string>
     <string name="storage_download_complete">%1$s 下载完成：%2$d/%3$d</string>
-    <string name="weather_qweather_incomplete">请填写完整的 Host 和 Key</string>
-    <string name="weather_empty_response">空响应</string>
-    <string name="weather_qweather_error_code">和风返回 code=%1$s（Key 无效或权限不足）</string>
     <string name="meditation_downloaded">已下载</string>
     <string name="meditation_download_failed">下载失败</string>
     <string name="cd_download">下载</string>
-    <string name="cd_daily_quote">每日一言</string>
     <string name="cd_local_audio">本地音频</string>
     <string name="cd_storage">存储管理</string>
     <string name="cd_copy_log">复制日志</string>
-    <string name="cd_weather_settings">天气设置</string>
     <string name="cd_volume">调节音量</string>
     <string name="debug_log_title">加载日志（点击标题隐藏）</string>
     <string name="action_copy">复制</string>
     <string name="radio_online_count">%1$d 人</string>
-    <string name="share_app_desc">白噪音助眠应用</string>
-    <string name="share_text">来自 XMSLEEP - 白噪音助眠应用</string>
 
     <!-- 繁星 · 本地导入音频 -->
     <string name="imported_category">本地</string>
