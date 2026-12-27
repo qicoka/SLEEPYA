@@ -42,7 +42,7 @@ class GdgPlayer private constructor(private val appContext: Context) {
     companion object {
         private const val TAG = "GdgPlayer"
         private const val CACHE_ROOT = "gdg_cache"
-        private const val CACHE_VERSION = "3.0" // 音频精修版本变化后自动弃用旧缓存
+        private const val CACHE_VERSION = "3.1" // 音频精修版本变化后自动弃用旧缓存
         private const val MIN_VALID_BYTES = 100_000L
         private const val MAX_CACHE_BYTES = 1_000_000_000L // 本地缓存上限 1 GB，LRU 淘汰
         private const val PROGRESS_PREFS = "gdg_playback_progress"

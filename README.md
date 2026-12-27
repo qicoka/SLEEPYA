@@ -7,7 +7,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.x-blue.svg)](https://kotlinlang.org/)
 [![Android](https://img.shields.io/badge/Android-8.0%2B-green.svg)](https://www.android.com/)
-[![Version](https://img.shields.io/badge/version-2.4.6-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
+[![Version](https://img.shields.io/badge/version-2.4.7-brightgreen.svg)](https://github.com/qicoka/SLEEPYA/releases)
 
 [下载](#下载) • [功能特性](#功能特性) • [郭德纲相声源配置](#郭德纲相声源配置) • [构建](#构建) • [许可证](#许可证)
 
@@ -64,7 +64,7 @@ mp3/
 }
 ```
 
-建议：MP3 使用 48~64 kbps 单声道以控制体积，原标题写入 ID3 `TIT2` 标签；裁剪掉开头/结尾的掌声、广告与静音，并复检删除含唱曲或持续伴奏段落的集数。曲目内容变化后同步升级 `catalog.json` 的 `version`（App 会据此使旧本地缓存失效）。GitHub 单文件上限 100 MiB，仓库总大小建议控制在 1 GB 以内。
+建议：MP3 使用 48~64 kbps 单声道以控制体积，原标题写入 ID3 `TIT2` 标签；裁剪掉开头/结尾的掌声、广告与静音，并复检抹去唱曲段落或删除含唱曲/持续伴奏的集数。曲目内容变化后同步升级 `catalog.json` 的 `version` 与 App 内的 `CACHE_VERSION`（使旧本地缓存失效，避免继续播放旧版音频）。GitHub 单文件上限 100 MiB，仓库总大小建议控制在 1 GB 以内。
 
 ### 3. 上传音乐到私有仓库
 
