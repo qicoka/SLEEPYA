@@ -184,10 +184,15 @@ class GdgPlayer private constructor(private val appContext: Context) {
     private fun cacheKey(fileName: String): String =
         GdgSourceConfig.episodeUrl(appContext, File(fileName).name)
 
+    /** Music/SLEEPYA 下是否已有该集的完整 MP3 */
+    private fun hasCompleteLocal(fileName: String): Boolean {
+        val local = exportedFile(fileName)
+        return local.isFile && local.length() > MIN_VALID_BYTES
+    }
+
     /** 该集是否已有本地完整 MP3 或缓存片段 */
     private fun hasCachedData(fileName: String): Boolean {
-        val local = exportedFile(fileName)
-        if (local.isFile && local.length() > MIN_VALID_BYTES) return true
+        if (hasCompleteLocal(fileName)) return true
         return runCatching {
             cache().getCachedSpans(cacheKey(fileName)).any { it.isCached && it.length > MIN_VALID_BYTES }
         }.getOrDefault(false)
@@ -502,20 +507,28 @@ class GdgPlayer private constructor(private val appContext: Context) {
         if (resumeMs > 0L) Logger.d(TAG, "从上一次位置续播: ${list[startIndex].file} @ ${resumeMs}ms")
     }
 
-    /** 优先从已缓存到本地的集数随机选，本地没有时才选云端集数 */
+    /**
+     * 随机选集：本地有完整 MP3 时只在本地完整集里随机；
+     * 本地没有完整集时从云端全集里随机（不把只有缓存片段的集当成本地完整集）。
+     */
     private fun randomIndex(preferLocal: Boolean, excludeIndex: Int = -1): Int {
         val list = _episodes.value
         if (list.isEmpty()) return -1
         val candidates = list.indices.filter { it != excludeIndex }
         if (candidates.isEmpty()) return 0
         if (preferLocal) {
-            val local = candidates.filter { hasCachedData(list[it].file) }
-            if (local.isNotEmpty()) return local.random()
+            val local = candidates.filter { hasCompleteLocal(list[it].file) }
+            if (local.isNotEmpty()) {
+                val chosen = local.random()
+                Logger.d(TAG, "下一曲命中本地完整 MP3: ${list[chosen].file}")
+                return chosen
+            }
+            Logger.d(TAG, "本地无完整 MP3，下一曲从云端随机")
         }
         return candidates.random()
     }
 
-    /** 从首页按钮播放：有未播完的断点先续播，否则优先本地已缓存集数随机开始 */
+    /** 从首页按钮播放：有未播完的断点先续播，否则优先本地完整集随机开始 */
     @UnstableApi
     fun playRandom(context: Context) {
         if (_episodes.value.isEmpty()) {
@@ -530,7 +543,7 @@ class GdgPlayer private constructor(private val appContext: Context) {
         if (target >= 0) play(context, list, target)
     }
 
-    /** 首页「下一曲」：随机切到另一集并立即播放，优先本地已缓存集数 */
+    /** 首页「下一曲」：本地有完整 MP3 时随机播本地完整集，否则从云端随机播一集 */
     @UnstableApi
     fun nextRandom(context: Context = appContext) {
         if (_episodes.value.isEmpty()) {
