@@ -13,25 +13,20 @@ import java.io.File
 
 /**
  * 郭德纲相声的外部存储位置：手机公共 Music 目录下的 SLEEPYA 子目录。
- * 完整 MP3 直接放在 /sdcard/Music/SLEEPYA/，流式缓存分片放在其 cache/ 子目录，
- * 不再使用 App 私有目录存放音频文件。
+ * 多线程分块下载的临时文件在 /sdcard/Music/SLEEPYA/.parts/，
+ * 整集完成后重命名为 /sdcard/Music/SLEEPYA/NNN.mp3，不再使用 App 私有目录存放音频文件。
  */
 object GdgStorage {
 
     const val SUB_DIR = "SLEEPYA"
-    private const val CACHE_SUB_DIR = "cache"
-    private const val CACHE_VERSION = "3.1" // 与音频库版本一致，升级后旧分片失效
+    const val PARTS_SUB_DIR = ".parts"
 
     /** /sdcard/Music/SLEEPYA */
     fun downloadsDir(): File =
         File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MUSIC), SUB_DIR)
 
-    /** /sdcard/Music/SLEEPYA/cache/<baseUrl+版本哈希> */
-    fun cacheDir(context: Context): File {
-        val key = (GdgSourceConfig.getBaseUrl(context) + "|" + CACHE_VERSION)
-            .hashCode().toUInt().toString(16)
-        return File(File(downloadsDir(), CACHE_SUB_DIR), key)
-    }
+    /** /sdcard/Music/SLEEPYA/.parts */
+    fun partsDir(): File = File(downloadsDir(), PARTS_SUB_DIR)
 
     /** 当前设备是否具备写入公共 Music 目录的权限 */
     fun canWrite(context: Context): Boolean {
@@ -53,7 +48,7 @@ object GdgStorage {
         return runCatching {
             val root = downloadsDir()
             root.mkdirs()
-            cacheDir(context).mkdirs()
+            partsDir().mkdirs()
             root.canWrite() && root.isDirectory
         }.getOrDefault(false)
     }
